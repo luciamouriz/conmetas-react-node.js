@@ -2,18 +2,20 @@
 import { useState } from "react";
 import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
-import { ModalDate } from "./components/modal-date/ModalDate";
+import { Routes, Route } from 'react-router-dom'
+import { Home } from "./pages/Home";
+import { Calendar } from "./pages/Calendar";
 
 export default function App() {
     const [showAside, setShowAside] = useState(true);
 
     const closeAside = () => {
-        if(showAside == true){
+        if (showAside == true) {
             setShowAside(false)
-        }else{
+        } else {
             setShowAside(true)
         }
-        
+
     }
 
     return (
@@ -25,9 +27,10 @@ export default function App() {
         <div className={`container ${showAside ? 'with-aside' : 'without-aside'}`}>
             <Header />
             <Aside close={closeAside} />
-            <main>
-                <ModalDate />
-            </main>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/calendar" element={<Calendar/>} />
+            </Routes>
         </div>
 
     )

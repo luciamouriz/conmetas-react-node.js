@@ -3,6 +3,7 @@
 
 .button-close-aside {
     position: absolute;
+    
     top: 18%;
     left: 1.5%;
     display: flex;
@@ -10,6 +11,7 @@
     gap: 9px;
     z-index: 300;
     cursor: pointer;
+
 
     span {
         display: block;
@@ -37,18 +39,30 @@ aside {
     gap: 20px;
     padding-top: 6em;
     transition: display 2s ease-in-out;
+    min-height: 20em;
 
     a img {
         width: 10%;
     }
 
-    a {
+    .menu {
+        position: sticky;
+        top: 5%;
         display: flex;
-        align-items: center;
-        justify-content: start;
-        gap: 20px;
-        padding-left: 30px;
+        flex-direction: column;
+        gap: 15px;
+
+        .link {
+
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-left: 30px;
+            text-decoration: none;
+            color: var(--white-color);
+        }
     }
+
 }
 
 aside.close {
