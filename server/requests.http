@@ -1,0 +1,15 @@
+###
+POST http://localhost:5000/api/long-goals HTTP/1.1
+Content-Type: application/json
+
+{
+    "description" : "prueba1",
+    "date" : "2023-02-12",
+    "color" : "#ffff"
+}
+
+###
+GET http://localhost:5000/api/long-goals HTTP/1.1
+
+###
+GET http://localhost:5000/api/long-goals/64178447dd65ae0372e6682d HTTP/1.1

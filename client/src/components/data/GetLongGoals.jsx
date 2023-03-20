@@ -1,0 +1,17 @@
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+
+
+export const GetLongGoals = () => {
+    const [goals, setGoals] = useState([]);
+
+    /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 
+    se actualize directamente en pantalla*/
+    useEffect(() => {
+        axios.get('http://localhost:5000/api/long-goals')
+            .then(response => setGoals(response.data));
+    }, []);
+
+ 
+    return goals;
+}
