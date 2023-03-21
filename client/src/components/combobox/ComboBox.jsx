@@ -33,7 +33,7 @@ export const ComboBox = ({ onChange }) => {
         }}>
             <option value="0">-Seleccionar Objetivo a largo plazo -</option>
             {data.map((data, index) =>
-                <option key={index} value={data.id}>{data.attributes.field_description_long}</option>
+                <option key={index} value={data._id}>{data.description}</option>
             )}
 
         </select>

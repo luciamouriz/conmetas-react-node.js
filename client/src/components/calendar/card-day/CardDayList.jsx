@@ -1,7 +1,3 @@
-
-import { useEffect } from "react";
-import { useState } from "react";
-import { GetGoals } from "../../data/GetGoals";
 import { GetLongGoals } from "../../data/GetLongGoals";
 import { GetShortGoals } from "../../data/GetShortGoals";
 import { CardDayActive } from "./CardDayActive";
@@ -23,46 +19,42 @@ export const CardDayList = ({ days, selectMonth, selectYear }) => {
    * Metas a corto y largo plazo
    */
   const dataLongGoals = GetLongGoals();
-  const dataShortGoals = [];
+  const dataShortGoals = GetShortGoals();
+
+
   /**
    * Metodo que devolvera Metas a largo plazo o a corto
    * Nos devuelve el contenido GET, haciendo un filtrado anteriormente para obtener solo las fechas iguales 
    */
-
   const getDataGoals = (day) => {
     const numMonth = (Number(selectMonth) + 1).toString().padStart(2, "0");
     const numDay = day.toString().padStart(2, "0");
 
-    const filteredShortGoals = dataShortGoals.filter((goal) => {
-      return selectYear + "-" + numMonth + "-" + numDay === goal.date;
-    });
-    const filteredLongGoals = dataLongGoals.filter((goal) => {
-      return selectYear + "-" + numMonth + "-" + numDay === goal.date;
-    });
-
-    /* const combinedGoals = filteredShortGoals.map((goal1) => {
+    const goals = dataLongGoals.map((goal2) => {
       return (
         <>
-          {goal1.id === goal1.field_ref_long_terms_goals &&
-            <>
-              <p className="color-short-goals" style={{ backgroundColor: goal1.color }}>{
-                goal1.field_start_time != "" && goal1.endTime != "" ?
-                  `${goal1.field_start_time} a ${goal1.field_end_time}` : goal1.field_start_time}
-                <span>{goal1.field_description.length > 17 ? goal1.field_description.substring(0, 20) + "..." : goal1.field_description.substring(0, 20)}</span></p>
-            </>
-          }
+          {selectYear + "-" + numMonth + "-" + numDay === goal2.date && <p style={{ backgroundColor: goal2.color }}>{goal2.description}</p>}
+          {dataShortGoals.map((goal1) => {
+            if (selectYear + "-" + numMonth + "-" + numDay === goal1.date) {
+              if (goal2._id == goal1.ref_long_goals) {
+                return (
+                  <>
+                    <p className="color-short-goals" style={{ backgroundColor: goal2.color }}>{
+                      goal1.start_time != "" && goal1.end_time != "" ?
+                        `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
+                      <span>{goal1.description.length > 17 ? goal1.description.substring(0, 20) + "..." : goal1.description.substring(0, 20)}</span></p>
+                  </>
+                )
+              }
+            }
+          })}
+
         </>
       )
-    }) */
+    }
+    )
 
-    const combinedGoals2 = filteredLongGoals.map((goal1) => {
-      return (
-        <p style={{ backgroundColor: goal1.color }}>{goal1.description}</p>
-      )
-    })
-
-return combinedGoals2;
-    return combinedGoals.concat(combinedGoals2)
+    return goals
 
   };
 

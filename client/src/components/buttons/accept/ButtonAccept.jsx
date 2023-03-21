@@ -23,7 +23,7 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, closeAccept }) =>
 
 
         AddGoals(date, radio, hour, name, idLTG, randomColor)
-       // closeAccept() //Al dar aceptar se cerrara la ventana
+        closeAccept() //Al dar aceptar se cerrara la ventana
 
     }
 

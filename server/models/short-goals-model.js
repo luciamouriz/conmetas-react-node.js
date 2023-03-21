@@ -5,24 +5,26 @@ const shortGoalsSchema = mongoose.Schema({
         required: true
     },
     date: {
-        type: Date,
+        type: String,
         required: true
     },
     start_time: {
-        type: String,
-        required: true
+        type: String
     },
     end_time: {
-        type: String,
-        required: true
+        type: String
     },
     radio: {
         type: String,
         required: true
     },
-    idLongGoals: {
+    ref_long_goals: {
         type: String,
         required: true
+
+    },
+    ref_object: {
+        type: Object
     }
 
 });

@@ -1,7 +1,5 @@
 import axios from 'axios';
 
-
-
 export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
 
 
@@ -34,18 +32,18 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
             "start_time": hour.hour1,
             "end_time": hour.hour2,
             "radio": radio,
-            "idLongGoals": idLTG
+            "ref_long_goals": idLTG,
+            "ref_object" : null
 
         };
 
 
-        // return await axios.post(baseUrl + restPath, data, config)
         return await axios.post(baseUrl + restPath, data, config);
 
     } else {
-        console.log("Fecha: " + date +  " Nombre: " + name)
+        console.log("Fecha: " + date + " Nombre: " + name)
         data = {
-            
+
             "description": name,
             "date": date,
             "color": color
