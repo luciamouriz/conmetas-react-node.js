@@ -3,11 +3,13 @@ const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
 const router = express.Router();
 
-router.post('/long-goals', (req, res) => {
-    const user = longGoalsSchema(req.body)
+router.post('/long-goals', async (req, res) => {
+    const user = await longGoalsSchema(req.body)
     user
         .save()
-        .then((data) => res.json(data))
+        .then(data => {
+            res.json(data);
+        })
         .catch((error) => res.json({ message: error }))
 });
 
@@ -39,7 +41,7 @@ router.post('/short-goals', (req, res) => {
 
 //GET users
 router.get('/short-goals', (req, res) => {
-  shortGoalsSchema
+    shortGoalsSchema
         .find()
         .then((data) => res.json(data))
         .catch((error) => res.json({ message: error }))

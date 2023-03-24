@@ -1,5 +1,4 @@
 import axios from 'axios';
-
 export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
 
 
@@ -9,7 +8,6 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
     const username = 'lucia';
     const password = 'conmetas';
     let data = {};
-
 
     const config = {
         headers: {
@@ -37,7 +35,7 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
 
         };
 
-
+       
         return await axios.post(baseUrl + restPath, data, config);
 
     } else {
@@ -50,6 +48,7 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
 
         };
 
+        
         return await axios.post(baseUrl + restPath2, data, config)
     }
 

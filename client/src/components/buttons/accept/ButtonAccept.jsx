@@ -1,10 +1,15 @@
 
 import { AddGoals } from '../../data/AddGoals';
 import randomcolor from 'randomcolor';
+import io from 'socket.io-client';
+const socket = io('http://localhost:5000');
 
 export const ButtonAccept = ({ date, radio, hour, name, idLTG, closeAccept }) => {
 
+
+
     const handleAddGoals = () => {
+
 
         if (radio == "l" && name == "") {
             return
@@ -22,8 +27,15 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, closeAccept }) =>
         });
 
 
-        AddGoals(date, radio, hour, name, idLTG, randomColor)
-        closeAccept() //Al dar aceptar se cerrara la ventana
+
+
+        AddGoals(date, radio, hour, name, idLTG, randomColor).then(response => {
+            console.log(response.data)
+            socket.emit('message', response.data); // emitir el mensaje usando el socket
+        })
+
+
+        closeAccept() //Al dar aceptar se cerrara la ventana 
 
     }
 

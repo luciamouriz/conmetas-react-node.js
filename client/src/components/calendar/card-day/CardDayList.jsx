@@ -4,7 +4,7 @@ import { CardDayActive } from "./CardDayActive";
 import { CardDayDisabled } from "./CardDayDisabled";
 import { CardDayOn } from "./CardDayOn";
 import { CardDayRectangle } from "./CardDayRectangle";
-
+import { io } from 'socket.io-client';
 /*
  * days es un array (clave, valor) que tendra como clave el mes y el valor el dia
  */

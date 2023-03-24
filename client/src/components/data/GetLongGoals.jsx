@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-
+import { io } from 'socket.io-client';
+const socket = io('http://localhost:5000');
 
 export const GetLongGoals = () => {
     const [goals, setGoals] = useState([]);
@@ -10,8 +11,17 @@ export const GetLongGoals = () => {
     useEffect(() => {
         axios.get('http://localhost:5000/api/long-goals')
             .then(response => setGoals(response.data));
+
+        socket.on('messageResponse', res => {
+            setGoals(goals => [...goals, res]);
+        });
+
+        return () => {
+            socket.off('messageResponse');
+        }
+        
     }, []);
 
- 
+
     return goals;
 }
