@@ -33,6 +33,22 @@ export const CardDayRectangle = ({ days, selectMonth, selectYear, goals }) => {
                             <ButtonAdd day={day.day} month={selectMonth} year={selectYear} />
                         </div>
                     }
+                     
+                    {selectMonth != monthToday && selectMonth == day.month &&
+                        <div id={day.day} className='card-rectangle'>
+                            <div className='day'>
+                                <p>{dayWeek(day.day, day.month)}</p>
+                                <p className='num-day'>{day.day}</p>
+                            </div>
+                            <div className='data'>
+                                {goals(day.day)}
+                            </div>
+                            <ButtonAdd day={day.day} month={selectMonth} year={selectYear} />
+                        </div>
+
+
+
+                    }
                 </>
             ))
             }

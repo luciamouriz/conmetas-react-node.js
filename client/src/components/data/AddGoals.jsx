@@ -1,4 +1,6 @@
 import axios from 'axios';
+
+
 export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
 
 

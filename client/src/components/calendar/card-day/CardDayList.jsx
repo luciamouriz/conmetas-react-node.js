@@ -4,7 +4,9 @@ import { CardDayActive } from "./CardDayActive";
 import { CardDayDisabled } from "./CardDayDisabled";
 import { CardDayOn } from "./CardDayOn";
 import { CardDayRectangle } from "./CardDayRectangle";
-import { io } from 'socket.io-client';
+import finalGoal from "../../../assets/final-goal.svg"
+
+
 /*
  * days es un array (clave, valor) que tendra como clave el mes y el valor el dia
  */
@@ -15,7 +17,7 @@ export const CardDayList = ({ days, selectMonth, selectYear }) => {
   let monthToday = today.getMonth();
 
   /**
-   * Datos que obtenemos del GET Drupal con AXIOS
+   * Datos que obtenemos del GET con AXIOS
    * Metas a corto y largo plazo
    */
   const dataLongGoals = GetLongGoals();
@@ -33,7 +35,18 @@ export const CardDayList = ({ days, selectMonth, selectYear }) => {
     const goals = dataLongGoals.map((goal2) => {
       return (
         <>
-          {selectYear + "-" + numMonth + "-" + numDay === goal2.date && <p style={{ backgroundColor: goal2.color }}>{goal2.description}</p>}
+
+          {selectYear + "-" + numMonth + "-" + numDay === goal2.date &&
+            <div className="color-long-goals" style={{ backgroundColor: goal2.color }}>
+              <p>
+                <span>Objetivo Final</span>
+                <p>{goal2.description}</p>
+              </p>
+              <img src={finalGoal} alt="final goal" />
+            </div>
+          }
+
+
           {dataShortGoals.map((goal1) => {
             if (selectYear + "-" + numMonth + "-" + numDay === goal1.date) {
               if (goal2._id == goal1.ref_long_goals) {

@@ -11,8 +11,8 @@ export const InputTime = ({ onChange, hour }) => {
     }
 
     const handleClick = event => {
-       
-        if (hour.hour1 === "" && hour.hour2 != "") {
+
+        if (hour.hour1 === undefined && hour.hour2 != undefined) {
             inputRef.current.classList.add('input-error')
         } else {
             inputRef.current.classList.remove('input-error')

@@ -16,6 +16,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
     const [inputRadio, setInputRadio] = useState('l');
     const [selectCombo, setSelectCombo] = useState('');
     const [checked, setChecked] = useState(true);
+    const [validation, setValidation] = useState('');
     const { day, month, year } = useContext(MyContext);
     const numMonth = (Number(month) + 1).toString().padStart(2, "0");
 
@@ -29,7 +30,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
 
     const handleInputDescChange = (value) => {
         setInputDesc(value);
-
+        setValidation(""); //Al añadir texto a descripcion se quitara el texto de validacion
     }
 
     const handleSelectComboChange = (value) => {
@@ -38,14 +39,21 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
 
     const handleRadioChange = (value) => {
         setInputRadio(value);
-        if (checked == true) {
-            setChecked(false)
+        if (checked === true) {
+            setInputDesc("");
+            setValidation("");
+            setChecked(false);
+
         } else {
-            setChecked(true)
+            setInputDesc("");
+            setValidation("");
+            setChecked(true);
         }
     }
 
-
+    const handleValidation = (value) => {
+        setValidation(value);
+    }
 
     return (
 
@@ -59,7 +67,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">
                             <label>Hora &nbsp;</label>
-                            <InputTime onChange={handleInputHour1Change} />
+                            <InputTime onChange={handleInputHour1Change} hour={{ hour1: inputHour1, hour2: inputHour2 }}/>
                             <span> a </span>
                             <InputTime onChange={handleInputHour2Change} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
@@ -70,21 +78,25 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                         <div>
                             <label>Depende de <span>*</span></label>
                             <ComboBox onChange={handleSelectComboChange} />
+                            <div className="validation">{validation}</div>
                         </div>
+
                     </div>
                     <div className="buttons-back-accept">
                         <ButtonBack back={back} />
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} closeAccept={closeAccept} />
+                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} />
                     </div>
                 </>
                 : <>
+                    <div>Objetivo Final</div>
                     <div>
-                        <label>Nombre <span>*</span></label>
+                        <label>Descripción <span>*</span></label>
                         <Input onChange={handleInputDescChange} />
+                        <div className="validation">{validation}</div>
                     </div>
                     <div className="buttons-back-accept">
                         <ButtonBack back={back} />
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} closeAccept={closeAccept} />
+                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} />
                     </div>
                 </>}
         </div>

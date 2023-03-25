@@ -24,19 +24,33 @@
         gap: 7px;
         overflow: hidden;
 
-        .color-short-goals {
+        .color-long-goals {
             display: flex;
-            flex-direction: column;
-            gap: 5px;
+            flex-direction: row;
+            padding: 10px 10px 10px 10px;
+            gap: 30px;
+
+            img {
+                width: 20%;
+            }
 
             span {
                 font-weight: 500;
             }
         }
 
-        p {
+        .color-short-goals {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
             padding: 4px 10px 4px 10px;
+
+            span {
+                font-weight: 500;
+            }
         }
+
+
     }
 
     .num-day {
@@ -75,18 +89,30 @@
         gap: 7px;
         overflow: hidden;
 
-        .color-short-goals {
+        .color-long-goals {
             display: flex;
-            flex-direction: column;
-            gap: 5px;
+            flex-direction: row;
+            padding: 10px 10px 10px 10px;
+            gap: 30px;
+
+            img {
+                width: 20%;
+            }
 
             span {
                 font-weight: 500;
             }
         }
 
-        p {
+        .color-short-goals {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
             padding: 4px 10px 4px 10px;
+
+            span {
+                font-weight: 500;
+            }
         }
 
     }
@@ -141,18 +167,30 @@
         text-align: start;
         gap: 7px;
 
-        .color-short-goals {
+        .color-long-goals {
             display: flex;
-            flex-direction: column;
-            gap: 5px;
+            flex-direction: row;
+            padding: 10px 10px 10px 10px;
+            gap: 30px;
+
+            img {
+                width: 4%;
+            }
 
             span {
                 font-weight: 500;
             }
         }
 
-        p {
+        .color-short-goals {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
             padding: 4px 10px 4px 10px;
+
+            span {
+                font-weight: 500;
+            }
         }
     }
 
