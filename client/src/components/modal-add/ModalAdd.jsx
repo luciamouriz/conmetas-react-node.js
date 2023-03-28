@@ -20,7 +20,7 @@ export const ModalAdd = ({ closeAccept }) => {
 
     return (
 
-        <div className='modal-add'>
+        <>
             {!showComponent && <div className='buttons'>
                 <button onClick={handleshowAddGoals}>OBJETIVO</button>
                 <button>ACTIVIDAD</button>
@@ -30,7 +30,7 @@ export const ModalAdd = ({ closeAccept }) => {
                 <ModalAddGoals back={handleshowAdd} closeAccept={closeAccept} />
             </MyProvider>}
 
-        </div>
+        </>
 
 
     )

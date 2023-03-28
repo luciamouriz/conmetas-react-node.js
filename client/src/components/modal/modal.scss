@@ -6,6 +6,10 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: 596px;
+    height: 420px;
+    z-index: 300;
+    background-color: var(--white-color);
+    box-shadow: var(--shadow);
 
     .modal-header {
         background-color: var(--primary-color);

@@ -26,7 +26,7 @@ export const ButtonAdd = ({ day, month, year }) => {
       <button className="button-add" onClick={handleClickAdd}>+</button>
       {showComponent &&
         <MyProvider day={day} month={month} year={year}>
-          <Modal classChildren={"add-wrapper"} close={handleClickClose}> {/* close: Cerramos ventana modal */}
+          <Modal close={handleClickClose}> {/* close: Cerramos ventana modal */}
             <ModalAdd closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}
           </Modal>
         </MyProvider>

@@ -1,8 +1,8 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import imgedit from "../../../assets/edit.svg";
-import { ModalAdd } from "../../modal-add/ModalAdd";
+import { ModalAddGoals } from "../../modal-add-goals/ModalAddGoals";
 import { Modal } from "../../modal/Modal";
-import { MyContext, MyProvider } from "../../MyProvider";
+import { MyProvider } from "../../MyProvider";
 
 
 export const ButtonEdit = ({ day, month, year }) => {
@@ -28,8 +28,8 @@ export const ButtonEdit = ({ day, month, year }) => {
             </button>
             {showComponent &&
                 <MyProvider day={day} month={month} year={year}>
-                    <Modal classChildren={"add-wrapper"} close={handleClickClose}> {/* close: Cerramos ventana modal */}
-                        <ModalAdd closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}
+                    <Modal close={handleClickClose}> {/* close: Cerramos ventana modal */}
+                        <ModalAddGoals closeAccept={handleClickClose}/>
                     </Modal>
                 </MyProvider>
             }
