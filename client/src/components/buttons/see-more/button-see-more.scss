@@ -8,7 +8,9 @@
     font-size: 28px;
     text-align: center;
     letter-spacing: 0.10em;
+    border: solid 3px transparent;
     cursor: pointer;
+    @include conf.hover-goals;
    
 }
 

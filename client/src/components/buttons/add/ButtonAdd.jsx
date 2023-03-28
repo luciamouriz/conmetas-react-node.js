@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { ModalAdd } from "../../modal-add/ModalAdd";
 import { Modal } from "../../modal/Modal";
-import { MyContext, MyProvider } from "../../MyProvider";
+import { MyProvider } from "../../MyProvider";
 
 
 export const ButtonAdd = ({ day, month, year }) => {

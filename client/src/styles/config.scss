@@ -31,3 +31,11 @@ $visibleAside: "visible";
     }
 
 }
+
+@mixin hover-goals {
+
+    &:hover {
+        border: var(--primary-color) 3px solid;
+    }
+
+}

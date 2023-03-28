@@ -4,7 +4,9 @@ import { CardDayActive } from "./CardDayActive";
 import { CardDayDisabled } from "./CardDayDisabled";
 import { CardDayOn } from "./CardDayOn";
 import { CardDayRectangle } from "./CardDayRectangle";
-import finalGoal from "../../../assets/final-goal.svg"
+import finalGoal from "../../../assets/final-goal.svg";
+import { useState } from "react";
+import { ButtonsEditDelete } from "../../buttons/edit-delete/ButtonsEditDelete";
 
 
 /*
@@ -22,28 +24,31 @@ export const CardDayList = ({ days, selectMonth, selectYear }) => {
    */
   const dataLongGoals = GetLongGoals();
   const dataShortGoals = GetShortGoals();
-
-
+ 
   /**
-   * Metodo que devolvera Metas a largo plazo o a corto
-   * Nos devuelve el contenido GET, haciendo un filtrado anteriormente para obtener solo las fechas iguales 
+   * Metodo que mostrara todas las metas a corto y largo plazo
    */
   const getDataGoals = (day) => {
+    //Controlamos el filtrado de fechas, el objeto Date no añade en los meses el 0 delante, lo añadimos aqui
     const numMonth = (Number(selectMonth) + 1).toString().padStart(2, "0");
     const numDay = day.toString().padStart(2, "0");
 
-    const goals = dataLongGoals.map((goal2) => {
+
+    const goals = dataLongGoals.map((goal2, index) => {
       return (
         <>
 
           {selectYear + "-" + numMonth + "-" + numDay === goal2.date &&
-            <div className="color-long-goals" style={{ backgroundColor: goal2.color }}>
-              <p>
-                <span>Objetivo Final</span>
-                <p>{goal2.description}</p>
-              </p>
-              <img src={finalGoal} alt="final goal" />
-            </div>
+            <>
+              <div className="color-long-goals" style={{ backgroundColor: goal2.color }}>
+              {/*   {showButtonEdit && <ButtonsEditDelete day={day} month={selectMonth} year={selectYear} />} */}
+                <p>
+                  <span>Objetivo Final</span>
+                  <p>{goal2.description}</p>
+                </p>
+                <img src={finalGoal} alt="final goal" />
+              </div>
+            </>
           }
 
 

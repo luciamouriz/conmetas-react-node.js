@@ -1,21 +1,12 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
 import { Routes, Route } from 'react-router-dom'
 import { Home } from "./pages/Home";
 import { Calendar } from "./pages/Calendar";
-import { io } from 'socket.io-client';
-const socket = io('http://localhost:5000');
 
 export default function App() {
-
-    /* useEffect(() => {
-        socket.on('messageResponse', () => {
-            console.log('MENSAJE RECIBIDO');
-        });
-    }, []); */
-
 
     const [showAside, setShowAside] = useState(true);
 
@@ -29,12 +20,6 @@ export default function App() {
 
     }
 
-     const handleClick = () => {
-
-        /* socket.emit('message', 'Hola, servidor!', (response) => {
-            console.log(response);
-        }); */
-    } 
     return (
         /**
          * Al cerrar el aside el contenedor se cambiara de formato grid para que ocupe toda la pantalla.
@@ -43,7 +28,6 @@ export default function App() {
          */
 
         <div className={`container ${showAside ? 'with-aside' : 'without-aside'}`}>
-            <button onClick={handleClick}>CACA</button>
             <Header />
             <Aside close={closeAside} />
             <Routes>

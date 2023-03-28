@@ -6,6 +6,11 @@ export const Modal = ({ children, close }) => {
     const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const { day, month, year } = useContext(MyContext);
 
+    /**
+     * Ventana Modal, que aparecera al dar click a añadir una meta en una fecha elegida del caledario
+     * Esta ventana tendra un encabezado-icono-fecha-icono de cerrar ventana y el fondo en blanco al que añadiremos
+     * otro componente
+     */
     return (
         <>
             <div onClick={close} className="bg-block"></div>
