@@ -3,8 +3,8 @@ import sun from "../../assets/icon-sun.svg";
 import goals from "../../assets/goals.svg";
 import tasks from "../../assets/tasks.svg";
 import project from "../../assets/projects.svg";
-import { useState } from "react";
-import {  NavLink } from 'react-router-dom'
+import React, { useState } from "react";
+import { NavLink } from 'react-router-dom'
 
 export const Aside = ({ close }) => {
 
@@ -26,7 +26,7 @@ export const Aside = ({ close }) => {
 
     /**/
     return (
-        <>
+        <React.Fragment>
             <button onClick={handleClick} className="button-close-aside">
                 <span className={`${classColor}`}></span>
                 <span className={`${classColor}`}></span>
@@ -54,7 +54,7 @@ export const Aside = ({ close }) => {
                 </div>
             </aside>
 
-        </>
+        </React.Fragment>
 
     )
 }

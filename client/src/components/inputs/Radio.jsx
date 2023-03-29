@@ -1,3 +1,4 @@
+import React from "react"
 
 export const Radio = ({ value, label, onChange, checked }) => {
 
@@ -7,9 +8,9 @@ export const Radio = ({ value, label, onChange, checked }) => {
     }
 
     return (
-        <>
+        <React.Fragment>
             <input className="radio" type="radio" id={value} value={value} name="radio" onChange={handleRadioChange} checked={checked} />
             <label htmlFor={value}>{label}</label>
-        </>
+        </React.Fragment>
     )
 }

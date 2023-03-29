@@ -1,4 +1,4 @@
-import { useContext } from "react"
+import React, { useContext } from "react"
 import { useState } from "react"
 import { ButtonAccept } from "../buttons/accept/ButtonAccept"
 import { ButtonBack } from "../buttons/back/ButtonBack"
@@ -63,11 +63,11 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                 <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} />
             </div>
             {inputRadio == "c" ?
-                <>
+                <React.Fragment>
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">
                             <label>Hora &nbsp;</label>
-                            <InputTime onChange={handleInputHour1Change} hour={{ hour1: inputHour1, hour2: inputHour2 }}/>
+                            <InputTime onChange={handleInputHour1Change} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                             <span> a </span>
                             <InputTime onChange={handleInputHour2Change} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
@@ -86,8 +86,9 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                         <ButtonBack back={back} />
                         <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} />
                     </div>
-                </>
-                : <>
+                </React.Fragment>
+                :
+                <React.Fragment>
                     <div>Objetivo Final</div>
                     <div>
                         <label>Descripción <span>*</span></label>
@@ -98,7 +99,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                         <ButtonBack back={back} />
                         <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} />
                     </div>
-                </>}
+                </React.Fragment>}
         </div>
 
 

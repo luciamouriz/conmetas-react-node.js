@@ -1,14 +1,20 @@
+import React from "react";
+import { GetLongGoals } from "../data/GetLongGoals";
+import { GetShortGoals } from "../data/GetShortGoals";
+import { Card } from "./card-day/Card";
 
 
-import { CardDayList } from "./card-day/CardDayList";
+export const Calendar = ({ selectMonth, selectYear }) => {
 
-
-export const Calendar = ({ month, year }) => {
-
-
+    let today = new Date()
+    let dayToday = today.getDate();
+    let monthToday = today.getMonth();
     let days = [];
+    const dataLongGoals = GetLongGoals();
+    const dataShortGoals = GetShortGoals();
+
     //Buscar dia de la semana del dia 1 del mes:
-    let firstDayMonth = new Date(year, month, "1") //buscar primer día del mes
+    let firstDayMonth = new Date(selectYear, selectMonth, "1") //buscar primer día del mes
     let firstWeek = firstDayMonth.getDay() //buscar día de la semana del día 1
     firstWeek--; //adaptar al calendario español (empezar por lunes)
     if (firstWeek == -1) { firstWeek = 6; }
@@ -33,8 +39,45 @@ export const Calendar = ({ month, year }) => {
 
 
     return (
+        <React.Fragment>
+            {/* <CardDayList days={days} selectMonth={month} selectYear={year} /> */}
+            <div className="calendar-wrapper">
+                {days.map((day) => {
+                    //ON los dias que corresponden al mes. Mes del array con mes seleccionado
+                    if (day.month == selectMonth) {
+                        //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
+                        //O si el mes es menor que el actual (hoy) 
+                        if (day.day < dayToday && selectMonth == monthToday || selectMonth < monthToday) {
+                            return (
+                                <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-off" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                            )
+                        } else {
+                            //Dia Actual
+                            if (day.day == dayToday && selectMonth == monthToday) {
+                                return (
+                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on active" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                )
+                            } else {
+                                return (
+                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                )
+                            }
+                        }
 
-        <CardDayList days={days} selectMonth={month} selectYear={year} />
+                    } else {
+                        //OFF los dias que no entran en el mes
+                        return (<div className="card-day-off-a">
+                            <div className="num-day">{day.day}</div>
+                        </div>)
+                    }
 
+                }
+                )}
+            </div>
+
+            <div className="calendar-rectangle">
+                {/*   <CardDayRectangle days={days} selectMonth={selectMonth} selectYear={selectYear} goals={getDataGoals} /> */}
+            </div>
+        </React.Fragment>
     )
 }

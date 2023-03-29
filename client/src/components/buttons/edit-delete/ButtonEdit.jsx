@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import imgedit from "../../../assets/edit.svg";
 import { ModalAddGoals } from "../../modal-add-goals/ModalAddGoals";
 import { Modal } from "../../modal/Modal";
@@ -21,7 +21,7 @@ export const ButtonEdit = ({ day, month, year }) => {
 
 
     return (
-        <>
+        <React.Fragment>
             <button onClick={handleClickAdd} className='button-edit'>
                 <img src={imgedit} />
                 <span>Editar</span>
@@ -29,10 +29,10 @@ export const ButtonEdit = ({ day, month, year }) => {
             {showComponent &&
                 <MyProvider day={day} month={month} year={year}>
                     <Modal close={handleClickClose}> {/* close: Cerramos ventana modal */}
-                        <ModalAddGoals closeAccept={handleClickClose}/>
+                        <ModalAddGoals closeAccept={handleClickClose} />
                     </Modal>
                 </MyProvider>
             }
-        </>
+        </React.Fragment>
     )
 }

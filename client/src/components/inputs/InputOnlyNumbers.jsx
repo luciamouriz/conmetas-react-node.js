@@ -20,8 +20,8 @@ export const InputOnlyNumbers = ({ onChange }) => {
     }
 
     return (
-        <>
+      
             <input className="input" type="text" onChange={handleChange} onKeyPress={handleInputNumbers}/>
-        </>
+       
     )
 }

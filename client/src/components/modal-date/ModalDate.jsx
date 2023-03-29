@@ -67,7 +67,7 @@ export const ModalDate = () => {
         </div>
 
       }
-      {showCalendar == true && inputValue != "" ? <Calendar month={id} year={inputValue} /> : <Calendar month={monthToday} year={yearToday} />}
+      {showCalendar == true && inputValue != "" ? <Calendar selectMonth={id} selectYear={inputValue} /> : <Calendar selectMonth={monthToday} selectYear={yearToday} />}
     </div>
 
   )

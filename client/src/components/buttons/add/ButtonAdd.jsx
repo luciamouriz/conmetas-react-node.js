@@ -1,4 +1,4 @@
-import { useState } from "react"
+import React, { useState } from "react"
 import { ModalAdd } from "../../modal-add/ModalAdd";
 import { Modal } from "../../modal/Modal";
 import { MyProvider } from "../../MyProvider";
@@ -8,29 +8,25 @@ export const ButtonAdd = ({ day, month, year }) => {
 
   const [showComponent, setshowComponent] = useState(false);
 
-  /* Cerramos la ventana ModalCreate*/
+  /* Cerramos la ventana Modal*/
   const handleClickClose = () => {
     setshowComponent(false);
   }
 
-  /*Nos aparece la ventana de ModalCreate*/
+  /*Nos aparece la ventana de Modal*/
   const handleClickAdd = event => {
     setshowComponent(true)
   }
 
-  /*Al dar click al boton añadir, nos aparece el ModalCreate. 
-  A este le pasamos la funcion cerrar para que desde el ModalHeader lo podamos cerrar
-  es decir, el valor de showComponent sera false y no aparecera la ventana*/
+
   return (
-    <>
+    <React.Fragment>
       <button className="button-add" onClick={handleClickAdd}>+</button>
-      {showComponent &&
-        <MyProvider day={day} month={month} year={year}>
-          <Modal close={handleClickClose}> {/* close: Cerramos ventana modal */}
-            <ModalAdd closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}
-          </Modal>
-        </MyProvider>
-      }
-    </>
+      <MyProvider day={day} month={month} year={year}>
+        <Modal show={showComponent} close={handleClickClose}> {/* close: Cerramos ventana modal */}
+          <ModalAdd closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}
+        </Modal>
+      </MyProvider>
+    </React.Fragment>
   )
 }

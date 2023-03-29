@@ -22,8 +22,8 @@ export const InputOnlyLetters = () => {
     }
 
     return (
-        <>
+        
             <input className="input" type="text" value={inputValue} onChange={handleChange} onKeyPress={handleInputLetters} />
-        </>
+        
     )
 }
