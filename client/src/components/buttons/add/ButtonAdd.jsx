@@ -4,17 +4,19 @@ import { Modal } from "../../modal/Modal";
 import { MyProvider } from "../../MyProvider";
 
 
-export const ButtonAdd = ({ day, month, year }) => {
+export const ButtonAdd = ({ day, month, year, refbg }) => {
 
   const [showComponent, setshowComponent] = useState(false);
 
   /* Cerramos la ventana Modal*/
   const handleClickClose = () => {
+    refbg.current.style.display = 'none';
     setshowComponent(false);
   }
 
   /*Nos aparece la ventana de Modal*/
   const handleClickAdd = event => {
+    refbg.current.style.display = 'block';
     setshowComponent(true)
   }
 

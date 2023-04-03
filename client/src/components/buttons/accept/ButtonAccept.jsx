@@ -2,7 +2,7 @@
 import { AddGoals } from '../../data/AddGoals';
 import randomcolor from 'randomcolor';
 import io from 'socket.io-client';
-import { GetOneLongGoal } from '../../data/GetOneLongGoal';
+import { GetOneGoal } from '../../data/GetOneGoal';
 import { useEffect, useState } from 'react';
 const socket = io('http://localhost:5000');
 
@@ -16,7 +16,7 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
      * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
      */
     useEffect(() => {
-        idLTG && GetOneLongGoal(idLTG).then(response => setLongGoal(response.data));
+        idLTG && GetOneGoal(idLTG,"long-goals").then(response => setLongGoal(response.data));
     }, [idLTG]);
 
 

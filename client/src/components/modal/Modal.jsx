@@ -6,7 +6,7 @@ export const Modal = ({ children, show, close }) => {
     const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const { day, month, year } = useContext(MyContext);
 
-    
+
 
     /**
      * Ventana Modal, que aparecera al dar click a añadir una meta en una fecha elegida del caledario
@@ -16,17 +16,15 @@ export const Modal = ({ children, show, close }) => {
     return (
         <React.Fragment>
             {show &&
-                <>
-                    <div onClick={close} className="bg-block"></div>
-                    <div className="modal-wrapper">
-                        <div className='modal-header'>
-                            <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div>
-                            <p>{day} {months[month]} {year}</p>
-                            <button className="close-modal-add" onClick={close}>X</button>
-                        </div>
-                        {children}
+                <div className="modal-wrapper">
+                    <div className='modal-header'>
+                        <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div>
+                        <p>{day} {months[month]} {year}</p>
+                        <button className="close-modal-add" onClick={close}>X</button>
                     </div>
-                </>}
+                    {children}
+                </div>
+            }
         </React.Fragment>
     )
 }

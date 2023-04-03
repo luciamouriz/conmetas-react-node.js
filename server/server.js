@@ -1,17 +1,17 @@
 require("dotenv").config({ path: "./config.env" });
 const express = require("express");
 const mongoose = require("./db/conn");
-const useRoutes = require("./routes/goals")
 const app = express()
 const http = require('http').createServer(app);
 //Añadimos CORS para que el cliente pueda conectarse y hacer peticiones a nuestro servidor
 const io = require('socket.io')(http, {
   cors: {
     origin: "http://127.0.0.1:5173",
-    methods: ["GET", "POST"]
+    methods: ["GET", "POST", "DELETE"]
   }
 });
 const cors = require("cors");
+const useRoutes = require("./routes/goals")(io)
 const port = process.env.PORT || 5000;
 
 
@@ -33,6 +33,12 @@ io.on('connection', (socket) => {
     // hacer algo con los datos recibidos del cliente
     io.emit('messageResponse', data);
   });
+
+  /* socket.on('goalDelete', (id) => {
+    console.log("Responde Servidor: "+id);
+    // hacer algo con los datos recibidos del cliente
+    io.emit('goalDeleted', id);
+  }); */
 
   socket.on('disconnect', () => {
     console.log(`Socket ${socket.id} disconnected`);

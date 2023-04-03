@@ -16,8 +16,13 @@ export const GetShortGoals = () => {
             setGoals(goals => [...goals, res]);
         });
 
+        socket.on('messageResponse2', id => {
+            setGoals(goals => goals.filter(meta => meta.id !== id));
+        });
+
         return () => {
             socket.off('messageResponse');
+            socket.off('messageResponse2');
         }
     }, []);
 

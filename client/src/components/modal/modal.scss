@@ -1,8 +1,10 @@
 @use "../../styles/config.scss" as conf;
 
+
+
 .modal-wrapper {
     position: fixed;
-    top:40%;
+    top: 40%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 596px;
@@ -53,11 +55,3 @@
     }
 }
 
-.bg-block {
-    position: absolute;
-    width: 100%;
-    top: -5%;
-    left: 0%;
-    bottom: 0%;
-    background-color: #7f5eab47;
-}

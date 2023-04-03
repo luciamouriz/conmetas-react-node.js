@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-export const Input = ({ onChange }) => {
+export const Input = ({ onChange, value }) => {
 
     const inputRef = useRef(null)
 
@@ -26,7 +26,7 @@ export const Input = ({ onChange }) => {
 
 
     return (
-        <input ref={inputRef} className="input" type="text" onChange={handleChange} onClick={handleClick} />
+        <input ref={inputRef} className="input" value={value} type="text" onChange={handleChange} onClick={handleClick} />
 
     )
 }

@@ -16,8 +16,14 @@ export const GetLongGoals = () => {
             setGoals(goals => [...goals, res]);
         });
 
+        socket.on('goalDeleted', id => {
+            console.log(goals.filter(goal => goal._id !== id))
+            setGoals(goals => goals.filter(meta => meta._id !== id));
+        });
+
         return () => {
             socket.off('messageResponse');
+            socket.off('goalDeleted');
         }
         
     }, []);
