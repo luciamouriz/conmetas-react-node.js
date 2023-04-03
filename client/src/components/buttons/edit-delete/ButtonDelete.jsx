@@ -1,18 +1,20 @@
 import imgdelete from "../../../assets/delete.svg";
 import { DeleteOneGoal } from "../../data/DeleteOneGoal";
+import axios from 'axios';
+import { useEffect, useState } from 'react';
 
 export const ButtonDelete = ({ idGoal }) => {
 
-    /**
-     * Controlamos que la meta a corto plazo no supere la fecha de la meta a largo plazo.
-     * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
-     */
+    const [shortGoals, setShortGoals] = useState([]);
+
+    useEffect(() => {
+        axios.get('http://localhost:5000/api/short-goals')
+            .then(response => setShortGoals(response.data));
+    }, []);
+
     const handleDeleteGoal = () => {
-
-        DeleteOneGoal(idGoal.id, idGoal.class)/* .then(response => {
-            socket.emit('messageDelete', idGoal.id, idGoal.class)
-        }) */
-
+        const relatedShortGoals = shortGoals.filter(meta => idGoal.id === meta.ref_long_goals);
+        DeleteOneGoal(idGoal.id, idGoal.class, relatedShortGoals)
     }
 
 

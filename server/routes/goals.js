@@ -9,8 +9,10 @@ module.exports = function (io) {
         const user = await longGoalsSchema(req.body)
         user
             .save()
-            .then(data => {
-                res.json(data);
+            .then((data) => {
+                io.emit('longGoalPost', data)
+                console.log("Meta " + data + " se a añadido.");
+                res.json(data)
             })
             .catch((error) => res.json({ message: error }))
     });
@@ -37,9 +39,9 @@ module.exports = function (io) {
         longGoalsSchema
             .findByIdAndDelete(id)
             .then(() => {
-                io.emit('goalDeleted', id)
-                console.log("Goal with id " + id + " has been deleted.");
-                res.json({ message: 'Successfully deleted.' })
+                io.emit('longGoalDelete', id)
+                console.log("Meta Long con id " + id + " ha sido eliminada.");
+                res.json({ message: 'Successfully deletedDDD.' })
             })
             .catch((error) => res.json({ message: error }));
     });
@@ -49,7 +51,11 @@ module.exports = function (io) {
         const user = shortGoalsSchema(req.body)
         user
             .save()
-            .then((data) => res.json(data))
+            .then((data) => {
+                io.emit('shortGoalPost', data)
+                console.log("Meta " + data + " se a añadido.");
+                res.json(data)
+            })
             .catch((error) => res.json({ message: error }))
     });
 
@@ -74,7 +80,11 @@ module.exports = function (io) {
         const { id } = req.params;
         shortGoalsSchema
             .findByIdAndDelete(id)
-            .then(() => res.json({ message: 'Successfully deleted.' }))
+            .then(() => {
+                io.emit('shortGoalDelete', id)
+                console.log("Meta Short con id " + id + " ha sido eliminada.");
+                res.json({ message: 'Successfully deleted.' })
+            })
             .catch((error) => res.json({ message: error }));
     });
 

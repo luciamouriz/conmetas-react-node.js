@@ -1,11 +1,11 @@
 import { ButtonDelete } from './ButtonDelete'
 import { ButtonEdit } from './ButtonEdit'
 
-export const ButtonsEditDelete = ({ day, month, year, refbg, idGoal, onMouseOut }) => {
+export const ButtonsEditDelete = ({ day, month, year, refbg, idGoal, mouseLeave }) => {
 
-    console.log(idGoal)
+
     return (
-        <div className='buttons-edit-delete' onMouseLeave={onMouseOut}>
+        <div className='buttons-edit-delete' onMouseLeave={mouseLeave}>
             <ButtonEdit day={day} month={month} year={year} refbg={refbg} idGoal={idGoal} />
             <ButtonDelete idGoal={idGoal}/>
         </div>

@@ -12,18 +12,19 @@ export const GetLongGoals = () => {
         axios.get('http://localhost:5000/api/long-goals')
             .then(response => setGoals(response.data));
 
-        socket.on('messageResponse', res => {
+        socket.on('longGoalPost', res => {
             setGoals(goals => [...goals, res]);
         });
 
-        socket.on('goalDeleted', id => {
-            console.log(goals.filter(goal => goal._id !== id))
-            setGoals(goals => goals.filter(meta => meta._id !== id));
+        socket.on('longGoalDelete', id => {
+            console.log("long: "+goals.filter(goal => goal._id !== id))
+            setGoals(goals => goals.filter(goal => goal._id !== id));
         });
 
         return () => {
-            socket.off('messageResponse');
-            socket.off('goalDeleted');
+            socket.off('shortGoalDelete');
+            socket.off('longGoalPost');
+           
         }
         
     }, []);

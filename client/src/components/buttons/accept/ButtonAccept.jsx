@@ -42,10 +42,10 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
             });
 
 
-            AddGoals(date, radio, hour, name, idLTG, randomColor).then(response => {
+            AddGoals(date, radio, hour, name, idLTG, randomColor)/* .then(response => {
                 console.log(response.data)
                 socket.emit('message', response.data); // emitir el mensaje usando el socket
-            })
+            }) */
 
             closeAccept() //Al dar aceptar se cerrara la ventana 
 

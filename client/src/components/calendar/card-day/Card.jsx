@@ -14,6 +14,10 @@ export const Card = ({ day, month, year, classname, data, refbg }) => {
         setShowButtonEdit(true)
     }
 
+    const handleCloseButtonEditDelete = event => {
+        setShowButtonEdit(false)
+    }
+
     //Controlamos el filtrado de fechas, el objeto Date no añade en los meses el 0 delante, lo añadimos aqui
     const numMonth = (Number(month) + 1).toString().padStart(2, "0");
     const numDay = day.toString().padStart(2, "0");
@@ -24,7 +28,7 @@ export const Card = ({ day, month, year, classname, data, refbg }) => {
             <div className={classname}>
                 <div className="num-day">{day}</div>
                 <ButtonAdd day={day} month={month} year={year} refbg={refbg} />
-                {showButtonEdit && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} refbg={refbg} />}
+                {showButtonEdit && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} refbg={refbg} mouseLeave={handleCloseButtonEditDelete}/>}
                 <div className='data'>
                     {data.dataLong.map((goal2) => (
                         <React.Fragment key={goal2._id}>

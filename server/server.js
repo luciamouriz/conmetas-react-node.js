@@ -28,17 +28,6 @@ app.use('/api', useRoutes) //api/users
 io.on('connection', (socket) => {
   console.log(`Socket ${socket.id} connected`);
 
-  socket.on('message', (data) => {
-    console.log(data);
-    // hacer algo con los datos recibidos del cliente
-    io.emit('messageResponse', data);
-  });
-
-  /* socket.on('goalDelete', (id) => {
-    console.log("Responde Servidor: "+id);
-    // hacer algo con los datos recibidos del cliente
-    io.emit('goalDeleted', id);
-  }); */
 
   socket.on('disconnect', () => {
     console.log(`Socket ${socket.id} disconnected`);

@@ -12,18 +12,20 @@ export const GetShortGoals = () => {
         axios.get('http://localhost:5000/api/short-goals')
             .then(response => setGoals(response.data));
 
-        socket.on('messageResponse', res => {
+        socket.on('shortGoalPost', res => {
             setGoals(goals => [...goals, res]);
         });
 
-        socket.on('messageResponse2', id => {
-            setGoals(goals => goals.filter(meta => meta.id !== id));
+        socket.on('shortGoalDelete', id => {
+            setGoals(goals => goals.filter(meta => meta._id !== id));
         });
 
         return () => {
-            socket.off('messageResponse');
-            socket.off('messageResponse2');
+            socket.off('longGoalDelete');
+            socket.off('shortGoalPost');
+            
         }
+
     }, []);
 
 
