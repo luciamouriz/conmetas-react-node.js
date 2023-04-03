@@ -1,12 +1,12 @@
 import React, { useContext, useEffect } from "react"
 import { useState } from "react"
-import { ButtonAccept } from "../buttons/accept/ButtonAccept"
-import { ComboBox } from "../combobox/ComboBox"
-import { GetOneGoal } from "../data/GetOneGoal"
-import { Input } from "../inputs/Input"
-import { InputTime } from "../inputs/InputTime"
-import { Radio } from "../inputs/Radio"
-import { MyContext } from '../MyProvider'
+import { ButtonAccept } from "../../buttons/accept/ButtonAccept"
+import { ComboBox } from "../../combobox/ComboBox"
+import { GetOneGoal } from "../../data/GetOneGoal"
+import { Input } from "../../inputs/Input"
+import { InputTime } from "../../inputs/InputTime"
+import { Radio } from "../../inputs/Radio"
+import { MyContext } from '../../MyProvider'
 
 export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 

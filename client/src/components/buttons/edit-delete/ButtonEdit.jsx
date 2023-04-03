@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import imgedit from "../../../assets/edit.svg";
-import { ModalAddGoals } from "../../modal-add-goals/ModalAddGoals";
-import { ModalEditGoals } from "../../modal-edit-goals/ModalEditGoals";
-import { Modal } from "../../modal/Modal";
+import { ModalAddGoals } from "../../modals/modal-add-goals/ModalAddGoals";
+import { ModalEditGoals } from "../../modals/modal-edit-goals/ModalEditGoals";
+import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 
 

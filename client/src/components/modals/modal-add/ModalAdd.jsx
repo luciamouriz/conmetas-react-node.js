@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useContext } from 'react';
 import { ModalAddGoals } from '../modal-add-goals/ModalAddGoals';
-import { MyContext, MyProvider } from '../MyProvider';
+import { MyContext, MyProvider } from '../../MyProvider';
 
 export const ModalAdd = ({ closeAccept }) => {
 

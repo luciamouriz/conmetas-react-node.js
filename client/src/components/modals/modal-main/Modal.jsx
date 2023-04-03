@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
-import iconadd from "../../assets/add.svg";
-import { MyContext } from "../MyProvider";
+import iconadd from "../../../assets/add.svg";
+import { MyContext } from "../../MyProvider";
 export const Modal = ({ children, show, close }) => {
 
     const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];

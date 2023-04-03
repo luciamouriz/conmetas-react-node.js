@@ -10,7 +10,7 @@ export const Card = ({ day, month, year, classname, data, refbg }) => {
     const [showIdGoal, setShowIdGoal] = useState(-1)
 
     const handleShowButtonEditDelete = event => {
-        setShowIdGoal({id: event.currentTarget.id, class: event.currentTarget.className})
+        setShowIdGoal({id: event.currentTarget.id, classname: event.currentTarget.className})
         setShowButtonEdit(true)
     }
 

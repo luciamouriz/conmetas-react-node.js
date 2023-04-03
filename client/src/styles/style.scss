@@ -11,7 +11,8 @@
 @forward "../components/calendar/calendar";
 @forward "../components/combobox/combobox.scss";
 @forward "../components/inputs/inputs.scss";
-@forward "../components/modal-add/modal-add.scss";
-@forward "../components/modal-add-goals/modal-add-goals.scss";
-@forward "../components/modal/modal.scss";
-@forward "../components/modal-date/modal-date.scss";
+@forward "../components/modals/modal-add/modal-add.scss";
+@forward "../components/modals/modal-add-goals/modal-add-goals.scss";
+@forward "../components/modals/modal-date/modal-date.scss";
+@forward "../components/modals/modal-main/modal.scss";
+@forward "../components/modals/modal-delete/modal-delete.scss";

@@ -1,12 +1,12 @@
 import React, { useContext } from "react"
 import { useState } from "react"
-import { ButtonAccept } from "../buttons/accept/ButtonAccept"
-import { ButtonBack } from "../buttons/back/ButtonBack"
-import { ComboBox } from "../combobox/ComboBox"
-import { Input } from "../inputs/Input"
-import { InputTime } from "../inputs/InputTime"
-import { Radio } from "../inputs/Radio"
-import { MyContext } from '../MyProvider'
+import { ButtonAccept } from "../../buttons/accept/ButtonAccept"
+import { ButtonBack } from "../../buttons/back/ButtonBack"
+import { ComboBox } from "../../combobox/ComboBox"
+import { Input } from "../../inputs/Input"
+import { InputTime } from "../../inputs/InputTime"
+import { Radio } from "../../inputs/Radio"
+import { MyContext } from '../../MyProvider'
 
 export const ModalAddGoals = ({ back, closeAccept }) => {
 

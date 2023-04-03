@@ -1,10 +1,8 @@
 
 import { AddGoals } from '../../data/AddGoals';
 import randomcolor from 'randomcolor';
-import io from 'socket.io-client';
 import { GetOneGoal } from '../../data/GetOneGoal';
 import { useEffect, useState } from 'react';
-const socket = io('http://localhost:5000');
 
 export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, closeAccept }) => {
 
@@ -42,11 +40,7 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
             });
 
 
-            AddGoals(date, radio, hour, name, idLTG, randomColor)/* .then(response => {
-                console.log(response.data)
-                socket.emit('message', response.data); // emitir el mensaje usando el socket
-            }) */
-
+            AddGoals(date, radio, hour, name, idLTG, randomColor)
             closeAccept() //Al dar aceptar se cerrara la ventana 
 
         }

@@ -42,7 +42,7 @@ export const Calendar = ({ selectMonth, selectYear }) => {
     return (
         <React.Fragment>
             <div ref={bgBlock} onClick={close} className="bg-block"></div>
-            <div className="calendar-wrapper">
+            <div className="calendar-wrapper" id={"wrapper"}>
                 {days.map((day) => {
                     //ON los dias que corresponden al mes. Mes del array con mes seleccionado
                     if (day.month == selectMonth) {

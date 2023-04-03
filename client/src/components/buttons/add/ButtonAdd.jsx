@@ -1,6 +1,6 @@
 import React, { useState } from "react"
-import { ModalAdd } from "../../modal-add/ModalAdd";
-import { Modal } from "../../modal/Modal";
+import { ModalAdd } from "../../modals/modal-add/ModalAdd";
+import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 
 
