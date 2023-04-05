@@ -26,7 +26,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
      * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
      */
     useEffect(() => {
-        idGoal.id && GetOneGoal(idGoal.id, idGoal.class).then(response => {
+        idGoal.id && GetOneGoal(idGoal.id, idGoal.classname).then(response => {
             setGoal(response.data)
             setInputDesc(response.data.description)
             setSelectCombo(response.data.ref_long_goals)
@@ -65,19 +65,19 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 
         <div className="form">
             <div className="radios">
-                {idGoal.class == "long-goals" ?
+                {idGoal.classname == "long-goals" ?
                     <>
-                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true} />
-                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false} />
+                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true}/>
+                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false}/>
                     </>
-                    : idGoal.class == "short-goals" &&
+                    : idGoal.classname == "short-goals" &&
                     <>
-                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false} />
-                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true} />
+                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false}/>
+                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true}/>
                     </>
                 }
             </div>
-            {idGoal.class == "short-goals" ?
+            {idGoal.classname == "short-goals" ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">
@@ -98,7 +98,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 
                     </div>
                     <div className="buttons-back-accept">
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} />
+                        <ButtonAccept hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "PATCH", idGoal: idGoal}}/>
                     </div>
                 </React.Fragment>
                 :
@@ -110,7 +110,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         <div className="validation">{validation}</div>
                     </div>
                     <div className="buttons-back-accept">
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} />
+                        <ButtonAccept name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "PATCH", idGoal: idGoal}}/>
                     </div>
                 </React.Fragment>}
         </div>

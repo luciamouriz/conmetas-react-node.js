@@ -21,10 +21,6 @@ const shortGoalsSchema = mongoose.Schema({
     ref_long_goals: {
         type: String,
         required: true
-
-    },
-    ref_object: {
-        type: Object
     }
 
 });

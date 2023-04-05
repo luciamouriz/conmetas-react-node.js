@@ -59,8 +59,8 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
 
         <div className="form">
             <div className="radios">
-                <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} />
-                <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} />
+                <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} classname={"radio"}/>
+                <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} classname={"radio"}/>
             </div>
             {inputRadio == "c" ?
                 <React.Fragment>
@@ -84,7 +84,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                     </div>
                     <div className="buttons-back-accept">
                         <ButtonBack back={back} />
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} />
+                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "POST"}}/>
                     </div>
                 </React.Fragment>
                 :
@@ -97,7 +97,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                     </div>
                     <div className="buttons-back-accept">
                         <ButtonBack back={back} />
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} />
+                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "POST"}}/>
                     </div>
                 </React.Fragment>}
         </div>

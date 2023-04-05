@@ -46,7 +46,21 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
+    router.patch('/long-goals/:id', (req, res) => {
+        const { id } = req.params;
+        const { description } = longGoalsSchema(req.body);
+        longGoalsSchema
+            .findByIdAndUpdate(id, { description })
+            .then((data) => {
+                io.emit('longGoalPatch', { id: id, data: data });
+                console.log("Meta Long con id " + id + " ha sido actualizada.");
+                res.json(data)
+            })
+            .catch((error) => res.json({ message: error }));
+    });
 
+
+    //SHORT GOALS
     router.post('/short-goals', (req, res) => {
         const user = shortGoalsSchema(req.body)
         user
@@ -84,6 +98,19 @@ module.exports = function (io) {
                 io.emit('shortGoalDelete', id)
                 console.log("Meta Short con id " + id + " ha sido eliminada.");
                 res.json({ message: 'Successfully deleted.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
+    router.patch('/short-goals/:id', (req, res) => {
+        const { id } = req.params;
+        const { description, start_time, end_time, ref_long_goals } = shortGoalsSchema(req.body)
+        shortGoalsSchema
+            .findByIdAndUpdate(id, { description, start_time, end_time, ref_long_goals })
+            .then((data) => {
+               io.emit('shortGoalPatch', { id: id, data: data });
+                console.log("Meta Short con id " + id + " ha sido actualizada.");
+                res.json(data)
             })
             .catch((error) => res.json({ message: error }));
     });

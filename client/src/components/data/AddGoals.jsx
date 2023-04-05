@@ -32,8 +32,7 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
             "start_time": hour.hour1,
             "end_time": hour.hour2,
             "radio": radio,
-            "ref_long_goals": idLTG,
-            "ref_object" : null
+            "ref_long_goals": idLTG
 
         };
 

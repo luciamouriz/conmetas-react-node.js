@@ -16,6 +16,10 @@ export const GetShortGoals = () => {
             setGoals(goals => [...goals, res]);
         });
 
+        socket.on('shortGoalPatch', res => {
+            setGoals(goals => [...goals, res]);
+        });
+
         socket.on('shortGoalDelete', id => {
             setGoals(goals => goals.filter(meta => meta._id !== id));
         });
@@ -23,6 +27,7 @@ export const GetShortGoals = () => {
         return () => {
             socket.off('longGoalDelete');
             socket.off('shortGoalPost');
+            socket.off('shortGoalPatch');
             
         }
 

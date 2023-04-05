@@ -3,18 +3,18 @@ import { AddGoals } from '../../data/AddGoals';
 import randomcolor from 'randomcolor';
 import { GetOneGoal } from '../../data/GetOneGoal';
 import { useEffect, useState } from 'react';
+import { UpdateGoal } from '../../data/UpdateGoal';
 
-export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, closeAccept }) => {
+export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
 
 
     const [longGoal, setLongGoal] = useState(null);
-
     /**
      * Controlamos que la meta a corto plazo no supere la fecha de la meta a largo plazo.
      * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
      */
     useEffect(() => {
-        idLTG && GetOneGoal(idLTG,"long-goals").then(response => setLongGoal(response.data));
+        idLTG && GetOneGoal(idLTG, "long-goals").then(response => setLongGoal(response.data));
     }, [idLTG]);
 
 
@@ -39,8 +39,9 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
                 hue: 'random'
             });
 
-
-            AddGoals(date, radio, hour, name, idLTG, randomColor)
+            createOrUpdate.methods === "POST" ?
+                AddGoals(date, radio, hour, name, idLTG, randomColor)
+                : UpdateGoal(hour, name, idLTG, createOrUpdate.idGoal)
             closeAccept() //Al dar aceptar se cerrara la ventana 
 
         }

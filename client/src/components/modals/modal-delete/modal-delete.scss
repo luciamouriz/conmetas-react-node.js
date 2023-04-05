@@ -7,9 +7,43 @@
     top: 40%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 596px;
-    height: 420px;
+    width: 496px;
+    height: 320px;
     z-index: 300;
     background-color: var(--white-color);
     box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 40px;
+
+    .warning-modal-delete {
+        margin: 40px 70px 40px 70px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        img {
+            width: 15%;
+        }
+    }
+
+    .buttons-modal-delete {
+        display: flex;
+        gap: 30px;
+    }
+}
+
+.bg-block-delete {
+    position: absolute;
+    width: 100%;
+    top: -5%;
+    left: 0%;
+    bottom: 0%;
+    z-index: 300;
+    background-color: rgba(167, 75, 229, 0.131)
 }
