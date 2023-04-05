@@ -5,19 +5,17 @@ import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 
 
-export const ButtonEdit = ({ day, month, year, refbg, idGoal}) => {
+export const ButtonEdit = ({ day, month, year, idGoal}) => {
 
     const [showComponent, setshowComponent] = useState(false);
 
     /* Cerramos Modal*/
     const handleClickClose = () => {
-        refbg.current.style.display = 'none';
         setshowComponent(false);
     }
 
     /*Abrimos Modal*/
     const handleClickAdd = event => {
-        refbg.current.style.display = 'block';
         setshowComponent(true)
     }
 
@@ -29,7 +27,7 @@ export const ButtonEdit = ({ day, month, year, refbg, idGoal}) => {
                 <span>Editar</span>
             </button>
             <MyProvider day={day} month={month} year={year}>
-                <Modal show={showComponent} close={handleClickClose}> {/* close: Cerramos ventana modal */}
+                <Modal show={showComponent} close={handleClickClose} editOrCreate={"EDIT"}> {/* close: Cerramos ventana modal */}
                     <ModalEditGoals idGoal={idGoal} closeAccept={handleClickClose} /> {/*Cerramos Modal al dar al boton Aceptar*/}
                 </Modal>
             </MyProvider>

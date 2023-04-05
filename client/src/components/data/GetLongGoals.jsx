@@ -17,12 +17,9 @@ export const GetLongGoals = () => {
         });
 
         socket.on('longGoalPatch', updatedGoal => {
-            
             setGoals(goals => goals.map(goal => {
-                console.log(goal._id +" update: "+updatedGoal.id)
                 if (goal._id === updatedGoal.id) {
-                    console.log(updatedGoal.data)
-                    return updatedGoal.data;
+                    return { ...goal, description: updatedGoal.data.description };
                 } else {
                     return goal;
                 }
@@ -30,14 +27,13 @@ export const GetLongGoals = () => {
         });
 
         socket.on('longGoalDelete', id => {
-            console.log("long: " + goals.filter(goal => goal._id !== id))
             setGoals(goals => goals.filter(goal => goal._id !== id));
         });
 
         return () => {
             socket.off('shortGoalDelete');
             socket.off('longGoalPost');
-            socket.off('longGoalPatch');
+            socket.off('shortGoalPatch');
 
         }
 

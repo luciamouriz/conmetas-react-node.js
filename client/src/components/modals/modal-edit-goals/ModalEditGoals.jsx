@@ -97,7 +97,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         </div>
 
                     </div>
-                    <div className="buttons-back-accept">
+                    <div className="button-accept-edit">
                         <ButtonAccept hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "PATCH", idGoal: idGoal}}/>
                     </div>
                 </React.Fragment>
@@ -109,7 +109,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         <Input onChange={handleInputDescChange} value={inputDesc} />
                         <div className="validation">{validation}</div>
                     </div>
-                    <div className="buttons-back-accept">
+                    <div className="button-accept-edit">
                         <ButtonAccept name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "PATCH", idGoal: idGoal}}/>
                     </div>
                 </React.Fragment>}

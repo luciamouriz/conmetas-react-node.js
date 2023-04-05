@@ -41,7 +41,7 @@
             @include conf.hover-button;
         }
 
-        .icon-add {
+        .icon-add, .icon-edit {
             display: flex;
             gap: 20px;
         }
@@ -55,3 +55,12 @@
     }
 }
 
+.bg-block-main {
+    position: absolute;
+    width: 100%;
+    top: -5%;
+    left: 0%;
+    bottom: 0%;
+    z-index: 30;
+    background-color:rgba(167, 75, 229, 0.131)
+}

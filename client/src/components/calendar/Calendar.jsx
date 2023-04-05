@@ -12,7 +12,6 @@ export const Calendar = ({ selectMonth, selectYear }) => {
     let days = [];
     const dataLongGoals = GetLongGoals();
     const dataShortGoals = GetShortGoals();
-    const bgBlock = useRef(null)
 
     //Buscar dia de la semana del dia 1 del mes:
     let firstDayMonth = new Date(selectYear, selectMonth, "1") //buscar primer día del mes
@@ -41,7 +40,6 @@ export const Calendar = ({ selectMonth, selectYear }) => {
 
     return (
         <React.Fragment>
-            <div ref={bgBlock} onClick={close} className="bg-block"></div>
             <div className="calendar-wrapper" id={"wrapper"}>
                 {days.map((day) => {
                     //ON los dias que corresponden al mes. Mes del array con mes seleccionado
@@ -50,17 +48,17 @@ export const Calendar = ({ selectMonth, selectYear }) => {
                         //O si el mes es menor que el actual (hoy) 
                         if (day.day < dayToday && selectMonth == monthToday || selectMonth < monthToday) {
                             return (
-                                <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-off" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} refbg={bgBlock}/>
+                                <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-off" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                             )
                         } else {
                             //Dia Actual
                             if (day.day == dayToday && selectMonth == monthToday) {
                                 return (
-                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on active" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} refbg={bgBlock}/>
+                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on active" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
                             } else {
                                 return (
-                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} refbg={bgBlock}/>
+                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
                             }
                         }

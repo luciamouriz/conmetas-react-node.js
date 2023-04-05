@@ -16,8 +16,20 @@ export const GetShortGoals = () => {
             setGoals(goals => [...goals, res]);
         });
 
-        socket.on('shortGoalPatch', res => {
-            setGoals(goals => [...goals, res]);
+        socket.on('shortGoalPatch', updatedGoal => {
+            setGoals(goals => goals.map(goal => {
+                if (goal._id === updatedGoal.id) {
+                    return {
+                        ...goal,
+                        description: updatedGoal.data.description,
+                        start_time: updatedGoal.data.start_time,
+                        end_time: updatedGoal.data.end_time,
+                        ref_long_goals: updatedGoal.data.ref_long_goals
+                    };
+                } else {
+                    return goal;
+                }
+            }));
         });
 
         socket.on('shortGoalDelete', id => {
@@ -28,7 +40,7 @@ export const GetShortGoals = () => {
             socket.off('longGoalDelete');
             socket.off('shortGoalPost');
             socket.off('shortGoalPatch');
-            
+
         }
 
     }, []);

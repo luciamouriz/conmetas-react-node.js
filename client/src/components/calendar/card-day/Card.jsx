@@ -4,7 +4,7 @@ import { ButtonSeeMore } from '../../buttons/see-more/ButtonSeeMore'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 
-export const Card = ({ day, month, year, classname, data, refbg }) => {
+export const Card = ({ day, month, year, classname, data }) => {
 
     const [showButtonEdit, setShowButtonEdit] = useState(false)
     const [showIdGoal, setShowIdGoal] = useState(-1)
@@ -29,8 +29,8 @@ export const Card = ({ day, month, year, classname, data, refbg }) => {
         <>
             <div className={classname}>
                 <div className="num-day">{day}</div>
-                <ButtonAdd day={day} month={month} year={year} refbg={refbg} />
-                {showButtonEdit && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} refbg={refbg} activeOnMouseLeave={activeOnMouseLeave} />}
+                <ButtonAdd day={day} month={month} year={year} />
+                {showButtonEdit && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} activeOnMouseLeave={activeOnMouseLeave} />}
                 <div className='data'>
                     {data.dataLong.map((goal2) => (
                         <React.Fragment key={goal2._id}>

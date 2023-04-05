@@ -52,7 +52,7 @@ module.exports = function (io) {
         longGoalsSchema
             .findByIdAndUpdate(id, { description })
             .then((data) => {
-                io.emit('longGoalPatch', { id: id, data: data });
+                io.emit('longGoalPatch', { id: id, data: { description } });
                 console.log("Meta Long con id " + id + " ha sido actualizada.");
                 res.json(data)
             })
@@ -108,7 +108,7 @@ module.exports = function (io) {
         shortGoalsSchema
             .findByIdAndUpdate(id, { description, start_time, end_time, ref_long_goals })
             .then((data) => {
-               io.emit('shortGoalPatch', { id: id, data: data });
+               io.emit('shortGoalPatch', { id: id, data: { description: description, start_time: start_time, end_time: end_time, ref_long_goals: ref_long_goals } });
                 console.log("Meta Short con id " + id + " ha sido actualizada.");
                 res.json(data)
             })
