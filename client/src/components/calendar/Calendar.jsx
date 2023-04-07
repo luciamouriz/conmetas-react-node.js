@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { GetLongGoals } from "../data/GetLongGoals";
 import { GetShortGoals } from "../data/GetShortGoals";
 import { Card } from "./card-day/Card";
+import { CardRectangle } from "./card-day/CardRectangle";
 
 
 export const Calendar = ({ selectMonth, selectYear }) => {
@@ -10,6 +11,7 @@ export const Calendar = ({ selectMonth, selectYear }) => {
     let dayToday = today.getDate();
     let monthToday = today.getMonth();
     let days = [];
+
     const dataLongGoals = GetLongGoals();
     const dataShortGoals = GetShortGoals();
 
@@ -37,6 +39,12 @@ export const Calendar = ({ selectMonth, selectYear }) => {
 
     }
 
+    const week = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
+
+    const dayWeek = (day) => {
+        const dayW = new Date(selectYear, selectMonth, day);
+        return week[dayW.getDay()];
+    }
 
     return (
         <React.Fragment>
@@ -74,8 +82,19 @@ export const Calendar = ({ selectMonth, selectYear }) => {
                 )}
             </div>
 
+            {/*     Calendario completo, una vista completa de tus objetivos.
+            Si el dia es mayor que el dia de hoy y el mes que hemos seleccionado es igual al mes que corresponde los dias que vamos a añadir
+            tendremos nuestro calendario apartir del dia de hoy, si no un calendario de los dias de los meses completo */}
             <div className="calendar-rectangle">
-                {/*   <CardDayRectangle days={days} selectMonth={selectMonth} selectYear={selectYear} goals={getDataGoals} /> */}
+                {days.map((day) => (
+                    <>
+                        {day.day >= dayToday && selectMonth == day.month ?
+                            <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} />
+                            : selectMonth != monthToday && selectMonth == day.month &&
+                            <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} />
+                        }
+                    </>
+                ))}
             </div>
         </React.Fragment>
     )

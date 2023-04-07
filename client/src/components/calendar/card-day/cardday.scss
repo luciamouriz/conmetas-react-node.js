@@ -107,6 +107,7 @@
             flex-direction: row;
             padding: 10px 10px 10px 10px;
             gap: 30px;
+           
 
             img {
                 width: 20%;
@@ -157,6 +158,7 @@
 
 
 .card-rectangle {
+    position: relative;
     margin-top: 20px;
     width: 1147px;
     min-height: 118px;
