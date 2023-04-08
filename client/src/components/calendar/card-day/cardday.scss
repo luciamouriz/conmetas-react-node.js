@@ -237,7 +237,30 @@
     }
 }
 
-.disabled-color {
+.card-rectangle.activated{
+    background-color: var(--primary-color-light);
+    border: 3px solid var(--primary-color);
+}
+
+.card-rectangle.disabled {
+    background-color: var(--gray-light);
+
+    .data {
+        .long-goals {
+            cursor: default;
+            &:hover {
+                border: 3px transparent solid;
+            }
+        }
+
+        .short-goals {
+            cursor: default;
+            &:hover {
+                border: 3px transparent solid;
+            }
+        }
+    }
+
     .day {
         background-color: var(--gray-light);
     }

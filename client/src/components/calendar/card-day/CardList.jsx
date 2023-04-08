@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 
-export const CardList = (day, month, year, dataShortGoals, dataLongGoals) => {
+export const CardList = (day, month, year, dataShortGoals, dataLongGoals, activeButton) => {
 
 
     /**
@@ -40,7 +40,7 @@ export const CardList = (day, month, year, dataShortGoals, dataLongGoals) => {
 
     return (
         <>
-            {showButtonEdit && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} activeOnMouseLeave={activeOnMouseLeave} />}
+            {showButtonEdit && activeButton && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} activeOnMouseLeave={activeOnMouseLeave} />}
             <div className='data'>
                 {dataLongGoals.map((goal2) => (
                     <React.Fragment key={goal2._id}>

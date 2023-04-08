@@ -10,6 +10,7 @@ export const Calendar = ({ selectMonth, selectYear }) => {
     let today = new Date()
     let dayToday = today.getDate();
     let monthToday = today.getMonth();
+    let yearToday = today.getFullYear();
     let days = [];
 
     const dataLongGoals = GetLongGoals();
@@ -54,13 +55,13 @@ export const Calendar = ({ selectMonth, selectYear }) => {
                     if (day.month == selectMonth) {
                         //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
                         //O si el mes es menor que el actual (hoy) 
-                        if (day.day < dayToday && selectMonth == monthToday || selectMonth < monthToday) {
+                        if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
                             return (
                                 <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-off" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                             )
                         } else {
                             //Dia Actual
-                            if (day.day == dayToday && selectMonth == monthToday) {
+                            if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
                                 return (
                                     <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on active" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
@@ -86,12 +87,32 @@ export const Calendar = ({ selectMonth, selectYear }) => {
             Si el dia es mayor que el dia de hoy y el mes que hemos seleccionado es igual al mes que corresponde los dias que vamos a añadir
             tendremos nuestro calendario apartir del dia de hoy, si no un calendario de los dias de los meses completo */}
             <div className="calendar-rectangle">
-                {days.map((day) => (
-                    <>
-                        {monthToday > selectMonth ? <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} activeColor={false} />
-                            : selectMonth == day.month && <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} activeColor={true} />}
-                    </>
-                ))}
+                {days.map((day) => {
+                    //ON los dias que corresponden al mes. Mes del array con mes seleccionado
+                    if (day.month == selectMonth) {
+                        //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
+                        //O si el mes es menor que el actual (hoy) 
+                        if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
+                            return (
+                                <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} classname={"disabled"} />
+                            )
+                        } else {
+                            //Dia Actual
+                            if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
+                                return (
+                                    <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} classname={"activated"} />
+                                )
+                            } else {
+                                return (
+                                    <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} />
+                                )
+                            }
+                        }
+
+                    }
+
+                }
+                )}
             </div>
         </React.Fragment>
     )

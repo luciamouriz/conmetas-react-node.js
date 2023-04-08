@@ -5,9 +5,9 @@ export const ButtonsEditDelete = ({ day, month, year, refbg, idGoal, activeOnMou
 
     return (
 
-        <div className='buttons-edit-delete' /* onMouseLeave={activeOnMouseLeave} */ >
+        <div className='buttons-edit-delete' onMouseLeave={activeOnMouseLeave} >
             <ButtonEdit day={day} month={month} year={year} refbg={refbg} idGoal={idGoal}/>
-            <ButtonDelete idGoal={idGoal} activeOnMouseLeave={activeOnMouseLeave}/>
+            <ButtonDelete idGoal={idGoal}/>
         </div>
 
 

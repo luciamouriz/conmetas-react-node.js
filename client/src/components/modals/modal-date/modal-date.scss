@@ -5,16 +5,16 @@
     position: relative;
     padding: 30px;
 
-    .week-calendar{
+    .week-calendar {
         display: grid;
-        grid-template-columns: repeat(7,1fr);
+        grid-template-columns: repeat(7, 1fr);
         text-align: center;
         text-transform: uppercase;
         margin-bottom: 30px;
         font-weight: 500;
     }
 
-    
+
 
     .title-calendar {
         font-size: 20px;
@@ -32,7 +32,7 @@
             margin-bottom: 50px;
             border: 1px solid;
             cursor: pointer;
-    
+
             @include conf.hover-button;
         }
     }
@@ -49,7 +49,7 @@
         flex-direction: column;
         align-items: center;
         gap: 40px;
-
+        z-index: 300;
 
         input {
 
