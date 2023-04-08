@@ -17,10 +17,10 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
      * Esta ventana tendra un encabezado-icono-fecha-icono de cerrar ventana y el fondo en blanco al que añadiremos
      * otro componente
      */
-    return ReactDOM.createPortal(
-        <div>
+    return (
+        <>
             {show &&
-                <div className="bg-block-main">
+                ReactDOM.createPortal(<div className="bg-block-main">
                     <div className="modal-wrapper">
                         <div className='modal-header'>
                             {editOrCreate === "CREATE" ?
@@ -31,13 +31,10 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
                         </div>
                         {children}
                     </div>
-                </div>
+                </div>, document.getElementById("wrapper"))
             }
-        </div>, document.getElementById('wrapper')
+        </>
     )
 }
 
 
-const modalRoot = document.createElement('div');
-modalRoot.setAttribute('id', 'wrapper');
-document.body.appendChild(modalRoot);

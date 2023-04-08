@@ -27,7 +27,7 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
     }
 
     //Creamos un portal para poder añadirlo al DOM que hemos elegido en este caso wrapper, asi se añadira dentro de wrapper
-    return ReactDOM.createPortal(
+    return (
         <div className="bg-block-delete">
             <div className='modal-delete'>
                 <div className='warning-modal-delete'>
@@ -39,14 +39,8 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
                     <ButtonAcceptDelete click={handleDelete} />
                     <ButtonCancelDelete close={close} />
                 </div>
-
             </div>
-        </div>,
-        document.getElementById('wrapper')
+        </div>
     )
 }
 
-
-const modalRoot = document.createElement('div');
-modalRoot.setAttribute('id', 'wrapper');
-document.body.appendChild(modalRoot);

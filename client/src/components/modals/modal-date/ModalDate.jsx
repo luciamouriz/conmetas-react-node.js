@@ -44,7 +44,7 @@ export const ModalDate = () => {
 
 
   return (
-    <div className="uidate-wrapper" >
+    <div className="uidate-wrapper">
       <p className="title-calendar">CALENDARIO / <button onClick={handleClickUIDate}>{id != "" ? `${months[id]} ${inputValue}` : `${months[monthToday]} ${yearToday}`}</button></p>
       <div className="week-calendar">
         <p>Lunes</p>

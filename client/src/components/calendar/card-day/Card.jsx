@@ -1,4 +1,5 @@
 import { ButtonAdd } from '../../buttons/add/ButtonAdd'
+import { ButtonAddDisabled } from '../../buttons/add/ButtonAddDisabled'
 import { ButtonSeeMore } from '../../buttons/see-more/ButtonSeeMore'
 import { CardList } from './CardList';
 
@@ -8,7 +9,7 @@ export const Card = ({ day, month, year, classname, data }) => {
 
         <div className={classname}>
             <div className="num-day">{day}</div>
-            <ButtonAdd day={day} month={month} year={year} />
+            {classname === "card-day-off" ? <ButtonAddDisabled /> : <ButtonAdd day={day} month={month} year={year} />}
             {CardList(day, month, year, data.dataShort, data.dataLong)}
             <ButtonSeeMore day={day} />
         </div>

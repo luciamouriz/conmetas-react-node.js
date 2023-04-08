@@ -29,7 +29,6 @@ export const ModalAdd = ({ closeAccept }) => {
             {showComponent && <MyProvider day={day} month={month} year={year}>
                 <ModalAddGoals back={handleshowAdd} closeAccept={closeAccept} />
             </MyProvider>}
-
         </React.Fragment>
 
 

@@ -88,11 +88,8 @@ export const Calendar = ({ selectMonth, selectYear }) => {
             <div className="calendar-rectangle">
                 {days.map((day) => (
                     <>
-                        {day.day >= dayToday && selectMonth == day.month ?
-                            <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} />
-                            : selectMonth != monthToday && selectMonth == day.month &&
-                            <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} />
-                        }
+                        {monthToday > selectMonth ? <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} activeColor={false} />
+                            : selectMonth == day.month && <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayWeek={dayWeek(day.day)} activeColor={true} />}
                     </>
                 ))}
             </div>

@@ -4,6 +4,11 @@ import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 
 export const CardList = (day, month, year, dataShortGoals, dataLongGoals) => {
 
+
+    /**
+     * Logica de todas las tarjetas de los dias del calendario
+     */
+    
     const [showButtonEdit, setShowButtonEdit] = useState(false)
     const [showIdGoal, setShowIdGoal] = useState(-1)
 
