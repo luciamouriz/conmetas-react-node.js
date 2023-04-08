@@ -1,6 +1,5 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
-import ReactDOM from 'react-dom';
 import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete';
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
 import { DeleteOneGoal } from '../../data/DeleteOneGoal';
@@ -37,7 +36,7 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
                 </div>
                 <div className='buttons-modal-delete'>
                     <ButtonAcceptDelete click={handleDelete} />
-                    <ButtonCancelDelete close={close} />
+                    <ButtonCancelDelete close={close} activeOnMouseLeave={activeOnMouseLeave}/>
                 </div>
             </div>
         </div>

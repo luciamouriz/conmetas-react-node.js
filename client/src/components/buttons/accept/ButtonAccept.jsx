@@ -39,6 +39,7 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
                 hue: 'random'
             });
 
+
             createOrUpdate.methods === "POST" ?
                 AddGoals(date, radio, hour, name, idLTG, randomColor)
                 : UpdateGoal(hour, name, idLTG, createOrUpdate.idGoal)

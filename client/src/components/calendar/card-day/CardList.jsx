@@ -8,7 +8,7 @@ export const CardList = (day, month, year, dataShortGoals, dataLongGoals, active
     /**
      * Logica de todas las tarjetas de los dias del calendario
      */
-    
+
     const [showButtonEdit, setShowButtonEdit] = useState(false)
     const [showIdGoal, setShowIdGoal] = useState(-1)
 
@@ -39,33 +39,32 @@ export const CardList = (day, month, year, dataShortGoals, dataLongGoals, active
     }
 
     return (
-        <>
+        <div className='data' onMouseLeave={activeOnMouseLeave}>
             {showButtonEdit && activeButton && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} activeOnMouseLeave={activeOnMouseLeave} />}
-            <div className='data'>
-                {dataLongGoals.map((goal2) => (
-                    <React.Fragment key={goal2._id}>
-                        {year + "-" + numMonth + "-" + numDay === goal2.date &&
-                            <div onClick={handleShowButtonEditDelete} className='long-goals' id={goal2._id} style={{ backgroundColor: styleGoals(goal2) }}>
-                                <div>
-                                    <span>Objetivo Final</span>
-                                    <p>{goal2.description}</p>
-                                </div>
-                                <img src={finalGoal} alt="final goal" />
+            {dataLongGoals.map((goal2) => (
+                <React.Fragment key={goal2._id}>
+                    {year + "-" + numMonth + "-" + numDay === goal2.date &&
+                        <div onClick={handleShowButtonEditDelete} className='long-goals' id={goal2._id} style={{ backgroundColor: styleGoals(goal2) }}>
+                            <div>
+                                <span>Objetivo Final</span>
+                                <p>{goal2.description}</p>
                             </div>
-                        }
-                        {dataShortGoals.map((goal1) => (
-                            year + "-" + numMonth + "-" + numDay === goal1.date &&
-                            goal2._id == goal1.ref_long_goals &&
-                            <div onClick={handleShowButtonEditDelete} className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
-                                {goal1.start_time != "" && goal1.end_time != "" ?
-                                    `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
-                                <span>{goal1.description.length > 17 ? goal1.description.substring(0, 20) + "..." : goal1.description.substring(0, 20)}</span>
-                            </div>
+                            <img src={finalGoal} alt="final goal" />
+                        </div>
+                    }
+                    {dataShortGoals.map((goal1) => (
+                        year + "-" + numMonth + "-" + numDay === goal1.date &&
+                        goal2._id == goal1.ref_long_goals &&
+                        <div onClick={handleShowButtonEditDelete} className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
+                            {goal1.start_time != "" && goal1.end_time != "" ?
+                                `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
+                            <span>{goal1.description.length > 17 ? goal1.description.substring(0, 20) + "..." : goal1.description.substring(0, 20)}</span>
+                        </div>
 
-                        ))}
-                    </React.Fragment>
-                ))}
-            </div>
-        </>
+                    ))}
+                </React.Fragment>
+            ))}
+        </div>
+
     )
 }

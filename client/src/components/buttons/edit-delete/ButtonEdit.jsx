@@ -5,13 +5,14 @@ import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 
 
-export const ButtonEdit = ({ day, month, year, idGoal}) => {
+export const ButtonEdit = ({ day, month, year, idGoal, activeOnMouseLeave}) => {
 
     const [showComponent, setshowComponent] = useState(false);
 
     /* Cerramos Modal*/
     const handleClickClose = () => {
         setshowComponent(false);
+        activeOnMouseLeave() //Cerramos botones editar y eliminar
     }
 
     /*Abrimos Modal*/

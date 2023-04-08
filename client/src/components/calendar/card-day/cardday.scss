@@ -271,3 +271,12 @@
     background-color: var(--primary-color-light);
     border: 3px solid var(--primary-color);
 }
+
+
+//Posicion de los botones de editar y eliminar
+.buttons-edit-delete {
+    position: absolute;
+    top: 22%;
+    left: 40%;
+    z-index: 10;
+}

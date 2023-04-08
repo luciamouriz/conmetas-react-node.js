@@ -2,15 +2,11 @@
 
 
 .buttons-edit-delete {
-    position: absolute;
     background-color: var(--white-color);
     width: 114px;
     height: 76px;
     border: 0.5px solid #9D9D9D;
     border-radius: 3px;
-    top: 50%;
-    left: 40%;
-    z-index: 10;
     
     .button-edit,
     .button-delete {
@@ -22,20 +18,25 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
+        cursor: pointer;
         span {
             padding-left: 13px;
             font-family: var(--font-montserratAlter);
         }
     }
 
+    .button-edit{
+        &:hover{
+            background-color:var(--primary-color-light);
+        }
+    }
     .button-delete {
         background-color: var(--color-error);
         color: var(--white-color);
-        
+        &:hover{
+            background-color: var(--color-error-hover);
+        }
     }
-
-
 
 }
 

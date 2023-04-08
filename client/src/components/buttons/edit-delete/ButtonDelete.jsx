@@ -24,10 +24,9 @@ export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
 
     return (
         <>
-            {showModal &&
-                ReactDOM.createPortal(
-                    <ModalDelete idGoal={idGoal} close={handleCloseModal} activeOnMouseLeave={activeOnMouseLeave} />
-                    , document.getElementById('wrapper'))}
+            {showModal && ReactDOM.createPortal(
+                <ModalDelete idGoal={idGoal} close={handleCloseModal} activeOnMouseLeave={activeOnMouseLeave} />
+                , document.getElementById('wrapper'))}
             <button onClick={handleDeleteGoal} className='button-delete'>
                 <img src={imgdelete} />
                 <span>Borrar</span>
