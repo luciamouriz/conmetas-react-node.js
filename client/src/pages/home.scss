@@ -1,0 +1,26 @@
+.date-today {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .today {
+        color: var(--secondary-color);
+        font-weight: 500;
+        font-size: 35px;
+        margin-right: 11em;
+    }
+
+    .date {
+        text-transform: uppercase;
+        font-weight: 400;
+        font-size: 50px;
+        line-height: 61px;
+    }
+
+    .phrase {
+        font-style: italic;
+        font-weight: 300;
+        font-size: 22px;
+    }
+}

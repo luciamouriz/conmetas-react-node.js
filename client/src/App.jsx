@@ -3,8 +3,8 @@ import { useState } from "react";
 import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
 import { Routes, Route } from 'react-router-dom'
-import { Home } from "./pages/Home";
-import { Calendar } from "./pages/Calendar";
+import { MyDay } from "./pages/MyDay";
+import { Goals } from "./pages/Goals";
 
 export default function App() {
 
@@ -31,8 +31,8 @@ export default function App() {
             <Header />
             <Aside close={closeAside} />
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/calendar" element={<Calendar />} />
+                <Route path="/" element={<MyDay />} />
+                <Route path="/calendar" element={<Goals />} />
             </Routes>
         </div>
 
