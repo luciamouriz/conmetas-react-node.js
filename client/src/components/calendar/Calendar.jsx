@@ -4,6 +4,7 @@ import { GetShortGoals } from "../data/GetShortGoals";
 import { Card } from "./card-day/Card";
 import { CardRectangle } from "./card-day/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
+import { CardDay } from "./card-day/CardDay";
 
 
 export const Calendar = ({ selectMonth, selectYear }) => {
@@ -16,6 +17,9 @@ export const Calendar = ({ selectMonth, selectYear }) => {
 
     const dataLongGoals = GetLongGoals();
     const dataShortGoals = GetShortGoals();
+    const week = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
+    const [valueFilter, setValueFilter] = useState([])
+
 
     //Buscar dia de la semana del dia 1 del mes:
     let firstDayMonth = new Date(selectYear, selectMonth, "1") //buscar primer día del mes
@@ -41,16 +45,15 @@ export const Calendar = ({ selectMonth, selectYear }) => {
 
     }
 
-    const week = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
+
     const dayWeek = (day) => {
         const dayW = new Date(selectYear, selectMonth, day);
         return week[dayW.getDay()];
     }
 
-    const [valueFilter, setValueFilter] = useState([])
+
     const handleChange = event => {
         setValueFilter(event.currentTarget.value)
-
     }
 
 
@@ -65,17 +68,17 @@ export const Calendar = ({ selectMonth, selectYear }) => {
 
                         if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
                             return (
-                                <Card day={day.day} month={selectMonth} year={selectYear} classname={"disabled"} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                <CardDay day={day.day} month={selectMonth} year={selectYear} classname={"disabled"} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                             )
                         } else {
                             //Dia Actual
                             if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
                                 return (
-                                    <Card day={day.day} month={selectMonth} year={selectYear} classname={"active"} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                    <CardDay day={day.day} month={selectMonth} year={selectYear} classname={"active"} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
                             } else {
                                 return (
-                                    <Card day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                    <CardDay day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
                             }
                         }
@@ -91,7 +94,7 @@ export const Calendar = ({ selectMonth, selectYear }) => {
                 )}
             </div>
             {selectMonth >= monthToday &&
-            <ComboFilter handleChange={handleChange} />}
+                <ComboFilter handleChange={handleChange} />}
 
             {/*     Calendario completo, una vista completa de tus objetivos.
             Si el dia es mayor que el dia de hoy y el mes que hemos seleccionado es igual al mes que corresponde los dias que vamos a añadir

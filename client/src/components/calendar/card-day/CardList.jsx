@@ -8,7 +8,6 @@ export const CardList = (day, month, year, dataShortGoals, dataLongGoals, active
     /**
      * Logica de todas las tarjetas de los dias del calendario
      */
-
     const [showButtonEdit, setShowButtonEdit] = useState(false)
     const [showIdGoal, setShowIdGoal] = useState(-1)
 
