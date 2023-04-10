@@ -1,0 +1,23 @@
+import React from 'react'
+import arrow from "../../assets/arrow-combo.svg"
+
+
+
+export const ComboFilter = ({ handleChange }) => {
+
+
+  return (
+    <select onChange={handleChange} className='combobox filter' style={{
+      WebkitAppearance: 'none',
+      MozAppearance: 'none',
+      appearance: 'none',
+      backgroundImage: `url(${arrow})`,
+      backgroundRepeat: 'no-repeat',
+      backgroundPosition: '96%',
+    }}>
+      <option value={0}>Todos los días</option>
+      <option value={1}>Días activos</option>
+      <option value={2}>Días inactivos</option>
+    </select>
+  )
+}

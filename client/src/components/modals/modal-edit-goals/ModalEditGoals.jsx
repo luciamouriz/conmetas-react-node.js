@@ -1,7 +1,7 @@
 import React, { useContext, useEffect } from "react"
 import { useState } from "react"
 import { ButtonAccept } from "../../buttons/accept/ButtonAccept"
-import { ComboBox } from "../../combobox/ComboBox"
+import { ComboLongGoal } from "../../combobox/ComboLongGoal"
 import { GetOneGoal } from "../../data/GetOneGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
@@ -92,7 +92,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
-                            <ComboBox onChange={handleSelectComboChange} value={selectCombo}/>
+                            <ComboLongGoal onChange={handleSelectComboChange} value={selectCombo}/>
                             <div className="validation">{validation}</div>
                         </div>
 

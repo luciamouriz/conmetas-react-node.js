@@ -1,8 +1,9 @@
-import React, { useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { GetLongGoals } from "../data/GetLongGoals";
 import { GetShortGoals } from "../data/GetShortGoals";
 import { Card } from "./card-day/Card";
 import { CardRectangle } from "./card-day/CardRectangle";
+import { ComboFilter } from "../combobox/ComboFilter";
 
 
 export const Calendar = ({ selectMonth, selectYear }) => {
@@ -41,40 +42,47 @@ export const Calendar = ({ selectMonth, selectYear }) => {
     }
 
     const week = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
-
     const dayWeek = (day) => {
         const dayW = new Date(selectYear, selectMonth, day);
         return week[dayW.getDay()];
     }
 
+    const [valueFilter, setValueFilter] = useState([])
+    const handleChange = event => {
+        setValueFilter(event.currentTarget.value)
+
+    }
+
+
     return (
         <React.Fragment>
             <div className="calendar-wrapper" id={"wrapper"}>
                 {days.map((day) => {
-                    //ON los dias que corresponden al mes. Mes del array con mes seleccionado
+                    //Dias que corresponden al mes. Mes del array con mes seleccionado
                     if (day.month == selectMonth) {
                         //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
                         //O si el mes es menor que el actual (hoy) 
+
                         if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
                             return (
-                                <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-off" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                <Card day={day.day} month={selectMonth} year={selectYear} classname={"disabled"} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                             )
                         } else {
                             //Dia Actual
                             if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
                                 return (
-                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on active" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                    <Card day={day.day} month={selectMonth} year={selectYear} classname={"active"} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
                             } else {
                                 return (
-                                    <Card day={day.day} month={selectMonth} year={selectYear} classname="card-day-on" data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
+                                    <Card day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />
                                 )
                             }
                         }
 
                     } else {
                         //OFF los dias que no entran en el mes
-                        return (<div className="card-day-off-a">
+                        return (<div className="card-day-off">
                             <div className="num-day">{day.day}</div>
                         </div>)
                     }
@@ -82,30 +90,39 @@ export const Calendar = ({ selectMonth, selectYear }) => {
                 }
                 )}
             </div>
+            {selectMonth >= monthToday &&
+            <ComboFilter handleChange={handleChange} />}
 
             {/*     Calendario completo, una vista completa de tus objetivos.
             Si el dia es mayor que el dia de hoy y el mes que hemos seleccionado es igual al mes que corresponde los dias que vamos a añadir
             tendremos nuestro calendario apartir del dia de hoy, si no un calendario de los dias de los meses completo */}
             <div className="calendar-rectangle">
                 {days.map((day) => {
-                    //ON los dias que corresponden al mes. Mes del array con mes seleccionado
+                    //Dias que corresponden al mes. Mes del array con mes seleccionado
                     if (day.month == selectMonth) {
                         //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
-                        //O si el mes es menor que el actual (hoy) 
+                        //O si el mes es menor que el actual (hoy)
                         if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
-                            return (
-                                <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} classname={"disabled"} />
-                            )
+                            if (valueFilter == 0 || valueFilter == 2) {
+                                return (
+                                    <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} classname={"disabled"} />
+                                )
+                            }
                         } else {
+
                             //Dia Actual
                             if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
-                                return (
-                                    <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} classname={"activated"} />
-                                )
+                                if (valueFilter == 0 || valueFilter == 1) {
+                                    return (
+                                        <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} classname={"activated"} />
+                                    )
+                                }
                             } else {
-                                return (
-                                    <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} />
-                                )
+                                if (valueFilter == 0 || valueFilter == 1) {
+                                    return (
+                                        <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} dayweek={dayWeek(day.day)} />
+                                    )
+                                }
                             }
                         }
 

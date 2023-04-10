@@ -7,10 +7,15 @@ export const Card = ({ day, month, year, classname, data }) => {
 
     return (
 
-        <div className={classname}>
+        <div className={`card-day ${classname}`}>
             <div className="num-day">{day}</div>
-            {classname === "card-day-off" ? <ButtonAddDisabled /> : <ButtonAdd day={day} month={month} year={year} />}
-            {CardList(day, month, year, data.dataShort, data.dataLong, true)}
+            {classname === "disabled" ? <ButtonAddDisabled /> : <ButtonAdd day={day} month={month} year={year} />}
+            
+            {/* Metodo que cargara todas las metas a corto y largo plazo, le pasaremos el dia, mes y año, los datos de metas 
+            cortas y largas , luego un control de si activamos el boton de editar y eliminar que solo estara activo 
+            cuando los dias esten activos, luego otro control para que en el calendario completo se añada la descripcion completa
+            de metas */}
+            {CardList(day, month, year, data.dataShort, data.dataLong, true, true)}
             <ButtonSeeMore day={day} />
         </div>
 

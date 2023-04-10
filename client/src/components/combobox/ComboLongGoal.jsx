@@ -3,7 +3,7 @@ import arrow from "../../assets/arrow-combo.svg"
 import { GetLongGoals } from '../data/GetLongGoals'
 
 
-export const ComboBox = ({ onChange, value }) => {
+export const ComboLongGoal = ({ onChange, value }) => {
 
     let data = GetLongGoals();
     const comboRef = useRef(null)
