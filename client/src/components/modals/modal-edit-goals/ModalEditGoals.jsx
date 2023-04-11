@@ -6,28 +6,22 @@ import { GetOneGoal } from "../../data/GetOneGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
 import { Radio } from "../../inputs/Radio"
-import { MyContext } from '../../MyProvider'
 
 export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 
 
-
-    const [goal, setGoal] = useState([]);
     const [inputHour1, setInputHour1] = useState('');
     const [inputHour2, setInputHour2] = useState('');
     const [inputDesc, setInputDesc] = useState('');
-    const [inputRadio, setInputRadio] = useState('l');
     const [selectCombo, setSelectCombo] = useState('');
     const [validation, setValidation] = useState('');
-    const { day, month, year } = useContext(MyContext);
-    const numMonth = (Number(month) + 1).toString().padStart(2, "0");
+
     /**
      * Controlamos que la meta a corto plazo no supere la fecha de la meta a largo plazo.
      * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
      */
     useEffect(() => {
         idGoal.id && GetOneGoal(idGoal.id, idGoal.classname).then(response => {
-            setGoal(response.data)
             setInputDesc(response.data.description)
             setSelectCombo(response.data.ref_long_goals)
             setInputHour1(response.data.start_time)

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../../axios';
 import React, { useEffect, useState } from 'react'
 import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete';
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
@@ -13,7 +13,7 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
 
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/short-goals')
+        axios.get('short-goals')
             .then(response => setShortGoals(response.data));
     }, []);
 

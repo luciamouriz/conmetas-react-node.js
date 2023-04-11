@@ -3,6 +3,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    position: relative;
+
+    img {
+        position: absolute;
+        top: 1%;
+        left: 59%;
+    }
 
     .today {
         color: var(--secondary-color);
@@ -19,6 +26,7 @@
     }
 
     .phrase {
+        margin-top: 30px;
         font-style: italic;
         font-weight: 300;
         font-size: 22px;

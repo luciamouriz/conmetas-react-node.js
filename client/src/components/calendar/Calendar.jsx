@@ -1,24 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { GetLongGoals } from "../data/GetLongGoals";
 import { GetShortGoals } from "../data/GetShortGoals";
-import { Card } from "./card-day/Card";
 import { CardRectangle } from "./card-day/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
 import { CardDay } from "./card-day/CardDay";
-
+import { dayToday, monthToday, yearToday, week } from "../../constants";
 
 export const Calendar = ({ selectMonth, selectYear }) => {
 
-    let today = new Date()
-    let dayToday = today.getDate();
-    let monthToday = today.getMonth();
-    let yearToday = today.getFullYear();
-    let days = [];
-
+       
     const dataLongGoals = GetLongGoals();
     const dataShortGoals = GetShortGoals();
-    const week = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
     const [valueFilter, setValueFilter] = useState([])
+    let days = [];
 
 
     //Buscar dia de la semana del dia 1 del mes:

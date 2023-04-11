@@ -1,13 +1,9 @@
 import { useRef, useState } from "react"
 import { Calendar } from "../components/calendar/Calendar"
+import { months, monthToday, yearToday } from "../constants";
+
 
 export const Goals = () => {
-
-
-    let today = new Date();
-    let monthToday = today.getMonth();
-    let yearToday = today.getFullYear();
-    const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
 
     const [showCalendar, setShowCalendar] = useState(false);

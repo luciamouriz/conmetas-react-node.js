@@ -3,11 +3,10 @@ import iconadd from "../../../assets/iconadd.svg";
 import iconedit from "../../../assets/iconedit.svg";
 import { MyContext } from "../../MyProvider";
 import ReactDOM from 'react-dom';
-
+import { months } from "../../../constants";
 
 export const Modal = ({ children, show, close, editOrCreate }) => {
 
-    const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const { day, month, year } = useContext(MyContext);
 
 

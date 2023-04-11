@@ -1,10 +1,10 @@
-import axios from 'axios';
+import axios from "../../axios";
 
 
 export const UpdateGoal = async (hour, name, idLTG, idGoal) => {
 
 
-    const baseUrl = `http://localhost:5000/api/${idGoal.classname}/${idGoal.id}`;
+    const path = `${idGoal.classname}/${idGoal.id}`;
     const username = 'lucia';
     const password = 'conmetas';
     let data = {};
@@ -33,7 +33,7 @@ export const UpdateGoal = async (hour, name, idLTG, idGoal) => {
         };
 
 
-        return await axios.patch(baseUrl, data, config);
+        return await axios.patch(path, data, config);
 
     } else {
         console.log("Nombre: " + name)
@@ -44,7 +44,7 @@ export const UpdateGoal = async (hour, name, idLTG, idGoal) => {
         };
 
 
-        return await axios.patch(baseUrl, data, config)
+        return await axios.patch(path, data, config)
     }
 
 

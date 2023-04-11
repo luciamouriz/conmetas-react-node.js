@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
+import { dayToday, monthToday } from "../../constants";
 
 export const CardList = (day, month, year, dataShortGoals, dataLongGoals, activeButton, description) => {
-
 
     /**
      * Logica de todas las tarjetas de los dias del calendario
@@ -25,10 +25,6 @@ export const CardList = (day, month, year, dataShortGoals, dataLongGoals, active
     }
 
     const styleGoals = (goal2) => {
-        let today = new Date()
-        let dayToday = today.getDate();
-        let monthToday = today.getMonth();
-
         if (day < dayToday && month == monthToday || month < monthToday) {
             return 'var(--gray-dark)'
         } else {

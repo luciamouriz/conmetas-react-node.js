@@ -1,12 +1,11 @@
-import axios from 'axios';
+import axios from "../../axios";
 
 
 export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
 
 
-    const baseUrl = 'http://localhost:5000/api/';
-    const restPath = 'short-goals';
-    const restPath2 = 'long-goals';
+    const pathShort = 'short-goals';
+    const pathLong = 'long-goals';
     const username = 'lucia';
     const password = 'conmetas';
     let data = {};
@@ -37,7 +36,7 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
         };
 
        
-        return await axios.post(baseUrl + restPath, data, config);
+        return await axios.post(pathShort, data, config);
 
     } else {
         console.log("Fecha: " + date + " Nombre: " + name)
@@ -50,7 +49,7 @@ export const AddGoals = async (date, radio, hour, name, idLTG, color) => {
         };
 
         
-        return await axios.post(baseUrl + restPath2, data, config)
+        return await axios.post(pathLong, data, config)
     }
 
 

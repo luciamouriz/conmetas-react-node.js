@@ -1,9 +1,9 @@
 
 import { AddGoals } from '../../data/AddGoals';
-import randomcolor from 'randomcolor';
 import { GetOneGoal } from '../../data/GetOneGoal';
 import { useEffect, useState } from 'react';
 import { UpdateGoal } from '../../data/UpdateGoal';
+import { randomColor } from "../../../constants";
 
 export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
 
@@ -33,12 +33,6 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
             setValidation("*La hora de inicio tiene que completarse");
 
         } else {
-
-            const randomColor = randomcolor({
-                luminosity: 'light',
-                hue: 'random'
-            });
-
 
             createOrUpdate.methods === "POST" ?
                 AddGoals(date, radio, hour, name, idLTG, randomColor)
