@@ -11,7 +11,7 @@ export const MyDay = () => {
   const dataShortGoals = GetShortGoals();
   const dataLongGoals = GetLongGoals();
 
-  const itemCount = 5;
+  const itemCount = 6;
   let listItems = [];
   let day = dayToday;
 

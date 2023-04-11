@@ -49,8 +49,8 @@
     }
 
     .days-myday {
-        width: 300px;
-        height: 300px;
+        width: 250px;
+        height: 250px;
         justify-content: start;
         align-items: center;
         grid-row: 2;
@@ -67,6 +67,24 @@
 
         .num-day {
             font-size: 35px;
+        }
+
+        .data {
+            .long-goals {
+                cursor: default;
+
+                &:hover {
+                    border: 3px transparent solid;
+                }
+            }
+
+            .short-goals {
+                cursor: default;
+
+                &:hover {
+                    border: 3px transparent solid;
+                }
+            }
         }
     }
 }
