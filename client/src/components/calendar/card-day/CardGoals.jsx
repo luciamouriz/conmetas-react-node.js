@@ -2,6 +2,7 @@ import React from 'react'
 import { Card } from './Card'
 import { CardList } from './CardList'
 import { week } from "../../../constants";
+import { ButtonSeeMore } from '../../buttons/see-more/ButtonSeeMore';
 
 export const CardGoals = ({ day, month, year, classname, data }) => {
 
@@ -9,8 +10,9 @@ export const CardGoals = ({ day, month, year, classname, data }) => {
 
     return (
         <Card day={day} classname={classname}>
-            <p>{dayOfWeek}</p>
+            <div className='week'>{dayOfWeek}</div>
             {CardList(day, month, year, data.dataShort, data.dataLong, false, true)}
+            <ButtonSeeMore/>
         </Card>
     )
 }

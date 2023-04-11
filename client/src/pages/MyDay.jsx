@@ -16,7 +16,11 @@ export const MyDay = () => {
   let day = dayToday;
 
   for (let i = 1; i <= itemCount; i++) {
-    listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+    if (day === dayToday) {
+      listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+    } else {
+      listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+    }
     day = day + 1;
   }
 
@@ -27,9 +31,12 @@ export const MyDay = () => {
         <p className='date'>{dayToday} {months[monthToday]} {yearToday}</p><img src={spring} />
         <p className='phrase'>Céntrate hacia donde quieres ir, no en lo que temes</p>
       </div>
-
       <div className='recent-goals'>
         <p className='title-goals'>Objetivos <img src={triangle} /> {months[monthToday]}</p>
+        {listItems}
+      </div>
+      <div className='recent-goals'>
+        <p className='title-goals'>Actividades <img src={triangle} /> {months[monthToday]}</p>
         {listItems}
       </div>
     </main>

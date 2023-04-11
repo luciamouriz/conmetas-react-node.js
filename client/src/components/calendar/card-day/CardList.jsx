@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
-import { dayToday, monthToday } from "../../constants";
+import { dayToday, monthToday } from "../../../constants";
 
 export const CardList = (day, month, year, dataShortGoals, dataLongGoals, activeButton, description) => {
 

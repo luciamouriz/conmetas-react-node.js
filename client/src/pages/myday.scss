@@ -54,6 +54,19 @@
         justify-content: start;
         align-items: center;
         grid-row: 2;
+        font-size: 17px;
 
+        .week {
+            font-size: 20px;
+        }
+
+        p,
+        span {
+            font-size: 16px;
+        }
+
+        .num-day {
+            font-size: 35px;
+        }
     }
 }

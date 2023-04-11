@@ -1,30 +1,15 @@
 
 import { AddGoals } from '../../data/AddGoals';
-import { GetOneGoal } from '../../data/GetOneGoal';
-import { useEffect, useState } from 'react';
 import { UpdateGoal } from '../../data/UpdateGoal';
 import { randomColor } from "../../../constants";
 
 export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
-
-
-    const [longGoal, setLongGoal] = useState(null);
-    /**
-     * Controlamos que la meta a corto plazo no supere la fecha de la meta a largo plazo.
-     * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
-     */
-    useEffect(() => {
-        idLTG && GetOneGoal(idLTG, "long-goals").then(response => setLongGoal(response.data));
-    }, [idLTG]);
-
 
     const handleAddGoals = () => {
 
         //Validaciones 
         if (idLTG == "") {
             setValidation("*Tienes que añadirle una meta final a esta meta corta");
-        } else if (radio == "c" && date > longGoal.date) {
-            setValidation("*La meta corta tiene una fecha posterior a la fecha de su meta final");
         } else if (radio == "c" && name == "") {
             setValidation("*Falta descripción");
         } else if (radio == "l" && name == "") {
@@ -41,7 +26,6 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
 
         }
     }
-
 
     return (
 

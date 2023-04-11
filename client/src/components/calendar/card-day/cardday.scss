@@ -86,8 +86,27 @@
 .card-day.disabled {
     background: var(--gray-light);
     border: 0.5px solid #9D9D9D;
+
     .num-day {
         color: var(--gray-dark);
+    }
+
+    .data {
+        .long-goals {
+            cursor: default;
+
+            &:hover {
+                border: 3px transparent solid;
+            }
+        }
+
+        .short-goals {
+            cursor: default;
+
+            &:hover {
+                border: 3px transparent solid;
+            }
+        }
     }
 
 }
@@ -189,7 +208,7 @@
     }
 }
 
-.card-rectangle.activated{
+.card-rectangle.activated {
     background-color: var(--primary-color-light);
     border: 3px solid var(--primary-color);
 }
@@ -200,6 +219,7 @@
     .data {
         .long-goals {
             cursor: default;
+
             &:hover {
                 border: 3px transparent solid;
             }
@@ -207,6 +227,7 @@
 
         .short-goals {
             cursor: default;
+
             &:hover {
                 border: 3px transparent solid;
             }

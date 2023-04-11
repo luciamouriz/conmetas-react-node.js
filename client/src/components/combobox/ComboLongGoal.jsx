@@ -3,7 +3,7 @@ import arrow from "../../assets/arrow-combo.svg"
 import { GetLongGoals } from '../data/GetLongGoals'
 
 
-export const ComboLongGoal = ({ onChange, value }) => {
+export const ComboLongGoal = ({ day, month, onChange, value }) => {
 
     let data = GetLongGoals();
     const comboRef = useRef(null)
@@ -33,6 +33,7 @@ export const ComboLongGoal = ({ onChange, value }) => {
         }}>
             <option value="0">-Seleccionar Objetivo a largo plazo -</option>
             {data.map((data, index) =>
+                day < data.date.toString().substring(8, 10) && month < data.date.toString().substring(6, 7) &&
                 <option key={index} value={data._id}>{data.description}</option>
             )}
 

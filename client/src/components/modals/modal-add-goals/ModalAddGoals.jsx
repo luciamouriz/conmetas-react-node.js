@@ -77,7 +77,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
-                            <ComboLongGoal onChange={handleSelectComboChange} />
+                            <ComboLongGoal day={day} month={month} onChange={handleSelectComboChange} />
                             <div className="validation">{validation}</div>
                         </div>
 
