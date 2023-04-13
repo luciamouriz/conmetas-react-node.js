@@ -1,6 +1,6 @@
-import React, { useContext, useEffect } from "react"
+import React, { useEffect } from "react"
 import { useState } from "react"
-import { ButtonAccept } from "../../buttons/accept/ButtonAccept"
+import { ButtonAcceptGoals } from "../../buttons/accept/ButtonAcceptGoals"
 import { ComboLongGoal } from "../../combobox/ComboLongGoal"
 import { GetOneGoal } from "../../data/GetOneGoal"
 import { Input } from "../../inputs/Input"
@@ -27,7 +27,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
             setInputHour1(response.data.start_time)
             setInputHour2(response.data.end_time)
         });
-       
+
     }, [idGoal.id]);
 
 
@@ -61,13 +61,13 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
             <div className="radios">
                 {idGoal.classname == "long-goals" ?
                     <>
-                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true}/>
-                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false}/>
+                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true} />
+                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false} />
                     </>
                     : idGoal.classname == "short-goals" &&
                     <>
-                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false}/>
-                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true}/>
+                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false} />
+                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true} />
                     </>
                 }
             </div>
@@ -82,17 +82,17 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         </div>
                         <div>
                             <label>Descripción <span>*</span></label>
-                            <Input onChange={handleInputDescChange} value={inputDesc}/>
+                            <Input onChange={handleInputDescChange} value={inputDesc} />
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
-                            <ComboLongGoal onChange={handleSelectComboChange} value={selectCombo}/>
+                            <ComboLongGoal onChange={handleSelectComboChange} value={selectCombo} />
                             <div className="validation">{validation}</div>
                         </div>
 
                     </div>
                     <div className="button-accept-edit">
-                        <ButtonAccept hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "PATCH", idGoal: idGoal}}/>
+                        <ButtonAcceptGoals hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "PATCH", idGoal: idGoal }} />
                     </div>
                 </React.Fragment>
                 :
@@ -104,7 +104,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         <div className="validation">{validation}</div>
                     </div>
                     <div className="button-accept-edit">
-                        <ButtonAccept name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "PATCH", idGoal: idGoal}}/>
+                        <ButtonAcceptGoals name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "PATCH", idGoal: idGoal }} />
                     </div>
                 </React.Fragment>}
         </div>

@@ -2,8 +2,9 @@
 import { AddGoals } from '../../data/AddGoals';
 import { UpdateGoal } from '../../data/UpdateGoal';
 import { randomColor } from "../../../constants";
+import { PrimaryButton } from '../PrimaryButton';
 
-export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
+export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
 
     const handleAddGoals = () => {
 
@@ -29,7 +30,7 @@ export const ButtonAccept = ({ date, radio, hour, name, idLTG, setValidation, cl
 
     return (
 
-        <button onClick={handleAddGoals} className="button-accept">Aceptar</button>
+        <PrimaryButton handleClick={handleAddGoals} name={"Aceptar"}/>
 
     )
 }

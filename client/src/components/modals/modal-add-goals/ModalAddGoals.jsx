@@ -1,12 +1,13 @@
 import React, { useContext } from "react"
 import { useState } from "react"
-import { ButtonAccept } from "../../buttons/accept/ButtonAccept"
-import { ButtonBack } from "../../buttons/back/ButtonBack"
+import { ButtonAcceptGoals } from "../../buttons/accept/ButtonAcceptGoals"
 import { ComboLongGoal } from "../../combobox/ComboLongGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
 import { Radio } from "../../inputs/Radio"
 import { MyContext } from '../../MyProvider'
+import { SecondaryButton } from "../../buttons/SecondaryButton"
+import arrowBack from "../../../assets/arrow-back.svg"
 
 export const ModalAddGoals = ({ back, closeAccept }) => {
 
@@ -59,8 +60,8 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
 
         <div className="form">
             <div className="radios">
-                <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} classname={"radio"}/>
-                <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} classname={"radio"}/>
+                <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} classname={"radio"} />
+                <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} classname={"radio"} />
             </div>
             {inputRadio == "c" ?
                 <React.Fragment>
@@ -83,8 +84,10 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
 
                     </div>
                     <div className="buttons-back-accept">
-                        <ButtonBack back={back} />
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "POST"}}/>
+                        <SecondaryButton handleClick={back} name={"Atras"}>
+                            <img src={arrowBack} alt="Atras"/>
+                        </SecondaryButton>
+                        <ButtonAcceptGoals date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} />
                     </div>
                 </React.Fragment>
                 :
@@ -96,8 +99,10 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                         <div className="validation">{validation}</div>
                     </div>
                     <div className="buttons-back-accept">
-                        <ButtonBack back={back} />
-                        <ButtonAccept date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{methods: "POST"}}/>
+                        <SecondaryButton handleClick={back} name={"Atras"}>
+                            <img src={arrowBack} alt="Atras"/>
+                        </SecondaryButton>
+                        <ButtonAcceptGoals date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} />
                     </div>
                 </React.Fragment>}
         </div>
