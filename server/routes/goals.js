@@ -1,6 +1,7 @@
 const express = require("express")
 const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
+const userSchema = require("../models/user-model")
 const router = express.Router();
 
 
@@ -114,6 +115,20 @@ module.exports = function (io) {
             })
             .catch((error) => res.json({ message: error }));
     });
+
+
+    router.post('/users', (req, res) => {
+        const user = userSchema(req.body)
+        user
+            .save()
+            .then((data) => {
+               /*  io.emit('shortGoalPost', data) */
+                console.log("Usuario " + data + " se a añadido.");
+                res.json(data)
+            })
+            .catch((error) => res.json({ message: error }))
+    });
+
 
     return router
 }

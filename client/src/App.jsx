@@ -6,6 +6,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
 import { Goals } from "./pages/Goals";
 import { Login } from "./pages/Login";
+import { Register } from "./pages/Register";
 
 export default function App() {
 
@@ -33,9 +34,10 @@ export default function App() {
             <Header />
             <Routes>
                 <Route path="/" element={<Login />} />
+                <Route path="/register" element={<Register />} />
             </Routes>
             <div className={`container ${showAside && location.pathname !== "/" ? 'with-aside' : 'without-aside'}`}>
-                {location.pathname !== "/" && <Aside close={closeAside} />}
+                {location.pathname !== "/" && location.pathname !== "/register" && <Aside close={closeAside} />}
                 <Routes>
                     <Route path="/calendar" element={<Goals />} />
                     <Route path="/myday" element={<MyDay />} />

@@ -35,7 +35,7 @@ export const Aside = ({ close }) => {
 
             <aside style={{ display: visible ? "flex" : "none" }}>
                 <div className="menu">
-                    <NavLink to="/" className="link">
+                    <NavLink to="/myday" className="link">
                         <img src={sun} />
                         <p>MI DIA</p>
                     </NavLink>

@@ -11,9 +11,11 @@ export const Header = () => {
                 <button>
                     <img src={notification} />
                 </button>
-                <button>
-                    <img src={user} />
-                </button>
+                <Link to='/'>
+                    <button>
+                        <img src={user} />
+                    </button>
+                </Link>
             </div>
         </header>
     )

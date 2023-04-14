@@ -1,39 +1,117 @@
-.login-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    margin-top: 7em;
+.grid-login {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
 
-    .password-login,
-    .email-login {
+
+    .login-wrapper {
+        margin-top: 7em;
+    }
+
+    .register-wrapper {
+        margin-top: 3em;
+    }
+
+    .login-wrapper,
+    .register-wrapper {
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        align-items: center;
+        gap: 20px;
+        justify-self: start;
 
-    }
+        .password-login,
+        .email-login,
+        .password-register,
+        .user-register,
+        .email-register,
+        .rpassword-register,
+        .name-register,
+        .surnames-register {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
 
-    label {
-        align-self: flex-start;
-    }
+        }
 
-    p{
-        margin-top: 20px;
-    }
-    .buttons-login {
-        display: flex;
-        gap: 40px;
 
-        .secondary-button {
-            width: 207px;
+        label {
+            align-self: flex-start;
+        }
+
+        p {
+            margin-top: 20px;
+        }
+
+        .buttons-login {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+
+            .secondary-button {
+                width: 207px;
+            }
+        }
+
+        //Register
+        .title-register {
+            font-size: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+
+        .privacy-register {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70%;
+            gap: 20px;
+            margin-top: 20px;
+
+            .checkbox {
+                display: none;
+            }
+
+            label {
+                position: relative;
+                padding-left: 35px;
+                margin-bottom: 12px;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            label:before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 25px;
+                height: 25px;
+                border: 2px solid #ccc;
+                border-radius: 5px;
+            }
+
+            .checkbox:checked+label:before {
+                content: "";
+                text-align: center;
+                background-image: url(../assets/check.svg);
+                background-size: cover;
+                color: white;
+                background-color: var(--primary-color);
+            }
+
         }
     }
 
-    .img-login{
-        opacity: 0.5;
+    .cube {
+        height: 100vh;
+        background-color: var(--primary-color);
     }
 
-   
+    .img-login{
+        margin-top: 20px;
+        justify-self: center;
+    }
+
 }
