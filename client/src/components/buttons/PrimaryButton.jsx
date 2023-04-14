@@ -1,8 +1,8 @@
 import React from 'react'
 
-export const PrimaryButton = ({ handleClick, name }) => {
+export const PrimaryButton = ({ children, handleClick, name }) => {
     
     return (
-        <button onClick={handleClick} className="primary-button">{name}</button>
+        <button onClick={handleClick} className="primary-button">{children}{name}</button>
     )
 }

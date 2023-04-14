@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
 import { Goals } from "./pages/Goals";
 import { Login } from "./pages/Login";
@@ -10,7 +10,7 @@ import { Login } from "./pages/Login";
 export default function App() {
 
     const [showAside, setShowAside] = useState(true);
-
+    const location = useLocation();
 
     const closeAside = () => {
         if (showAside == true) {
@@ -21,7 +21,7 @@ export default function App() {
 
     }
 
-   
+
     return (
 
         /* 
@@ -29,15 +29,20 @@ export default function App() {
         * Por eso le pasamos la funcion closeAside, para que cuando demos click al boton de cerrar y abrir aside ,se actualize el showAside
         * y a la vez el contenedor grid
         */
-        <div className={`container ${showAside ? 'with-aside' : 'without-aside'}`}>
+        <>
             <Header />
-            <Aside close={closeAside} />
             <Routes>
-                <Route path="/" element={<MyDay />} />
-                <Route path="/calendar" element={<Goals />} />
-                <Route path="/login" element={<Login/>} />
+                <Route path="/" element={<Login />} />
             </Routes>
-        </div>
+            <div className={`container ${showAside && location.pathname !== "/" ? 'with-aside' : 'without-aside'}`}>
+                {location.pathname !== "/" && <Aside close={closeAside} />}
+                <Routes>
+                    <Route path="/calendar" element={<Goals />} />
+                    <Route path="/myday" element={<MyDay />} />
+                </Routes>
+            </div>
+
+        </>
 
 
     )
