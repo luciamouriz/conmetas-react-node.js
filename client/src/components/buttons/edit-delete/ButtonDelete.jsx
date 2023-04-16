@@ -1,8 +1,8 @@
 import imgdelete from "../../../assets/delete.svg";
-import { DeleteOneGoal } from "../../data/DeleteOneGoal";
 import { useState } from 'react';
 import { ModalDelete } from "../../modals/modal-delete/ModalDelete";
 import ReactDOM from 'react-dom';
+import { deleteOneGoal } from "../../../data/deleteOneGoal";
 
 export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
 
@@ -14,7 +14,7 @@ export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
         if (idGoal.classname === "long-goals") {
             setShowModal(true)
         } else {
-            DeleteOneGoal(idGoal.id, idGoal.classname)
+            deleteOneGoal(idGoal.id, idGoal.classname)
         }
     }
 

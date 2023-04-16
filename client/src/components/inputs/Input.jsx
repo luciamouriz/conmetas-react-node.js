@@ -2,7 +2,7 @@ export const Input = ({ onChange, value, type }) => {
 
 
     const handleChange = event => {
-        onChange(event.currentTarget.value)
+        onChange(event.target.value)
     }
 
     return (

@@ -1,7 +1,6 @@
-import axios from "../../axios";
+import axios from "../axios";
 
-export const AddUser = async (data) => {
-    const path = 'users';
+export const addApi = async (data, path) => {
     const username = 'lucia';
     const password = 'conmetas';
 

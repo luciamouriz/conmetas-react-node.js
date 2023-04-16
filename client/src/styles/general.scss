@@ -11,6 +11,9 @@
     font-family: var(--font-montserrat);
 }
 
+a {
+    text-decoration: none;
+}
 
 .container.with-aside {
     display: grid;
@@ -19,12 +22,6 @@
         "aside main main";
 }
 
-.container.without-aside {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-areas: "header header header"
-        "main main main ";
-}
 
 
 button {

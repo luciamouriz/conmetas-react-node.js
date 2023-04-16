@@ -1,7 +1,7 @@
 
-import { AddGoals } from '../../data/AddGoals';
-import { UpdateGoal } from '../../data/UpdateGoal';
 import { randomColor } from "../../../constants";
+import { addApi } from "../../../data/addApi";
+import { updateApi } from "../../../data/updateApi";
 import { PrimaryButton } from '../PrimaryButton';
 
 export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
@@ -20,9 +20,59 @@ export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidatio
 
         } else {
 
-            createOrUpdate.methods === "POST" ?
-                AddGoals(date, radio, hour, name, idLTG, randomColor)
-                : UpdateGoal(hour, name, idLTG, createOrUpdate.idGoal)
+            let data = {};
+            let path = '';
+
+            if (createOrUpdate.methods === "POST") {
+                if (radio === "c") {
+                    path = "short-goals"
+                    data = {
+
+                        "description": name,
+                        "date": date,
+                        "start_time": hour.hour1,
+                        "end_time": hour.hour2,
+                        "radio": radio,
+                        "ref_long_goals": idLTG
+
+                    };
+                } else {
+                    path = "long-goals"
+                    data = {
+
+                        "description": name,
+                        "date": date,
+                        "color": randomColor
+
+                    };
+                }
+
+                addApi(data, path);
+
+            } else {
+
+                if (radio === "c") {
+                    path = "short-goals"
+                    data = {
+
+                        "description": name,
+                        "start_time": hour.hour1,
+                        "end_time": hour.hour2,
+                        "ref_long_goals": idLTG
+
+                    };
+
+                } else {
+                    path = "long-goals"
+                    data = {
+
+                        "description": name
+
+                    };
+                }
+                updateApi(data, path, createOrUpdate.idGoal.id);
+            }
+
             closeAccept() //Al dar aceptar se cerrara la ventana 
 
         }
@@ -30,7 +80,7 @@ export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidatio
 
     return (
 
-        <PrimaryButton handleClick={handleAddGoals} name={"Aceptar"}/>
+        <PrimaryButton handleClick={handleAddGoals} name={"Aceptar"} />
 
     )
 }

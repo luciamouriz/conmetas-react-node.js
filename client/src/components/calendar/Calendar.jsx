@@ -1,16 +1,16 @@
 import React, { useState } from "react";
-import { GetLongGoals } from "../data/GetLongGoals";
-import { GetShortGoals } from "../data/GetShortGoals";
 import { CardRectangle } from "./card-day/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
 import { CardDay } from "./card-day/CardDay";
 import { dayToday, monthToday, yearToday, week } from "../../constants";
+import { getLongGoals } from "../../data/getLongGoals";
+import { getShortGoals } from "../../data/getShortGoals";
 
 export const Calendar = ({ selectMonth, selectYear }) => {
 
        
-    const dataLongGoals = GetLongGoals();
-    const dataShortGoals = GetShortGoals();
+    const dataLongGoals = getLongGoals();
+    const dataShortGoals = getShortGoals();
     const [valueFilter, setValueFilter] = useState([])
     let days = [];
 

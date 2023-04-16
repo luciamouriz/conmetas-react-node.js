@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import axios from "../../axios";
+import axios from "../axios";
 import { io } from 'socket.io-client';
 const socket = io('http://localhost:5000');
 
-export const GetLongGoals = () => {
+export const getLongGoals = () => {
     const [goals, setGoals] = useState([]);
 
     /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 

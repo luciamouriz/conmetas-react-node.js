@@ -45,7 +45,7 @@
         .buttons-login {
             display: flex;
             gap: 40px;
-            margin-top: 30px;
+            margin-top: 10px;
 
             .secondary-button {
                 width: 207px;
@@ -53,13 +53,18 @@
         }
 
         //Register
-        .title-register {
+        .title-login {
             font-size: 30px;
             color: var(--primary-color);
             font-weight: 600;
             margin-bottom: 30px;
         }
 
+
+        .error-login{
+            font-weight: 500;
+            color:var(--color-error);
+        }
 
         .privacy-register {
             display: flex;

@@ -1,11 +1,11 @@
 import { useRef } from "react";
 import arrow from "../../assets/arrow-combo.svg"
-import { GetLongGoals } from '../data/GetLongGoals'
+import { getLongGoals } from '../../data/getLongGoals'
 
 
 export const ComboLongGoal = ({ day, month, onChange, value }) => {
 
-    let data = GetLongGoals();
+    let data = getLongGoals();
     const comboRef = useRef(null)
 
 

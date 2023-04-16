@@ -4,7 +4,7 @@ import { SecondaryButton } from '../components/buttons/SecondaryButton'
 import imgLogin from "../assets/register.svg"
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import { AddUser } from '../components/data/AddUser'
+import { addApi } from '../data/addApi'
 
 export const Register = () => {
 
@@ -47,7 +47,7 @@ export const Register = () => {
 
         };
 
-        AddUser(data);
+        addApi(data,"users");
     }
 
 
@@ -55,7 +55,7 @@ export const Register = () => {
         <div className='grid-login'>
             <img src={imgLogin} className='img-login' />
             <form className='register-wrapper'>
-                <p className='title-register'>Crea tu cuenta</p>
+                <p className='title-login'>Crea tu cuenta</p>
                 <div className='user-register'>
                     <label>Usuario</label>
                     <Input type={"text"} onChange={handleUser} />

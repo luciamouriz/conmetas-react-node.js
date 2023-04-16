@@ -2,7 +2,7 @@ import axios from '../../../axios';
 import React, { useEffect, useState } from 'react'
 import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete';
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
-import { DeleteOneGoal } from '../../data/DeleteOneGoal';
+import { deleteOneGoal } from '../../../data/deleteOneGoal';
 import warning from "../../../assets/warning.png"
 
 
@@ -20,7 +20,7 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
     const relatedShortGoals = shortGoals.filter(meta => idGoal.id === meta.ref_long_goals);
 
     const handleDelete = () => {
-        DeleteOneGoal(idGoal.id, idGoal.classname, relatedShortGoals)
+        deleteOneGoal(idGoal.id, idGoal.classname, relatedShortGoals)
         close();//Cerramos modal despues de dar aceptar y borrar
         activeOnMouseLeave() //activamos el mouseleave para quitar los botones
     }

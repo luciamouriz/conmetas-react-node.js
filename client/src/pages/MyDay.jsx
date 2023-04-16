@@ -1,15 +1,15 @@
 import React from 'react'
 import { CardGoals } from '../components/calendar/card-day/CardGoals';
-import { GetShortGoals } from '../components/data/GetShortGoals';
-import { GetLongGoals } from '../components/data/GetLongGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
 import { months, dayToday, monthToday, yearToday } from "../constants";
+import { getLongGoals } from '../data/getLongGoals';
+import { getShortGoals } from '../data/GetShortGoals';
 
 export const MyDay = () => {
 
-  const dataShortGoals = GetShortGoals();
-  const dataLongGoals = GetLongGoals();
+  const dataShortGoals = getShortGoals();
+  const dataLongGoals = getLongGoals();
 
   const itemCount = 6;
   let listItems = [];

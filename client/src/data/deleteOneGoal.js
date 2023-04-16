@@ -1,6 +1,6 @@
-import axios from "../../axios";
+import axios from "../axios";
 
-export const DeleteOneGoal = (id, name, shortGoals) => {
+export const deleteOneGoal = (id, name, shortGoals) => {
 
     if (name === "long-goals") {
         shortGoals.map(goal => {

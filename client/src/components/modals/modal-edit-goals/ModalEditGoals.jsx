@@ -2,10 +2,10 @@ import React, { useEffect } from "react"
 import { useState } from "react"
 import { ButtonAcceptGoals } from "../../buttons/accept/ButtonAcceptGoals"
 import { ComboLongGoal } from "../../combobox/ComboLongGoal"
-import { GetOneGoal } from "../../data/GetOneGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
 import { Radio } from "../../inputs/Radio"
+import { getApi } from "../../../data/getApi"
 
 export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 
@@ -21,7 +21,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
      * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
      */
     useEffect(() => {
-        idGoal.id && GetOneGoal(idGoal.id, idGoal.classname).then(response => {
+        idGoal.id && getApi(idGoal.id, idGoal.classname).then(response => {
             setInputDesc(response.data.description)
             setSelectCombo(response.data.ref_long_goals)
             setInputHour1(response.data.start_time)
