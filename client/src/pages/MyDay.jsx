@@ -4,7 +4,7 @@ import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
 import { months, dayToday, monthToday, yearToday } from "../constants";
 import { getLongGoals } from '../data/getLongGoals';
-import { getShortGoals } from '../data/GetShortGoals';
+import { getShortGoals } from '../data/getShortGoals';
 
 export const MyDay = () => {
 
