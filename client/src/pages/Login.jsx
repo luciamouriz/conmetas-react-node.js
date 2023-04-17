@@ -15,9 +15,9 @@ export const Login = () => {
     const [inputPassword, setInputPassword] = useState('');
     const [validation, setValidation] = useState('');
     const navigate = useNavigate();
-    const { setUserName } = useContext(UserContext);
+    const { setUserName, setUserID } = useContext(UserContext);
 
-   
+
     const handlePassword = (value) => {
         setInputPassword(value);
         value == '' && setValidation('')
@@ -36,6 +36,7 @@ export const Login = () => {
             const password = response.data.password;
             if (user && password == inputPassword) {
                 setUserName(user);
+                setUserID(response.data._id);
                 navigate("/myday");
             } else {
                 setValidation("Contraseña incorrecta")

@@ -3,8 +3,12 @@ import { randomColor } from "../../../constants";
 import { addApi } from "../../../data/addApi";
 import { updateApi } from "../../../data/updateApi";
 import { PrimaryButton } from '../PrimaryButton';
+import { useContext } from "react";
+import { UserContext } from "../../UserContext"
 
 export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
+
+    const { userId } = useContext(UserContext);
 
     const handleAddGoals = () => {
 
@@ -33,7 +37,8 @@ export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidatio
                         "start_time": hour.hour1,
                         "end_time": hour.hour2,
                         "radio": radio,
-                        "ref_long_goals": idLTG
+                        "ref_long_goals": idLTG,
+                        "ref_user": userId
 
                     };
                 } else {
@@ -42,7 +47,8 @@ export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidatio
 
                         "description": name,
                         "date": date,
-                        "color": randomColor
+                        "color": randomColor,
+                        "ref_user": userId
 
                     };
                 }
