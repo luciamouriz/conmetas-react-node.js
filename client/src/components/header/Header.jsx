@@ -1,9 +1,14 @@
 import { Link } from "react-router-dom"
 import logo from "../../assets/logo.svg"
 import notification from "../../assets/notification.svg"
-import user from "../../assets/user.svg"
+import userPhoto from "../../assets/user.svg"
+import { useContext } from "react"
+import { UserContext } from "../UserContext"
 
 export const Header = () => {
+
+    const { user } = useContext(UserContext);
+
     return (
         <header>
             <Link to='/'><img src={logo} /></Link>
@@ -13,7 +18,8 @@ export const Header = () => {
                 </button>
                 <Link to='/'>
                     <button>
-                        <img src={user} />
+                        <img src={userPhoto} />
+                        <p>{user}</p>
                     </button>
                 </Link>
             </div>

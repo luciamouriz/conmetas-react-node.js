@@ -4,8 +4,10 @@ import { PrimaryButton } from '../components/buttons/PrimaryButton'
 import { SecondaryButton } from '../components/buttons/SecondaryButton'
 import imgLogin from "../assets/register.svg"
 import { Link, useNavigate } from 'react-router-dom'
-import {  getApi } from '../data/getApi'
+import { getApi } from '../data/getApi'
 import { useState } from 'react'
+import { useContext } from 'react';
+import { UserContext } from '../components/UserContext';
 
 export const Login = () => {
 
@@ -13,7 +15,9 @@ export const Login = () => {
     const [inputPassword, setInputPassword] = useState('');
     const [validation, setValidation] = useState('');
     const navigate = useNavigate();
+    const { setUserName } = useContext(UserContext);
 
+   
     const handlePassword = (value) => {
         setInputPassword(value);
         value == '' && setValidation('')
@@ -31,6 +35,7 @@ export const Login = () => {
             const user = response.data.user;
             const password = response.data.password;
             if (user && password == inputPassword) {
+                setUserName(user);
                 navigate("/myday");
             } else {
                 setValidation("Contraseña incorrecta")

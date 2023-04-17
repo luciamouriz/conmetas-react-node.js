@@ -11,6 +11,9 @@ const longGoalsSchema = mongoose.Schema({
     color: {
         type: String,
         required: true
+    },
+    ref_user: {
+        type: String
     }
 
 });
