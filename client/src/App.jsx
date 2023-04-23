@@ -5,9 +5,8 @@ import { Header } from "./components/header/Header";
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
 import { Goals } from "./pages/Goals";
-import { Login } from "./pages/Login";
-import { Register } from "./pages/Register";
-import { UserProvider } from './components/UserContext';
+import { Login } from "./pages/login/Login";
+import { Register } from "./pages/login/Register";
 
 export default function App() {
 
@@ -31,18 +30,18 @@ export default function App() {
         * Por eso le pasamos la funcion closeAside, para que cuando demos click al boton de cerrar y abrir aside ,se actualize el showAside
         * y a la vez el contenedor grid
         */
-        <UserProvider>
-            <div className={`container ${showAside && location.pathname !== "/" && location.pathname !== "/register" ? 'with-aside' : 'without-aside'}`}>
-                <Header />
-                {location.pathname !== "/" && location.pathname !== "/register" && <Aside close={closeAside} />}
-                <Routes>
-                    <Route path="/" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/calendar" element={<Goals />} />
-                    <Route path="/myday" element={<MyDay />} />
-                </Routes>
-            </div>
-        </UserProvider>
+
+        <div className={`container ${showAside && location.pathname !== "/" && location.pathname !== "/register" ? 'with-aside' : 'without-aside'}`}>
+            <Header />
+            {location.pathname !== "/" && location.pathname !== "/register" && <Aside close={closeAside} />}
+            <Routes>
+                <Route path="/" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/calendar" element={<Goals />} />
+                <Route path="/myday" element={<MyDay />} />
+            </Routes>
+        </div>
+
 
 
 

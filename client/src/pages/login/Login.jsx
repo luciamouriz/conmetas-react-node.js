@@ -1,13 +1,11 @@
 
-import { Input } from '../components/inputs/Input'
-import { PrimaryButton } from '../components/buttons/PrimaryButton'
-import { SecondaryButton } from '../components/buttons/SecondaryButton'
-import imgLogin from "../assets/register.svg"
+import { Input } from '../../components/inputs/Input'
+import { PrimaryButton } from '../../components/buttons/PrimaryButton'
+import { SecondaryButton } from '../../components/buttons/SecondaryButton'
+import imgLogin from "../../assets/register.svg"
 import { Link, useNavigate } from 'react-router-dom'
-import { getApi } from '../data/getApi'
+import { getApi } from '../../data/getApi'
 import { useState } from 'react'
-import { useContext } from 'react';
-import { UserContext } from '../components/UserContext';
 
 export const Login = () => {
 
@@ -15,7 +13,6 @@ export const Login = () => {
     const [inputPassword, setInputPassword] = useState('');
     const [validation, setValidation] = useState('');
     const navigate = useNavigate();
-    const { setUserName, setUserID } = useContext(UserContext);
 
 
     const handlePassword = (value) => {
@@ -35,8 +32,8 @@ export const Login = () => {
             const user = response.data.user;
             const password = response.data.password;
             if (user && password == inputPassword) {
-                setUserName(user);
-                setUserID(response.data._id);
+                localStorage.setItem('user_id', response.data._id);
+                localStorage.setItem('user_name', user);
                 navigate("/myday");
             } else {
                 setValidation("Contraseña incorrecta")

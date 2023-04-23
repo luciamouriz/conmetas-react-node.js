@@ -1,10 +1,10 @@
-import { Input } from '../components/inputs/Input'
-import { PrimaryButton } from '../components/buttons/PrimaryButton'
-import { SecondaryButton } from '../components/buttons/SecondaryButton'
-import imgLogin from "../assets/register.svg"
+import { Input } from '../../components/inputs/Input'
+import { PrimaryButton } from '../../components/buttons/PrimaryButton'
+import { SecondaryButton } from '../../components/buttons/SecondaryButton'
+import imgLogin from "../../assets/register.svg"
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import { addApi } from '../data/addApi'
+import { addApi } from '../../data/addApi'
 
 export const Register = () => {
 

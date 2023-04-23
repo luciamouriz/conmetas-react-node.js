@@ -1,18 +1,16 @@
-import React, { useContext } from 'react'
+import React from 'react'
 import { CardGoals } from '../components/calendar/card-day/CardGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
 import { months, dayToday, monthToday, yearToday } from "../constants";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
-import { UserContext } from '../components/UserContext';
 
 export const MyDay = () => {
 
   const dataShortGoals = getShortGoals();
   const dataLongGoals = getLongGoals();
-  const { user } = useContext(UserContext);
-  
+
 
   const itemCount = 6;
   let listItems = [];

@@ -3,17 +3,26 @@ import axios from "../axios";
 import { io } from 'socket.io-client';
 const socket = io('http://localhost:5000');
 
+
 export const getShortGoals = () => {
-    
+
     const [goals, setGoals] = useState([]);
+    const user_id = localStorage.getItem('user_id');
 
     /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 
         se actualize directamente en pantalla*/
     useEffect(() => {
         axios.get('short-goals')
-            .then(response => setGoals(response.data));
+            .then(response => {/* setGoals(response.data) */
+                const filteredGoals = response.data.filter((goal) => {
+                    return goal.ref_user === user_id;
+                });
 
+                setGoals(filteredGoals)
+
+            });
         socket.on('shortGoalPost', res => {
+            console.log("POST SHORT")
             setGoals(goals => [...goals, res]);
         });
 
@@ -38,9 +47,9 @@ export const getShortGoals = () => {
         });
 
         return () => {
+            socket.off('longGoalPost');
             socket.off('longGoalDelete');
-            socket.off('shortGoalPost');
-            socket.off('shortGoalPatch');
+            socket.off('longGoalPatch');
 
         }
 

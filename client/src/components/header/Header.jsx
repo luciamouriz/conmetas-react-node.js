@@ -2,12 +2,10 @@ import { Link } from "react-router-dom"
 import logo from "../../assets/logo.svg"
 import notification from "../../assets/notification.svg"
 import userPhoto from "../../assets/user.svg"
-import { useContext } from "react"
-import { UserContext } from "../UserContext"
 import { useLocation } from 'react-router-dom'
 export const Header = () => {
 
-    const { user } = useContext(UserContext);
+    const user_name = localStorage.getItem('user_name');
     const location = useLocation();
 
     return (
@@ -21,7 +19,7 @@ export const Header = () => {
                     <Link to='/'>
                         <button>
                             <img src={userPhoto} />
-                            <p>{user}</p>
+                            <p>{user_name}</p>
                         </button>
                     </Link>
                 </div>}

@@ -7,8 +7,8 @@ const router = express.Router();
 
 module.exports = function (io) {
     router.post('/long-goals', async (req, res) => {
-        const user = await longGoalsSchema(req.body)
-        user
+        const goals = await longGoalsSchema(req.body)
+        goals
             .save()
             .then((data) => {
                 io.emit('longGoalPost', data)
@@ -63,8 +63,8 @@ module.exports = function (io) {
 
     //SHORT GOALS
     router.post('/short-goals', (req, res) => {
-        const user = shortGoalsSchema(req.body)
-        user
+        const goals = shortGoalsSchema(req.body)
+        goals
             .save()
             .then((data) => {
                 io.emit('shortGoalPost', data)
