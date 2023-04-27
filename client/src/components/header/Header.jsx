@@ -3,6 +3,7 @@ import logo from "../../assets/logo.svg"
 import notification from "../../assets/notification.svg"
 import userPhoto from "../../assets/user.svg"
 import { useLocation } from 'react-router-dom'
+import { urls } from "../../constants"
 export const Header = () => {
 
     const user_name = localStorage.getItem('user_name');
@@ -11,7 +12,7 @@ export const Header = () => {
     return (
         <header>
             <Link to='/'><img src={logo} /></Link>
-            {location.pathname !== "/" && location.pathname !== "/register" &&
+            {!urls.includes(location.pathname) &&
                 <div className="header-buttons">
                     <button>
                         <img src={notification} />

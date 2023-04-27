@@ -2,13 +2,10 @@
 import { addApi } from "../../../data/addApi";
 import { updateApi } from "../../../data/updateApi";
 import { PrimaryButton } from '../PrimaryButton';
-import { useContext } from "react";
-import { UserContext } from "../../UserContext"
 import randomcolor from 'randomcolor';
 
 export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidation, closeAccept, createOrUpdate }) => {
 
-    const { userId } = useContext(UserContext);
 
     const handleAddGoals = () => {
 
@@ -26,7 +23,7 @@ export const ButtonAcceptGoals = ({ date, radio, hour, name, idLTG, setValidatio
 
             let data = {};
             let path = '';
-
+            const userId = localStorage.getItem('user_id');
             const randomColor = randomcolor({
                 luminosity: 'light',
                 hue: 'random'

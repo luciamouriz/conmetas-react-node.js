@@ -1,9 +1,9 @@
-.grid-login {
+.ui-grid-login {
     display: grid;
     grid-template-columns: repeat(3,1fr);
 
 
-    .login-wrapper {
+    .ui-login-wrapper {
         margin-top: 7em;
     }
 
@@ -11,7 +11,7 @@
         margin-top: 3em;
     }
 
-    .login-wrapper,
+    .ui-login-wrapper,
     .register-wrapper {
         display: flex;
         flex-direction: column;
@@ -53,7 +53,7 @@
         }
 
         //Register
-        .title-login {
+        .ui-title-login {
             font-size: 30px;
             color: var(--primary-color);
             font-weight: 600;

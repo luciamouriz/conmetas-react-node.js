@@ -7,12 +7,14 @@ import { MyDay } from "./pages/MyDay";
 import { Goals } from "./pages/Goals";
 import { Login } from "./pages/login/Login";
 import { Register } from "./pages/login/Register";
+import { Password } from "./pages/login/Password";
+import { urls } from "./constants";
 
 export default function App() {
 
     const [showAside, setShowAside] = useState(true);
     const location = useLocation();
-
+    
     const closeAside = () => {
         if (showAside == true) {
             setShowAside(false)
@@ -31,12 +33,17 @@ export default function App() {
         * y a la vez el contenedor grid
         */
 
-        <div className={`container ${showAside && location.pathname !== "/" && location.pathname !== "/register" ? 'with-aside' : 'without-aside'}`}>
+        <div className={`container ${showAside &&
+            !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}>
+            
+            
             <Header />
-            {location.pathname !== "/" && location.pathname !== "/register" && <Aside close={closeAside} />}
+            {!urls.includes(location.pathname) &&
+                <Aside close={closeAside} />}
             <Routes>
                 <Route path="/" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/password" element={<Password />} />
                 <Route path="/calendar" element={<Goals />} />
                 <Route path="/myday" element={<MyDay />} />
             </Routes>
