@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { addApi } from '../../data/addApi'
 import { UILogin } from './UILogin'
 import { Link } from 'react-router-dom'
+import { dateString } from '../../constants'
 
 export const Register = () => {
 
@@ -43,8 +44,8 @@ export const Register = () => {
             "email": inputEmail,
             "name": inputName,
             "surname": inputSurname,
-            "password": inputPassword
-
+            "password": inputPassword,
+            "date" : dateString
         };
 
         addApi(data, "users");
@@ -79,7 +80,7 @@ export const Register = () => {
             </div>
             <div className='privacy-register'>
                 <input type="checkbox" id="privacy" className='checkbox' />
-                <label htmlFor='privacy'>Acepto la  Política de Privacidad  y los  Términos de Servicio</label>
+                <label htmlFor='privacy'>Acepto la  Política de Privacidad  y los   <br/> Términos de Servicio</label>
             </div>
             <div className='buttons-login'>
                 <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />

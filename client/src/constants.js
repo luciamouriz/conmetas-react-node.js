@@ -6,4 +6,5 @@ export const today = new Date()
 export const dayToday = today.getDate();
 export const monthToday = today.getMonth();
 export const yearToday = today.getFullYear();
+export const dateString = today.toISOString().substr(0, 10);
 export const urls = ["/", "/register", "/password"]

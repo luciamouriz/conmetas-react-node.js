@@ -1,29 +1,22 @@
 import { useRef } from "react";
 import arrow from "../../assets/arrow-combo.svg"
 import { getLongGoals } from '../../data/getLongGoals'
+import { getShortGoals } from "../../data/getShortGoals";
 
 
-export const ComboLongGoal = ({ day, month, onChange, value }) => {
+export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
 
-    let data = getLongGoals();
+    let data = longGoal ? getLongGoals() : getShortGoals();
     const comboRef = useRef(null)
-
+    
 
     const handleChange = event => {
         onChange(comboRef.current.value)
     }
 
-    const handleClick = event => {
-
-        if (comboRef.current.value === "0") {
-            comboRef.current.classList.add('combobox-error')
-        } else {
-            comboRef.current.classList.remove('combobox-error')
-        }
-    }
-
+ 
     return (
-        <select ref={comboRef} onClick={handleClick} onChange={handleChange} value={value} className='combobox' style={{
+        <select ref={comboRef} onChange={handleChange} value={value} className='combobox' style={{
             WebkitAppearance: 'none',
             MozAppearance: 'none',
             appearance: 'none',
@@ -31,7 +24,7 @@ export const ComboLongGoal = ({ day, month, onChange, value }) => {
             backgroundRepeat: 'no-repeat',
             backgroundPosition: '96%',
         }}>
-            <option value="0">-Seleccionar Objetivo a largo plazo -</option>
+            <option value="0">{name}</option>
             {data.map((data, index) =>
                 day < data.date.toString().substring(8, 10) && month < data.date.toString().substring(6, 7) &&
                 <option key={index} value={data._id}>{data.description}</option>

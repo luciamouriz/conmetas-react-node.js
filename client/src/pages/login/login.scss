@@ -1,23 +1,15 @@
 .ui-grid-login {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
 
 
     .ui-login-wrapper {
-        margin-top: 7em;
-    }
-
-    .register-wrapper {
-        margin-top: 3em;
-    }
-
-    .ui-login-wrapper,
-    .register-wrapper {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 20px;
         justify-self: start;
+        margin-top: 7em;
 
         .password-login,
         .email-login,
@@ -26,10 +18,12 @@
         .email-register,
         .rpassword-register,
         .name-register,
-        .surnames-register {
+        .surnames-register,
+        .email-password {
             display: flex;
             flex-direction: column;
             gap: 15px;
+            align-self: flex-start;
 
         }
 
@@ -52,6 +46,17 @@
             }
         }
 
+        .buttons-password {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            align-self: flex-start;
+
+            .primary-button {
+                width: 15em;
+            }
+        }
+
         //Register
         .ui-title-login {
             font-size: 30px;
@@ -61,17 +66,13 @@
         }
 
 
-        .error-login{
+        .error-login {
             font-weight: 500;
-            color:var(--color-error);
+            color: var(--color-error);
         }
 
         .privacy-register {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 70%;
-            gap: 20px;
+            align-self: flex-start;
             margin-top: 20px;
 
             .checkbox {
@@ -114,7 +115,7 @@
         background-color: var(--primary-color);
     }
 
-    .img-login{
+    .img-login {
         margin-top: 20px;
         justify-self: center;
     }

@@ -69,7 +69,7 @@ export const Login = () => {
                     <SecondaryButton name={"Registrate"} />
                 </Link>
             </div>
-            <p>¿Has olvidado la contraseña? <Link to="/password"><button>Pincha aquí</button></Link></p>
+            <p>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
         </UILogin>
     )
 }

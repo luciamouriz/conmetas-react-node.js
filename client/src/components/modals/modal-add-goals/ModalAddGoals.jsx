@@ -1,7 +1,7 @@
 import React, { useContext } from "react"
 import { useState } from "react"
 import { ButtonAcceptGoals } from "../../buttons/accept/ButtonAcceptGoals"
-import { ComboLongGoal } from "../../combobox/ComboLongGoal"
+import { ComboGoal } from "../../combobox/ComboGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
 import { Radio } from "../../inputs/Radio"
@@ -78,7 +78,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
-                            <ComboLongGoal day={day} month={month} onChange={handleSelectComboChange} />
+                            <ComboGoal day={day} month={month} onChange={handleSelectComboChange} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true}/>
                             <div className="validation">{validation}</div>
                         </div>
 
