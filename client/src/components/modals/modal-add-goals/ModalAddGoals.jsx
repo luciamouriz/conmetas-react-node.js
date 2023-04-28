@@ -58,7 +58,7 @@ export const ModalAddGoals = ({ back, closeAccept }) => {
 
     return (
 
-        <div className="form">
+        <div className="form-goals">
             <div className="radios">
                 <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} classname={"radio"} />
                 <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} classname={"radio"} />

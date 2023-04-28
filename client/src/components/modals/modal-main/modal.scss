@@ -1,6 +1,9 @@
 @use "../../../styles/config.scss" as conf;
 
 
+.modal-wrapper.height{
+    height: 550px;
+}
 
 .modal-wrapper {
     position: fixed;

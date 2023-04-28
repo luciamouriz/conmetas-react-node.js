@@ -3,9 +3,29 @@ const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
 const userSchema = require("../models/user-model")
 const router = express.Router();
+//Archivos
+const multer = require('multer');
+const gridfsConfig = require('../gridconfig/gridfsConfig');
 
+// Inicializar GridFS
+/* gridfsConfig.init(); */
+
+// Configurar multer para manejar la carga de archivos
+const upload = multer({ storage: gridfsConfig.storage });
 
 module.exports = function (io) {
+
+    router.post('/upload', upload.single('file'), (req, res) => {
+        if (req.file) {
+            console.log('Archivo subido:', req.file);
+            // Aquí puedes realizar acciones adicionales con el archivo, como guardarlo en la base de datos o procesarlo de alguna manera
+            res.status(200).json({ message: 'Archivo subido exitosamente' });
+          } else {
+            res.status(400).json({ message: 'Error al subir el archivo' });
+          }
+    });
+
+    ////////////////////////////////////////////////////////////
     router.post('/long-goals', async (req, res) => {
         const goals = await longGoalsSchema(req.body)
         goals

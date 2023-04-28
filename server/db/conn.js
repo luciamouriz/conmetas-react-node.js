@@ -7,6 +7,6 @@ const mongoose = require("mongoose")
 mongoose.connect(db)
     .then(() => console.log("Conectado a MongoDB Atlas"))
     .catch((error) => console.error(error))
-
+   
 
 module.exports = mongoose
