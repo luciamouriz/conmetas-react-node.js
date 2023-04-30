@@ -1,4 +1,4 @@
-import React, { useContext } from "react"
+import React, { useContext, useEffect, useRef } from "react"
 import { useState } from "react"
 import { ComboGoal } from "../../combobox/ComboGoal"
 import { Input } from "../../inputs/Input"
@@ -23,8 +23,8 @@ export const AddGoals = ({ closeAccept }) => {
     const { day, month, year } = useContext(MyContext);
     const [componentCount, setComponentCount] = useState(0);
     const [openActivities, setOpenActivities] = useState([]);
-    const [dataActivity, setDataActivity] = useState(null);
-
+    const [dataActivity, setDataActivity] = useState([]);
+    const parent = useRef(null)
 
 
     const handleRadioChange = (value) => {
@@ -33,11 +33,15 @@ export const AddGoals = ({ closeAccept }) => {
             setInputDesc("");
             setValidation("");
             setChecked(false);
+            setOpenActivities([]);
+            parent.current.parentNode.classList.remove("height")
 
         } else {
             setInputDesc("");
             setValidation("");
             setChecked(true);
+            setOpenActivities([]);
+            parent.current.parentNode.classList.remove("height")
         }
     }
 
@@ -51,11 +55,18 @@ export const AddGoals = ({ closeAccept }) => {
     const handleAddActivities = () => {
         setComponentCount(componentCount + 1);
         setOpenActivities([...openActivities, true]);
+        parent.current.parentNode.classList.add("height")
     };
 
 
-    const handleAddActivitiesData = (data) => {
-        setDataActivity(data);
+    const handleAddActivitiesData = (data, index) => {
+        setDataActivity((prevData) => {
+            const newData = [...prevData];
+            newData[index] = data;
+            return newData;
+        });
+
+
     }
 
 
@@ -67,8 +78,7 @@ export const AddGoals = ({ closeAccept }) => {
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
         const userId = localStorage.getItem('user_id');
-        const formData = new FormData();
-        formData.append('file', dataActivity.fileId);
+
 
         const dataShortGoal = {
             "description": inputDesc,
@@ -89,38 +99,48 @@ export const AddGoals = ({ closeAccept }) => {
         };
 
         if (longGoal == true) {
-            axios.post('upload', formData)
-                .then((response) => {
-                    dataActivity.fileId = response.data.fileId
-                    dataActivity.date = dataShortGoal.date
-                    console.log(dataShortGoal)
-                    addApi(dataLongGoal, "long-goals")
-                    addApi(dataActivity, "activities")
+            addApi(dataLongGoal, "long-goals").then((res) => {
+                dataActivity.map((activity) => {
+                    const formData = new FormData();
+                    formData.append('file', activity.fileId);
 
+                    axios.post('upload', formData).then((response) => {
+                        console.log(res.data._id)
+                        activity.ref_short_goals = res.data._id;
+                        activity.fileId = response.data.fileId;
+                        activity.date = dataLongGoal.date;
+                        addApi(activity, "activities")
+                    });
                 })
-                .catch((error) => {
-                    console.error(error);
-                });
+
+            })
+
+
         } else {
-            axios.post('upload', formData)
-                .then((response) => {
-                    dataActivity.fileId = response.data.fileId
-                    dataActivity.date = dataShortGoal.date
-                    console.log(dataShortGoal)
-                    addApi(dataShortGoal, "short-goals")
-                    addApi(dataActivity, "activities")
 
+            addApi(dataShortGoal, "short-goals").then((res) => {
+                dataActivity.map((activity) => {
+                    const formData = new FormData();
+                    formData.append('file', activity.fileId);
+
+                    axios.post('upload', formData).then((response) => {
+                        console.log(res.data._id)
+                        activity.ref_short_goals = res.data._id;
+                        activity.fileId = response.data.fileId;
+                        activity.date = dataShortGoal.date;
+                        addApi(activity, "activities")
+                    });
                 })
-                .catch((error) => {
-                    console.error(error);
-                });
+
+            })
+
         }
 
         closeAccept() //Al dar aceptar se cerrara la ventana 
     }
     return (
 
-        <div className="form-goals">
+        <div ref={parent} className="form-goals">
             <div className="radios">
                 <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} classname={"radio"} />
                 <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} classname={"radio"} />
@@ -151,7 +171,7 @@ export const AddGoals = ({ closeAccept }) => {
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
-                                    <AddActivities />
+                                    <AddActivities index={index} />
                                 </div>
                             </div>
                         ))}
@@ -168,20 +188,19 @@ export const AddGoals = ({ closeAccept }) => {
                         <Input onChange={(e) => setInputDesc(e.target.value)} />
                         <div className="validation">{validation}</div>
                     </div>
-
-                    {openActivities.map((isOpen, index) => isOpen && (
-                        <div className="add-activity">
-                            <div className="line"></div>
-                            <div key={index}>
-                                <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
-                                <AddActivities />
+                    <ActivityContext.Provider value={{ handleAddActivitiesData }}>
+                        {openActivities.map((isOpen, index) => isOpen && (
+                            <div className="add-activity">
+                                <div className="line"></div>
+                                <div key={index}>
+                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
+                                    <AddActivities />
+                                </div>
                             </div>
-                        </div>
-                    ))}
-
+                        ))}
+                    </ActivityContext.Provider>
                     <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
                     <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />
-
                 </React.Fragment>}
         </div>
 

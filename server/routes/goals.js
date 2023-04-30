@@ -108,7 +108,7 @@ module.exports = function (io) {
             .then((data) => {
                 io.emit('shortGoalPost', data)
                 console.log("Meta " + data + " se a añadido.");
-                res.json(data)
+                res.json(data._id)
             })
             .catch((error) => res.json({ message: error }))
     });

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Input } from "../../inputs/Input";
 export const ActivityContext = React.createContext();
 
-export const AddActivities = () => {
+export const AddActivities = ({index}) => {
 
   const [validation, setValidation] = useState('');
   const { handleAddActivitiesData } = useContext(ActivityContext);
@@ -17,15 +17,16 @@ export const AddActivities = () => {
   });
 
   const handleInputChange = (name, value) => {
-    setActivityData({
-      ...activityData,
+    setActivityData((prevData) => ({
+      ...prevData,
       [name]: value
-    });
+    }));
+
   };
 
   useEffect(() => {
-    handleAddActivitiesData(activityData);
-  }, [activityData, handleAddActivitiesData]);
+    handleAddActivitiesData(activityData, index);
+  }, [activityData, index]);
 
 
   return (

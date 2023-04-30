@@ -1,6 +1,8 @@
 @use "../../../styles/config.scss" as conf;
 
-
+.modal-wrapper.height{
+    height: 920px;
+}
 
 .modal-wrapper {
     position: fixed;
@@ -8,7 +10,8 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: 596px;
-    height: 920px;
+    height: 500px;
+    /* height: 920px; */
     z-index: 300;
     background-color: var(--white-color);
     box-shadow: var(--shadow);
