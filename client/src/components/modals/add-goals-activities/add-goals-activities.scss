@@ -1,0 +1,153 @@
+.form-goals {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: end;
+    margin-right: 56px;
+    gap: 10px;
+
+    label {
+        margin-right: 10px;
+
+        span {
+            color: red;
+        }
+    }
+
+    .radios {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+        margin-bottom: 30px;
+        gap: 10px;
+    }
+
+    .validation {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        font-weight: 500;
+        color: red;
+    }
+
+
+    .add-activity {
+
+        .form-activities {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            gap: 10px;
+            margin-top: 20px;
+
+            .text-attach {
+                margin-left: 90px;
+                margin-top: 9px;
+                font-size: 14px;
+                color: var(--gray-dark)
+            }
+
+            p {
+
+                margin-left: 70px;
+                margin-top: 9px;
+                font-size: 14px;
+                color: var(--gray-dark)
+            }
+
+            textarea {
+                width: 354px;
+                height: 87px;
+                background-color: var(--gray-bg-textfield);
+                border: 1px solid var(--gray-br-textfield);
+                border-radius: 3px;
+                padding-left: 12px;
+                font-size: 16px;
+                resize: none;
+
+                &:focus {
+                    outline: 3px solid var(--secondary-color);
+                }
+            }
+        }
+
+
+        .line {
+            margin: 0 auto;
+            height: 1px;
+            background-color: var(--primary-color);
+        }
+
+
+        .button-remove-activity {
+            width: 100%;
+            text-align: end;
+            font-size: 30px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+    }
+
+
+    .button-add-activity {
+        width: 90%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 13px 0 13px;
+        border: 2px solid var(--primary-color);
+        font-family: var(--font-montserrat);
+        font-size: 16px;
+        color: var(--primary-color);
+        cursor: pointer;
+
+        p {
+            font-size: 32px;
+        }
+
+        &:hover {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+
+        }
+    }
+
+
+
+    .inputs-short-goals {
+        align-self: flex-end;
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: 10px;
+
+        .inputs-time-goals {
+            width: 87%;
+
+            span {
+                margin-left: 5px;
+                margin-right: 5px;
+            }
+        }
+    }
+
+    .buttons-back-accept {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 90%;
+        justify-content: center;
+        gap: 20%;
+        margin-top: 8%;
+        margin-bottom: 15%;
+
+        .button-accept {
+            justify-self: center;
+
+        }
+
+        .button-back {
+            justify-self: start;
+        }
+    }
+}

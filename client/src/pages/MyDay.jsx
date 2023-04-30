@@ -5,22 +5,37 @@ import spring from "../assets/flowers.svg";
 import { months, dayToday, monthToday, yearToday } from "../constants";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
+import { Card } from '../components/calendar/card-day/Card';
 
 export const MyDay = () => {
 
   const dataShortGoals = getShortGoals();
   const dataLongGoals = getLongGoals();
 
+  function obtenerUltimoDiaMes(anio, mes) {
+    // Crear una nueva instancia de Date con el primer día del siguiente mes
+    let nextMonth = new Date(anio, mes + 1, 1);
+    // Restarle 1 día para obtener el último día del mes actual
+    let ultimoDiaMes = new Date(nextMonth - 1);
+    // Devolver el día del mes
+    return ultimoDiaMes.getDate();
+  }
 
   const itemCount = 6;
   let listItems = [];
   let day = dayToday;
+  const nextMonth = new Date(yearToday, monthToday + 1, 1);
+  let ultimoDiaMes = new Date(nextMonth - 1);
 
   for (let i = 1; i <= itemCount; i++) {
     if (day === dayToday) {
       listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
     } else {
-      listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+      if (day > ultimoDiaMes.getDate()) {
+        listItems = [...listItems, <Card classname={'days-myday-disabled'}/>]
+      } else {
+        listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+      }
     }
     day = day + 1;
   }

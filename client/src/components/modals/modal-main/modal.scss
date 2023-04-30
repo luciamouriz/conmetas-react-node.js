@@ -1,21 +1,19 @@
 @use "../../../styles/config.scss" as conf;
 
 
-.modal-wrapper.height{
-    height: 550px;
-}
 
 .modal-wrapper {
     position: fixed;
-    top: 40%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 596px;
-    height: 420px;
+    height: 920px;
     z-index: 300;
     background-color: var(--white-color);
     box-shadow: var(--shadow);
-
+    overflow-y: auto;
+    
     .modal-header {
         background-color: var(--primary-color);
         display: flex;

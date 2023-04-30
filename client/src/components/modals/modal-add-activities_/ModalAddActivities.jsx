@@ -6,35 +6,28 @@ import { Input } from "../../inputs/Input";
 import { ComboGoal } from "../../combobox/ComboGoal";
 import { MyContext } from "../../MyProvider";
 import { PrimaryButton } from "../../buttons/PrimaryButton";
-import axios from "../../../axios";
+import clip from "../../../assets/clip.svg"
+import { ButtonAcceptActivities } from "../../buttons/accept/ButtonAcceptActivities";
 
 export const ModalAddActivities = ({ back, closeAccept }) => {
 
-  const [inputDesc, setInputDesc] = useState('');
+  const [inputDesc, setInputDesc] = useState(null);
   const [inputTitle, setInputTitle] = useState('');
   const { day, month, year } = useContext(MyContext);
   const [selectCombo, setSelectCombo] = useState('');
   const [file, setFile] = useState(null);
+  const [validation, setValidation] = useState('');
+  const [inputLink, setInputLink] = useState('');
+  const [selectedImage, setSelectedImage] = useState(null);
+ 
 
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
   };
 
-  const handleUpload = () => {
-    const formData = new FormData();
-    formData.append('file', file);
 
-    axios.post('upload', formData)
-      .then((response) => {
-        console.log(response.data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  };
-
-  const handleInputDescChange = (value) => {
-    setInputDesc(value);
+  const handleInputDescChange = (event) => {
+    setInputDesc(event.target.value);
   }
 
   const handleInputTitleChange = (value) => {
@@ -45,15 +38,43 @@ export const ModalAddActivities = ({ back, closeAccept }) => {
     setSelectCombo(value);
   }
 
+  const handleInputLinkChange = (value) => {
+    setInputLink(value);
+  }
+
+  const handleValidation = (value) => {
+    setValidation(value);
+  }
+
+  const numMonth = (Number(month) + 1).toString().padStart(2, "0");
+  const data = {
+    date: year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+    title: inputTitle,
+    description: inputDesc,
+    fileId: file,
+    link: inputLink,
+    ref_short_goals: selectCombo
+  }
+
   return (
     <div className="form-activities">
+      {/* <div>
+        <label>Portada</label>
+        <input type="file" onChange={(event) => {
+          setSelectedImage(URL.createObjectURL(event.target.files[0]));
+        }} />
+        <div className="image-preview" >
+          {selectedImage && (<img src={selectedImage} alt="Selected" />)}
+        </div>
+
+      </div> */}
       <div>
         <label>Titulo <span>*</span></label>
         <Input onChange={handleInputTitleChange} />
       </div>
       <div>
         <label>Descripción <span>*</span></label>
-        <Input onChange={handleInputDescChange} />
+        <textarea onChange={handleInputDescChange}></textarea>
       </div>
       <div>
         <label>Depende de <span>*</span></label>
@@ -61,19 +82,22 @@ export const ModalAddActivities = ({ back, closeAccept }) => {
         {/* <div className="validation">{validation}</div> */}
       </div>
       <div>
-        <input type="file" onChange={handleFileChange} />
-        <button onClick={handleUpload}>Subir archivo</button>
+        <label>Adjuntar <span>*</span></label>
+        <input className="input" type="file" onChange={handleFileChange} />
+        {/*         <img src={clip}/> */}
+        <p className="text-attach">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
       </div>
       <div>
-        <label>Enlace</label>
-        <Input onChange={handleInputDescChange} />
+        <label>Enlace </label>
+        <Input onChange={handleInputLinkChange} />
+        <p>Enlace externo donde has realizado tu actividad.</p>
       </div>
-      <div className="validation">valida</div>
+      <div className="validation">{validation}</div>
       <div className="buttons-back-accept">
         <SecondaryButton handleClick={back} name={"Atras"}>
           <img src={arrowBack} alt="Atras" />
         </SecondaryButton>
-        <PrimaryButton name={"Aceptar"} />
+        <ButtonAcceptActivities file={file} data={data} closeAccept={closeAccept} />
         {/*   <ButtonAcceptGoals date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} /> */}
       </div>
     </div>

@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useContext } from 'react';
-import { ModalAddGoals } from '../modal-add-goals/ModalAddGoals';
+import { ModalAddGoals } from '../add-goals-activities/AddGoals';
 import { MyContext, MyProvider } from '../../MyProvider';
-import { ModalAddActivities } from '../modal-add-activities/ModalAddActivities';
 
 export const ModalAdd = ({ closeAccept }) => {
 
@@ -45,7 +44,7 @@ export const ModalAdd = ({ closeAccept }) => {
     return (
 
         <React.Fragment>
-            {!showGoals && !showActivities && <div ref={parent} className='buttons'>
+            {!showGoals && <div ref={parent} className='buttons'>
                 <button onClick={handleshowAddGoals}>OBJETIVO</button>
                 <button onClick={handleshowAddActivities}>ACTIVIDAD</button>
                 <button onClick={handleshowAddProjects}>PROYECTO</button>
@@ -53,9 +52,7 @@ export const ModalAdd = ({ closeAccept }) => {
             {showGoals && <MyProvider day={day} month={month} year={year}>
                 <ModalAddGoals back={handleshowAdd} closeAccept={closeAccept} />
             </MyProvider>}
-            {showActivities && <MyProvider day={day} month={month} year={year}>
-                <ModalAddActivities back={handleshowAdd} closeAccept={closeAccept} />
-            </MyProvider>}
+            
         </React.Fragment>
 
 

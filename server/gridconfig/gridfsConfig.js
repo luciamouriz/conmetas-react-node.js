@@ -1,4 +1,5 @@
 const { GridFsStorage } = require('multer-gridfs-storage');
+const Grid = require('gridfs-stream');
 const uri = process.env.ATLAS_URI;
 
 const mongoose = require('mongoose');
@@ -10,21 +11,24 @@ const db = mongoose.connection;
 // Crear un modelo de archivo, para luego cargar y descargar el archivo
 let gfs;
 db.once('open', () => {
-  gfs = new mongoose.mongo.GridFSBucket(db.db, {
+  gfs = Grid(db.db, mongoose.mongo);
+  gfs.collection('uploads'); /* new mongoose.mongo.GridFSBucket(db.db, {
     bucketName: 'uploads'
-  });
+  }); */
 }); 
 
 const storage = new GridFsStorage({
   url: uri,
   file: (req, file) => {
     return {
-      filename: file.originalname
+      filename: file.originalname,
+      bucketName: 'uploads' 
     };
   }
 });
 
 
 module.exports = {
-  storage: storage
+  storage: storage,
+  gfs:gfs
 };

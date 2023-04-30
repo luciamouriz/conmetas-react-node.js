@@ -2,6 +2,8 @@ const express = require("express")
 const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
 const userSchema = require("../models/user-model")
+const activitiessSchema = require("../models/activities-model");
+const fs = require('fs');
 const router = express.Router();
 //Archivos
 const multer = require('multer');
@@ -15,17 +17,34 @@ const upload = multer({ storage: gridfsConfig.storage });
 
 module.exports = function (io) {
 
-    router.post('/upload', upload.single('file'), (req, res) => {
-        if (req.file) {
-            console.log('Archivo subido:', req.file);
-            // Aquí puedes realizar acciones adicionales con el archivo, como guardarlo en la base de datos o procesarlo de alguna manera
-            res.status(200).json({ message: 'Archivo subido exitosamente' });
-          } else {
-            res.status(400).json({ message: 'Error al subir el archivo' });
-          }
+    //ACTIVIDADES
+    router.post('/activities', async (req, res) => {
+        const activity = await activitiessSchema(req.body)
+        activity
+            .save()
+            .then((data) => {
+                console.log("Actividad " + data + " se a añadido.");
+                res.json(data)
+            })
+            .catch((error) => res.json({ message: error }))
     });
 
-    ////////////////////////////////////////////////////////////
+
+    //ARCHIVOS
+    router.post('/upload', upload.single('file'), (req, res) => {
+        /*  if (req.file) {
+             console.log('Archivo subido:', req.file);
+             // Aquí puedes realizar acciones adicionales con el archivo, como guardarlo en la base de datos o procesarlo de alguna manera
+             res.status(200).json({ message: 'Archivo subido exitosamente' });
+         } else {
+             res.status(400).json({ message: 'Error al subir el archivo' });
+         } */
+
+        const fileId = req.file.id;
+        res.json({ fileId });
+    });
+
+    ////GOALS////////////////////////////////////////////////////////
     router.post('/long-goals', async (req, res) => {
         const goals = await longGoalsSchema(req.body)
         goals
