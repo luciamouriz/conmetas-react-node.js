@@ -6,6 +6,13 @@
     margin-right: 56px;
     gap: 10px;
 
+    .primary-button {
+        margin-right: 10em;
+        margin-top: 30px;
+        width: 30%;
+    }
+
+
     label {
         margin-right: 10px;
 
@@ -139,7 +146,7 @@
         justify-content: center;
         gap: 20%;
         margin-top: 8%;
-        margin-bottom: 15%;
+        margin-bottom: 10%;
 
         .button-accept {
             justify-self: center;

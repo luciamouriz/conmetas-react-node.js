@@ -1,6 +1,5 @@
 import React, { useEffect } from "react"
 import { useState } from "react"
-import { ButtonAcceptGoals } from "../../buttons/accept/ButtonAcceptGoals"
 import { ComboGoal } from "../../combobox/ComboGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
@@ -92,7 +91,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 
                     </div>
                     <div className="button-accept-edit">
-                        <ButtonAcceptGoals hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "PATCH", idGoal: idGoal }} />
+                       
                     </div>
                 </React.Fragment>
                 :
@@ -104,7 +103,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         <div className="validation">{validation}</div>
                     </div>
                     <div className="button-accept-edit">
-                        <ButtonAcceptGoals name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "PATCH", idGoal: idGoal }} />
+                       
                     </div>
                 </React.Fragment>}
         </div>

@@ -7,16 +7,10 @@ import { getShortGoals } from "../../data/getShortGoals";
 export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
 
     let data = longGoal ? getLongGoals() : getShortGoals();
-    const comboRef = useRef(null)
     
-
-    const handleChange = event => {
-        onChange(comboRef.current.value)
-    }
-
  
     return (
-        <select ref={comboRef} onChange={handleChange} value={value} className='combobox' style={{
+        <select onChange={onChange} value={value} className='combobox' style={{
             WebkitAppearance: 'none',
             MozAppearance: 'none',
             appearance: 'none',

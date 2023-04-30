@@ -1,16 +1,17 @@
 import React, { useContext } from "react"
 import { useState } from "react"
-import { ButtonAcceptGoals } from "../../buttons/accept/ButtonAcceptGoals"
 import { ComboGoal } from "../../combobox/ComboGoal"
 import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
 import { Radio } from "../../inputs/Radio"
 import { MyContext } from '../../MyProvider'
-import { SecondaryButton } from "../../buttons/SecondaryButton"
-import arrowBack from "../../../assets/arrow-back.svg"
-import { AddActivities } from "./AddActivities"
+import { ActivityContext, AddActivities } from "./AddActivities"
+import { PrimaryButton } from "../../buttons/PrimaryButton"
+import axios from "../../../axios";
+import randomcolor from 'randomcolor';
+import { addApi } from "../../../data/addApi"
 
-export const AddGoals = ({ back, closeAccept }) => {
+export const AddGoals = ({ closeAccept }) => {
 
     const [inputHour1, setInputHour1] = useState('');
     const [inputHour2, setInputHour2] = useState('');
@@ -20,28 +21,11 @@ export const AddGoals = ({ back, closeAccept }) => {
     const [checked, setChecked] = useState(true);
     const [validation, setValidation] = useState('');
     const { day, month, year } = useContext(MyContext);
-    const [showActivities, setShowActivities] = useState(false);
     const [componentCount, setComponentCount] = useState(0);
     const [openActivities, setOpenActivities] = useState([]);
+    const [dataActivity, setDataActivity] = useState(null);
 
-    const numMonth = (Number(month) + 1).toString().padStart(2, "0");
 
-    const handleInputHour1Change = (value) => {
-        setInputHour1(value);
-    }
-
-    const handleInputHour2Change = (value) => {
-        setInputHour2(value);
-    }
-
-    const handleInputDescChange = (value) => {
-        setInputDesc(value);
-        setValidation(""); //Al añadir texto a descripcion se quitara el texto de validacion
-    }
-
-    const handleSelectComboChange = (value) => {
-        setSelectCombo(value);
-    }
 
     const handleRadioChange = (value) => {
         setInputRadio(value);
@@ -57,18 +41,12 @@ export const AddGoals = ({ back, closeAccept }) => {
         }
     }
 
-    const handleValidation = (value) => {
-        setValidation(value);
-    }
 
-    
     const handleRemoveActivities = (index) => {
         const updatedActivities = [...openActivities];
         updatedActivities[index] = false;
         setOpenActivities(updatedActivities);
-
     }
-
 
     const handleAddActivities = () => {
         setComponentCount(componentCount + 1);
@@ -76,6 +54,70 @@ export const AddGoals = ({ back, closeAccept }) => {
     };
 
 
+    const handleAddActivitiesData = (data) => {
+        setDataActivity(data);
+    }
+
+
+    const handleAddGoal = (longGoal) => {
+        const randomColor = randomcolor({
+            luminosity: 'light',
+            hue: 'random'
+        });
+
+        const numMonth = (Number(month) + 1).toString().padStart(2, "0");
+        const userId = localStorage.getItem('user_id');
+        const formData = new FormData();
+        formData.append('file', dataActivity.fileId);
+
+        const dataShortGoal = {
+            "description": inputDesc,
+            "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+            "start_time": inputHour1,
+            "end_time": inputHour2,
+            "radio": inputRadio,
+            "ref_long_goals": selectCombo,
+            "ref_user": userId
+
+        };
+
+        const dataLongGoal = {
+            "description": inputDesc,
+            "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+            "color": randomColor
+
+        };
+
+        if (longGoal == true) {
+            axios.post('upload', formData)
+                .then((response) => {
+                    dataActivity.fileId = response.data.fileId
+                    dataActivity.date = dataShortGoal.date
+                    console.log(dataShortGoal)
+                    addApi(dataLongGoal, "long-goals")
+                    addApi(dataActivity, "activities")
+
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
+        } else {
+            axios.post('upload', formData)
+                .then((response) => {
+                    dataActivity.fileId = response.data.fileId
+                    dataActivity.date = dataShortGoal.date
+                    console.log(dataShortGoal)
+                    addApi(dataShortGoal, "short-goals")
+                    addApi(dataActivity, "activities")
+
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
+        }
+
+        closeAccept() //Al dar aceptar se cerrara la ventana 
+    }
     return (
 
         <div className="form-goals">
@@ -88,21 +130,45 @@ export const AddGoals = ({ back, closeAccept }) => {
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">
                             <label>Hora &nbsp;</label>
-                            <InputTime onChange={handleInputHour1Change} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
+                            <InputTime onChange={(e) => setInputHour2(e.target.value)} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                             <span> a </span>
-                            <InputTime onChange={handleInputHour2Change} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
+                            <InputTime onChange={(e) => setInputHour1(e.target.value)} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
                         <div>
                             <label>Descripción <span>*</span></label>
-                            <Input onChange={handleInputDescChange} />
+                            <Input onChange={(e) => setInputDesc(e.target.value)} />
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
-                            <ComboGoal day={day} month={month} onChange={handleSelectComboChange} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
+                            <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
                             <div className="validation">{validation}</div>
                         </div>
 
                     </div>
+                    <ActivityContext.Provider value={{ handleAddActivitiesData }}>
+                        {openActivities.map((isOpen, index) => isOpen && (
+                            <div className="add-activity">
+                                <div className="line"></div>
+                                <div key={index}>
+                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
+                                    <AddActivities />
+                                </div>
+                            </div>
+                        ))}
+                    </ActivityContext.Provider>
+                    <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
+                    {/*  <ButtonAcceptGoals dataActivity={dataActivity} dataGoal={dataShortGoal} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} /> */}
+                    <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Objetivo"} />
+                </React.Fragment>
+                :
+                <React.Fragment>
+                    <div>Objetivo Final</div>
+                    <div>
+                        <label>Descripción <span>*</span></label>
+                        <Input onChange={(e) => setInputDesc(e.target.value)} />
+                        <div className="validation">{validation}</div>
+                    </div>
+
                     {openActivities.map((isOpen, index) => isOpen && (
                         <div className="add-activity">
                             <div className="line"></div>
@@ -114,27 +180,8 @@ export const AddGoals = ({ back, closeAccept }) => {
                     ))}
 
                     <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
-                    <div className="buttons-back-accept">
-                        <SecondaryButton handleClick={back} name={"Atras"}>
-                            <img src={arrowBack} alt="Atras" />
-                        </SecondaryButton>
-                        <ButtonAcceptGoals date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} hour={{ hour1: inputHour1, hour2: inputHour2 }} name={inputDesc} idLTG={selectCombo} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} />
-                    </div>
-                </React.Fragment>
-                :
-                <React.Fragment>
-                    <div>Objetivo Final</div>
-                    <div>
-                        <label>Descripción <span>*</span></label>
-                        <Input onChange={handleInputDescChange} />
-                        <div className="validation">{validation}</div>
-                    </div>
-                    <div className="buttons-back-accept">
-                        <SecondaryButton handleClick={back} name={"Atras"}>
-                            <img src={arrowBack} alt="Atras" />
-                        </SecondaryButton>
-                        <ButtonAcceptGoals date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} />
-                    </div>
+                    <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />
+
                 </React.Fragment>}
         </div>
 

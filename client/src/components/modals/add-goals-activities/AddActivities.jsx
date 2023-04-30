@@ -1,55 +1,32 @@
-import { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Input } from "../../inputs/Input";
-import { ComboGoal } from "../../combobox/ComboGoal";
-import { MyContext } from "../../MyProvider";
-import clip from "../../../assets/clip.svg"
+export const ActivityContext = React.createContext();
 
-export const AddActivities = ({ back, closeAccept }) => {
+export const AddActivities = () => {
 
-  const [inputDesc, setInputDesc] = useState(null);
-  const [inputTitle, setInputTitle] = useState('');
-  const { day, month, year } = useContext(MyContext);
-  const [selectCombo, setSelectCombo] = useState('');
-  const [file, setFile] = useState(null);
   const [validation, setValidation] = useState('');
-  const [inputLink, setInputLink] = useState('');
-  const [selectedImage, setSelectedImage] = useState(null);
- 
+  const { handleAddActivitiesData } = useContext(ActivityContext);
 
-  const handleFileChange = (event) => {
-    setFile(event.target.files[0]);
+  const [activityData, setActivityData] = useState({
+    date: '',
+    title: '',
+    description: '',
+    fileId: '',
+    link: '',
+    ref_short_goals: ''
+  });
+
+  const handleInputChange = (name, value) => {
+    setActivityData({
+      ...activityData,
+      [name]: value
+    });
   };
 
+  useEffect(() => {
+    handleAddActivitiesData(activityData);
+  }, [activityData, handleAddActivitiesData]);
 
-  const handleInputDescChange = (event) => {
-    setInputDesc(event.target.value);
-  }
-
-  const handleInputTitleChange = (value) => {
-    setInputTitle(value);
-  }
-
-  const handleSelectComboChange = (value) => {
-    setSelectCombo(value);
-  }
-
-  const handleInputLinkChange = (value) => {
-    setInputLink(value);
-  }
-
-  const handleValidation = (value) => {
-    setValidation(value);
-  }
-
-  const numMonth = (Number(month) + 1).toString().padStart(2, "0");
-  const data = {
-    date: year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-    title: inputTitle,
-    description: inputDesc,
-    fileId: file,
-    link: inputLink,
-    ref_short_goals: selectCombo
-  }
 
   return (
     <div className="form-activities">
@@ -65,33 +42,24 @@ export const AddActivities = ({ back, closeAccept }) => {
       </div> */}
       <div>
         <label>Titulo <span>*</span></label>
-        <Input onChange={handleInputTitleChange} />
+        <Input onChange={(e) => handleInputChange('title', e.target.value)} />
       </div>
       <div>
         <label>Descripción <span>*</span></label>
-        <textarea onChange={handleInputDescChange}></textarea>
-      </div>
-      <div>
-        <label>Depende de <span>*</span></label>
-        <ComboGoal day={day} month={month} onChange={handleSelectComboChange} name={"-Selecciona un objetivo a corto plazo-"} longGoal={false} />
-        {/* <div className="validation">{validation}</div> */}
+        <textarea onChange={(e) => handleInputChange('description', e.target.value)}></textarea>
       </div>
       <div>
         <label>Adjuntar <span>*</span></label>
-        <input className="input" type="file" onChange={handleFileChange} />
+        <Input type="file" onChange={(e) => handleInputChange('fileId', e.target.files[0])} />
         {/*         <img src={clip}/> */}
         <p className="text-attach">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
       </div>
       <div>
         <label>Enlace </label>
-        <Input onChange={handleInputLinkChange} />
+        <Input onChange={(e) => handleInputChange('link', e.target.value)} />
         <p>Enlace externo donde has realizado tu actividad.</p>
       </div>
       <div className="validation">{validation}</div>
-      
-        {/* <ButtonAcceptActivities file={file} data={data} closeAccept={closeAccept} /> */}
-        {/*   <ButtonAcceptGoals date={year + "-" + numMonth + "-" + day.toString().padStart(2, "0")} radio={inputRadio} name={inputDesc} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} /> */}
-    
     </div>
   )
 }
