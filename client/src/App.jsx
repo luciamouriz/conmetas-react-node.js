@@ -4,11 +4,11 @@ import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
-import { Goals } from "./pages/Goals";
 import { Login } from "./pages/login/Login";
 import { Register } from "./pages/login/Register";
 import { Password } from "./pages/login/Password";
 import { urls } from "./constants";
+import { Calendar } from "./pages/Calendar";
 
 export default function App() {
 
@@ -44,7 +44,7 @@ export default function App() {
                 <Route path="/" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/password" element={<Password />} />
-                <Route path="/calendar" element={<Goals />} />
+                <Route path="/calendar" element={<Calendar />} />
                 <Route path="/myday" element={<MyDay />} />
             </Routes>
         </div>

@@ -15,7 +15,7 @@ dist-ssr
 client/node_modules
 server/node_modules
 server/*
-server/*.env
+server/config.env
 
 # Editor directories and files
 .vscode/*

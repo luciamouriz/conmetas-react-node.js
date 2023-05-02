@@ -3,21 +3,35 @@ const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
 const userSchema = require("../models/user-model")
 const activitiessSchema = require("../models/activities-model");
-const fs = require('fs');
 const router = express.Router();
-//Archivos
-const multer = require('multer');
-const gridfsConfig = require('../gridconfig/gridfsConfig');
-
-// Inicializar GridFS
-/* gridfsConfig.init(); */
-
-// Configurar multer para manejar la carga de archivos
-const upload = multer({ storage: gridfsConfig.storage });
 
 module.exports = function (io) {
 
     //ACTIVIDADES
+    /*  router.get('/activities/:id', (req, res) => {
+         const { id } = req.params;
+         activitiessSchema
+             .findById(id)
+             .then(() => {
+                 const document = gridfsConfig.getDocument(id);
+ 
+                 // Configurar la cabecera Content-Disposition
+                 res.setHeader('Content-Disposition', `attachment; filename="${document.filename}"`);
+             
+                 // Enviar el archivo como respuesta
+                 document.stream.pipe(res);
+             })
+             .catch((error) => res.json({ message: error }))
+     }); */
+
+    router.get('/activities', (req, res) => {
+        activitiessSchema
+            .find()
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
+    });
+
+
     router.post('/activities', async (req, res) => {
         const activity = await activitiessSchema(req.body)
         activity
@@ -29,20 +43,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-
-    //ARCHIVOS
-    router.post('/upload', upload.single('file'), (req, res) => {
-        /*  if (req.file) {
-             console.log('Archivo subido:', req.file);
-             // Aquí puedes realizar acciones adicionales con el archivo, como guardarlo en la base de datos o procesarlo de alguna manera
-             res.status(200).json({ message: 'Archivo subido exitosamente' });
-         } else {
-             res.status(400).json({ message: 'Error al subir el archivo' });
-         } */
-
-        const fileId = req.file.id;
-        res.json({ fileId });
-    });
+  
 
     ////GOALS////////////////////////////////////////////////////////
     router.post('/long-goals', async (req, res) => {

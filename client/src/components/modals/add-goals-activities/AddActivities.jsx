@@ -5,6 +5,8 @@ export const ActivityContext = React.createContext();
 export const AddActivities = ({index}) => {
 
   const [validation, setValidation] = useState('');
+  //Mediante Provider pasaremos la funcion handleAddActivitiesData desde AddGoals
+  //Por ello crearemos un useContext aqui
   const { handleAddActivitiesData } = useContext(ActivityContext);
 
   const [activityData, setActivityData] = useState({
@@ -16,6 +18,8 @@ export const AddActivities = ({index}) => {
     ref_short_goals: ''
   });
 
+  //Al cambiar el valor de los input, cogeremos el valor y el nombre que le hemos dado
+  // para añadirlo en el ActivityData en objeto
   const handleInputChange = (name, value) => {
     setActivityData((prevData) => ({
       ...prevData,
@@ -24,7 +28,7 @@ export const AddActivities = ({index}) => {
 
   };
 
-  useEffect(() => {
+  useEffect(() => { //Cada vez que se añada una actividad nueva se actualizara la funcion
     handleAddActivitiesData(activityData, index);
   }, [activityData, index]);
 

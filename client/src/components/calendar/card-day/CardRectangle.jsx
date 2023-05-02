@@ -19,7 +19,7 @@ export const CardRectangle = ({ day, month, year, data, dayweek, classname }) =>
             cortas y largas , luego un control de si activamos el boton de editar y eliminar que solo estara activo 
             cuando los dias esten activos, luego otro control para que en el calendario completo se añada la descripcion completa
             de metas */}
-            {CardList(day, month, year, data.dataShort, data.dataLong, classname !== "disabled" ? true : false, false)} 
+            {CardList(day, month, year, data, classname !== "disabled" ? true : false, false)} 
             {classname !== "disabled" ? <ButtonAdd day={day} month={month} year={year} /> : <ButtonAddDisabled />}
         </div>
 

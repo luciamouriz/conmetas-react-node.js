@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef } from "react"
+import React, { useContext, useRef } from "react"
 import { useState } from "react"
 import { ComboGoal } from "../../combobox/ComboGoal"
 import { Input } from "../../inputs/Input"
@@ -55,6 +55,7 @@ export const AddGoals = ({ closeAccept }) => {
     const handleAddActivities = () => {
         setComponentCount(componentCount + 1);
         setOpenActivities([...openActivities, true]);
+        //Para que se agrande el modal al añadir una actividad
         parent.current.parentNode.classList.add("height")
     };
 
@@ -66,9 +67,7 @@ export const AddGoals = ({ closeAccept }) => {
             return newData;
         });
 
-
     }
-
 
     const handleAddGoal = (longGoal) => {
         const randomColor = randomcolor({
@@ -77,36 +76,25 @@ export const AddGoals = ({ closeAccept }) => {
         });
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
-        const userId = localStorage.getItem('user_id');
-
-
-        const dataShortGoal = {
-            "description": inputDesc,
-            "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-            "start_time": inputHour1,
-            "end_time": inputHour2,
-            "radio": inputRadio,
-            "ref_long_goals": selectCombo,
-            "ref_user": userId
-
-        };
-
-        const dataLongGoal = {
-            "description": inputDesc,
-            "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-            "color": randomColor
-
-        };
 
         if (longGoal == true) {
+
+            const dataLongGoal = {
+                "description": inputDesc,
+                "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+                "color": randomColor
+
+            };
+
             addApi(dataLongGoal, "long-goals").then((res) => {
                 dataActivity.map((activity) => {
                     const formData = new FormData();
-                    formData.append('file', activity.fileId);
+                    formData.append('file', activity.fileId); //Obtenemos el file de cada actividad
 
-                    axios.post('upload', formData).then((response) => {
-                        console.log(res.data._id)
+                    axios.post('file/upload', formData).then((response) => {
+                        //Obtenemos el _id al añadir la meta en short_goals para luego añadirle ese mismo _id a ref_short_goals
                         activity.ref_short_goals = res.data._id;
+                        //Obtenemos el Fileid al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese id para poder añadirlo
                         activity.fileId = response.data.fileId;
                         activity.date = dataLongGoal.date;
                         addApi(activity, "activities")
@@ -118,14 +106,28 @@ export const AddGoals = ({ closeAccept }) => {
 
         } else {
 
+            const userId = localStorage.getItem('user_id');
+            const dataShortGoal = {
+                "description": inputDesc,
+                "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+                "start_time": inputHour1,
+                "end_time": inputHour2,
+                "radio": inputRadio,
+                "ref_long_goals": selectCombo,
+                "ref_user": userId
+
+            };
+
             addApi(dataShortGoal, "short-goals").then((res) => {
                 dataActivity.map((activity) => {
                     const formData = new FormData();
                     formData.append('file', activity.fileId);
-
-                    axios.post('upload', formData).then((response) => {
-                        console.log(res.data._id)
-                        activity.ref_short_goals = res.data._id;
+                    
+                    axios.post('file/upload', formData).then((response) => {
+                        console.log(res.data)
+                        //Obtenemos el _id al añadir la meta en short_goals para luego añadirle ese mismo _id a ref_short_goals
+                        activity.ref_short_goals = res.data;
+                        //Obtenemos el Fileid al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese id para poder añadirlo
                         activity.fileId = response.data.fileId;
                         activity.date = dataShortGoal.date;
                         addApi(activity, "activities")
@@ -163,7 +165,6 @@ export const AddGoals = ({ closeAccept }) => {
                             <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
                             <div className="validation">{validation}</div>
                         </div>
-
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
@@ -177,7 +178,6 @@ export const AddGoals = ({ closeAccept }) => {
                         ))}
                     </ActivityContext.Provider>
                     <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
-                    {/*  <ButtonAcceptGoals dataActivity={dataActivity} dataGoal={dataShortGoal} setValidation={handleValidation} closeAccept={closeAccept} createOrUpdate={{ methods: "POST" }} /> */}
                     <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Objetivo"} />
                 </React.Fragment>
                 :
@@ -203,9 +203,6 @@ export const AddGoals = ({ closeAccept }) => {
                     <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />
                 </React.Fragment>}
         </div>
-
-
-
 
     )
 }

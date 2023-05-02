@@ -3,6 +3,7 @@ const express = require("express");
 const mongoose = require("./db/conn");
 const app = express()
 const http = require('http').createServer(app);
+
 //Añadimos CORS para que el cliente pueda conectarse y hacer peticiones a nuestro servidor
 const io = require('socket.io')(http, {
   cors: {
@@ -12,6 +13,7 @@ const io = require('socket.io')(http, {
 });
 
 const cors = require("cors");
+const gridfs = require("./routes/gridfs")(io);
 const useRoutes = require("./routes/goals")(io)
 const port = process.env.PORT || 5000;
 
@@ -24,7 +26,8 @@ app.get('/', (req, res) => {
 // Parsear el body de las peticiones POST
 app.use(cors());
 app.use(express.json())
-app.use('/api', useRoutes) //api/users
+app.use('/', useRoutes) //api/users
+app.use('/file', gridfs)
 
 
 io.on('connection', (socket) => {

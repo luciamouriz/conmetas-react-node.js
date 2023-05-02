@@ -11,7 +11,7 @@ export const CardGoals = ({ day, month, year, classname, data }) => {
     return (
         <Card day={day} classname={classname}>
             <div className='week'>{dayOfWeek}</div>
-            {CardList(day, month, year, data.dataShort, data.dataLong, false, true)}
+            {CardList(day, month, year, data, false, true)}
             <ButtonSeeMore url={`/calendar#${day}`}/>
         </Card>
     )

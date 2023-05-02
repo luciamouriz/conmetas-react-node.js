@@ -2,8 +2,10 @@ import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 import { dayToday, monthToday } from "../../../constants";
+import { getApi } from '../../../data/getApi';
+import { saveAs } from 'file-saver';
 
-export const CardList = (day, month, year, dataShortGoals, dataLongGoals, activeButton, description) => {
+export const CardList = (day, month, year, data, activeButton, description) => {
 
     /**
      * Logica de todas las tarjetas de los dias del calendario
@@ -33,27 +35,40 @@ export const CardList = (day, month, year, dataShortGoals, dataLongGoals, active
 
     }
 
+    const downloadDocument = (id) => {
+        window.open(`http://localhost:5000/file/download/${id}`, '_blank'); 
+    }
+
+
     return (
         <div className='data' onMouseLeave={activeOnMouseLeave}>
             {showButtonEdit && activeButton && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} activeOnMouseLeave={activeOnMouseLeave} />}
-            {dataLongGoals.map((goal2) => (
+            {data.dataLongGoals.map((goal2) => (
                 <React.Fragment key={goal2._id}>
                     {year + "-" + numMonth + "-" + numDay === goal2.date &&
                         <div onClick={handleShowButtonEditDelete} className='long-goals' id={goal2._id} style={{ backgroundColor: styleGoals(goal2) }}>
                             <div>
                                 <span>Objetivo Final</span>
-                                <p>{description && goal2.description.length > 11 ? `${goal2.description.substring(0,11)}...` : goal2.description}</p>
+                                <p>{description && goal2.description.length > 11 ? `${goal2.description.substring(0, 11)}...` : goal2.description}</p>
                             </div>
                             <img src={finalGoal} alt="final goal" />
                         </div>
                     }
-                    {dataShortGoals.map((goal1) => (
+                    {data.dataShortGoals.map((goal1) => (
                         year + "-" + numMonth + "-" + numDay === goal1.date &&
                         goal2._id == goal1.ref_long_goals &&
-                        <div onClick={handleShowButtonEditDelete} className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
+
+                        <div /* onClick={handleShowButtonEditDelete} */ className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
                             {goal1.start_time != "" && goal1.end_time != "" ?
                                 `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                             <span>{description && goal1.description.length > 17 ? goal1.description.substring(0, 17) + "..." : goal1.description}</span>
+                            {data.dataActivities.map((activity) => (
+                                activity.ref_short_goals === goal1._id &&
+                                <div>
+                                    <div>{activity.description}</div>
+                                    <button onClick={(e) => downloadDocument(activity.fileId)}>Descargar</button>
+                                </div>
+                            ))}
                         </div>
 
                     ))}

@@ -1,0 +1,50 @@
+import { useState, useEffect } from 'react';
+import axios from "../axios";
+import { io } from 'socket.io-client';
+const socket = io('http://localhost:5000');
+
+export const getActivities = () => {
+    const [activities, setActivities] = useState([]);
+    const user_id = localStorage.getItem('user_id');
+    
+    /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 
+    se actualize directamente en pantalla*/
+    useEffect(() => {
+        axios.get('activities')
+            .then(response => {
+                setActivities(response.data)
+
+            });
+/* 
+        socket.on('longGoalPost', res => {
+            console.log("POST LONG")
+            setActivities(goals => [...goals, res]);
+        });
+
+        socket.on('longGoalPatch', updatedGoal => {
+            setActivities(goals => goals.map(goal => {
+                if (goal._id === updatedGoal.id) {
+                    return { ...goal, description: updatedGoal.data.description };
+                } else {
+                    return goal;
+                }
+            }));
+        });
+
+        socket.on('longGoalDelete', id => {
+            setActivities(goals => goals.filter(goal => goal._id !== id));
+        });
+
+        return () => {
+            socket.off('shortGoalDelete');
+            socket.off('shortGoalPost');
+            socket.off('shortGoalPatch');
+
+        } */
+
+    }, []);
+
+
+    return activities;
+}
+
