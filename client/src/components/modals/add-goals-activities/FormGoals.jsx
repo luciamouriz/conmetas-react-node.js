@@ -1,17 +1,15 @@
-import React, { useContext, useRef } from "react"
-import { useState } from "react"
-import { ComboGoal } from "../../combobox/ComboGoal"
-import { Input } from "../../inputs/Input"
-import { InputTime } from "../../inputs/InputTime"
-import { Radio } from "../../inputs/Radio"
-import { MyContext } from '../../MyProvider'
-import { ActivityContext, AddActivities } from "./AddActivities"
-import { PrimaryButton } from "../../buttons/PrimaryButton"
-import axios from "../../../axios";
-import randomcolor from 'randomcolor';
-import { addApi } from "../../../data/addApi"
+import React, { useContext, useRef, useState } from 'react'
+import { MyContext } from '../../MyProvider';
+import { Radio } from '../../inputs/Radio';
+import { InputTime } from '../../inputs/InputTime';
+import { Input } from '../../inputs/Input';
+import { ComboGoal } from '../../combobox/ComboGoal';
+import { PrimaryButton } from '../../buttons/PrimaryButton';
+import { AddGoals } from './AddGoals';
+import randomColor from 'randomcolor';
+import { ActivityContext, FormActivities } from './FormActivities';
 
-export const AddGoals = ({ closeAccept }) => {
+export const FormGoals = ({ closeAccept }) => {
 
     const [inputHour1, setInputHour1] = useState('');
     const [inputHour2, setInputHour2] = useState('');
@@ -25,25 +23,6 @@ export const AddGoals = ({ closeAccept }) => {
     const [openActivities, setOpenActivities] = useState([]);
     const [dataActivity, setDataActivity] = useState([]);
     const parent = useRef(null)
-
-
-    const handleRadioChange = (value) => {
-        setInputRadio(value);
-        if (checked === true) {
-            setInputDesc("");
-            setValidation("");
-            setChecked(false);
-            setOpenActivities([]);
-            parent.current.parentNode.classList.remove("height")
-
-        } else {
-            setInputDesc("");
-            setValidation("");
-            setChecked(true);
-            setOpenActivities([]);
-            parent.current.parentNode.classList.remove("height")
-        }
-    }
 
 
     const handleRemoveActivities = (index) => {
@@ -69,12 +48,31 @@ export const AddGoals = ({ closeAccept }) => {
 
     }
 
+    const handleRadioChange = (value) => {
+        setInputRadio(value);
+        if (checked === true) {
+            setInputDesc("");
+            setValidation("");
+            setChecked(false);
+            setOpenActivities([]);
+            parent.current.parentNode.classList.remove("height")
+
+        } else {
+            setInputDesc("");
+            setValidation("");
+            setChecked(true);
+            setOpenActivities([]);
+            parent.current.parentNode.classList.remove("height")
+        }
+    }
+
     const handleAddGoal = (longGoal) => {
-        const randomColor = randomcolor({
+
+
+        const randomcolor = randomColor({
             luminosity: 'light',
             hue: 'random'
         });
-
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
         const userId = localStorage.getItem('user_id');
 
@@ -83,32 +81,13 @@ export const AddGoals = ({ closeAccept }) => {
             const dataLongGoal = {
                 "description": inputDesc,
                 "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-                "color": randomColor,
+                "color": randomcolor,
                 "ref_user": userId
             };
 
-            addApi(dataLongGoal, "long-goals").then((res) => {
-                dataActivity.map((activity) => {
-                    const formData = new FormData();
-                    //cuando seleccionamos un archivo pasamos el file y luego abajo se cambia el filename por el nombre + extension del archivo
-                    formData.append('file', activity.filename);
-
-                    axios.post('file/upload', formData).then((response) => {
-                        console.log(res.data)
-                        //Obtenemos el _id al añadir la meta en short_goals para luego añadirle ese mismo _id a ref_short_goals
-                        activity.ref_goal = res.data;
-                        //Obtenemos el filename al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese filename para poder añadirlo
-                        activity.filename = response.data.filename;
-                        activity.date = dataLongGoal.date;
-                        addApi(activity, "activities")
-                    });
-                })
-
-            })
-
+            AddGoals(dataLongGoal, dataActivity, "long-goals")
 
         } else {
-
 
             const dataShortGoal = {
                 "description": inputDesc,
@@ -121,28 +100,17 @@ export const AddGoals = ({ closeAccept }) => {
 
             };
 
-            addApi(dataShortGoal, "short-goals").then((res) => {
-                dataActivity.map((activity) => {
-                    const formData = new FormData();
-                    //cuando seleccionamos un archivo pasamos el file y luego abajo se cambia el filename por el nombre + extension del archivo
-                    formData.append('file', activity.filename); 
-
-                    axios.post('file/upload', formData).then((response) => {
-                        //Obtenemos el _id al añadir la meta en short_goals para luego añadirle ese mismo _id a ref_short_goals
-                        activity.ref_goal = res.data;
-                        //Obtenemos el filename al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese filename para poder añadirlo
-                        activity.filename = response.data.filename;
-                        activity.date = dataShortGoal.date;
-                        addApi(activity, "activities")
-                    });
-                })
-
-            })
-
+            AddGoals(dataShortGoal, dataActivity, "short-goals")
         }
 
-        closeAccept() //Al dar aceptar se cerrara la ventana 
+        closeAccept()
     }
+
+
+
+
+
+
     return (
 
         <div ref={parent} className="form-goals">
@@ -175,7 +143,7 @@ export const AddGoals = ({ closeAccept }) => {
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
-                                    <AddActivities index={index} />
+                                    <FormActivities index={index} />
                                 </div>
                             </div>
                         ))}
@@ -197,7 +165,7 @@ export const AddGoals = ({ closeAccept }) => {
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
-                                    <AddActivities index={index} />
+                                    <FormActivities index={index} />
                                 </div>
                             </div>
                         ))}

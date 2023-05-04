@@ -2,8 +2,6 @@ import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 import { dayToday, monthToday, urlDownload } from "../../../constants";
-import { getApi } from '../../../data/getApi';
-import { saveAs } from 'file-saver';
 
 export const CardList = (day, month, year, data, activeButton, description) => {
 
@@ -18,7 +16,7 @@ export const CardList = (day, month, year, data, activeButton, description) => {
     const numDay = day.toString().padStart(2, "0");
 
     const handleShowButtonEditDelete = event => {
-        setShowIdGoal({ id: event.currentTarget.id, classname: event.currentTarget.className })
+        setShowIdGoal({ id: event.currentTarget.id, url: event.currentTarget.className })
         setShowButtonEdit(true)
     }
 
@@ -36,12 +34,12 @@ export const CardList = (day, month, year, data, activeButton, description) => {
     }
 
     const downloadDocument = (filename) => {
-        const downloadUrl = `http://localhost:5000/file/download/${filename}`;
+        const downloadUrl = `${urlDownload}${filename}`;
 
         // Crear un enlace temporal y simular un clic para iniciar la descarga
         const link = document.createElement('a');
         link.href = downloadUrl;
-        link.download = filename; // Nombre del archivo que se descargará
+        link.download = filename; // Nombre + Foramto del archivo que se descargará
         link.click();
     }
 

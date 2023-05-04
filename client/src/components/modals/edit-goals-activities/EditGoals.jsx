@@ -5,8 +5,9 @@ import { Input } from "../../inputs/Input"
 import { InputTime } from "../../inputs/InputTime"
 import { Radio } from "../../inputs/Radio"
 import { getApi } from "../../../data/getApi"
+import { PrimaryButton } from "../../buttons/PrimaryButton"
 
-export const ModalEditGoals = ({ idGoal, closeAccept }) => {
+export const EditGoals = ({ idGoal, closeAccept }) => {
 
 
     const [inputHour1, setInputHour1] = useState('');
@@ -20,7 +21,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
      * Asi que si cambia el id de meta a largo plazo en el combobox lo va a coger el useEffect
      */
     useEffect(() => {
-        idGoal.id && getApi(idGoal.id, idGoal.classname).then(response => {
+        idGoal.id && getApi(idGoal.id, idGoal.url).then(response => {
             setInputDesc(response.data.description)
             setSelectCombo(response.data.ref_long_goals)
             setInputHour1(response.data.start_time)
@@ -32,45 +33,45 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
 
 
 
-    const handleInputHour1Change = (value) => {
-        setInputHour1(value);
+    const handleInputHour1Change = (e) => {
+        setInputHour1(e.target.value);
     }
 
-    const handleInputHour2Change = (value) => {
-        setInputHour2(value);
+    const handleInputHour2Change = (e) => {
+        setInputHour2(e.target.value);
     }
 
-    const handleInputDescChange = (value) => {
-        setInputDesc(value);
+    const handleInputDescChange = (e) => {
+        setInputDesc(e.target.value);
         setValidation(""); //Al añadir texto a descripcion se quitara el texto de validacion
     }
 
-    const handleSelectComboChange = (value) => {
-        setSelectCombo(value);
+    const handleSelectComboChange = (e) => {
+        setSelectCombo(e.target.value);
     }
 
 
-    const handleValidation = (value) => {
-        setValidation(value);
+    const handleValidation = (e) => {
+        setValidation(e.target.value);
     }
 
     return (
 
-        <div className="form">
+        <div className="form-goals">
             <div className="radios">
-                {idGoal.classname == "long-goals" ?
+                {idGoal.url == "long-goals" ?
                     <>
                         <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true} />
                         <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false} />
                     </>
-                    : idGoal.classname == "short-goals" &&
+                    : idGoal.url == "short-goals" &&
                     <>
                         <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false} />
                         <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true} />
                     </>
                 }
             </div>
-            {idGoal.classname == "short-goals" ?
+            {idGoal.url == "short-goals" ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">
@@ -85,14 +86,11 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
-                            <ComboGoal onChange={handleSelectComboChange} value={selectCombo} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true}/>
+                            <ComboGoal onChange={handleSelectComboChange} value={selectCombo} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
                             <div className="validation">{validation}</div>
                         </div>
-
                     </div>
-                    <div className="button-accept-edit">
-                       
-                    </div>
+                    <PrimaryButton name={"Editar Objetivo"}/>
                 </React.Fragment>
                 :
                 <React.Fragment>
@@ -102,9 +100,7 @@ export const ModalEditGoals = ({ idGoal, closeAccept }) => {
                         <Input onChange={handleInputDescChange} value={inputDesc} />
                         <div className="validation">{validation}</div>
                     </div>
-                    <div className="button-accept-edit">
-                       
-                    </div>
+                    <PrimaryButton name={"Editar Objetivo"}/>
                 </React.Fragment>}
         </div>
 

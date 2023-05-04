@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Input } from "../../inputs/Input";
 export const ActivityContext = React.createContext();
 
-export const AddActivities = ({index}) => {
+export const FormActivities = ({ index }) => {
 
   const [validation, setValidation] = useState('');
   //Mediante Provider pasaremos la funcion handleAddActivitiesData desde AddGoals
