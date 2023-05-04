@@ -1,13 +1,24 @@
 const multer = require('multer');
-const mongoose = require('mongoose');
-const Grid = require('gridfs-stream');
 const uri = process.env.ATLAS_URI;
 const { GridFsStorage } = require('multer-gridfs-storage');
 const express = require("express")
 const router = express.Router();
-const conn = mongoose.connection;
+const crypto = require("crypto")
 const path = require('path');
-const crypto = require('crypto');
+const mongoose = require('mongoose');
+const conn = require("../db/conn");
+
+// Definir el esquema y modelo para la colección "uploads.files"
+const fileSchema = new mongoose.Schema({
+  filename: String,
+  contentType: String,
+  length: Number,
+  uploadDate: Date,
+  metadata: Object
+}, { collection: 'uploads.files' });
+
+const file = mongoose.model('file', fileSchema);
+
 
 // Configuración de Multer con GridFS
 const storage = new GridFsStorage({
@@ -38,76 +49,59 @@ const storage = new GridFsStorage({
 const upload = multer({ storage });
 
 function setupRoutes(io, gfs) {
+
   // Ruta para subir archivos
   router.post('/upload', upload.single('file'), (req, res) => {
-    const fileId = req.file.id;
-    console.log(fileId)
-    res.json({ fileId });
+    const filename = req.file.filename;
+    res.json({ filename });
 
   });
+
 
   // Ruta para descargar archivos
-  router.get('/download/:id', (req, res) => {
-     const fileId = req.params.id;
-    const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(fileId));
-    readstream.pipe(res); 
-    console.log(res)
- /*    const id = req.params.id; */
+  router.get('/download/:filename', async (req, res) => {
 
+    //Busqueda del filename que es el archivo nombre + extension.
+    //Se descarga perfectamente mediante la ruta /file/download/filename, 
+    //asi que añadimos la URL en el cliente y ya.
+    const filename = req.params.filename;
 
- /*    const fileId = new mongoose.Types.ObjectId(id) */
-    /* if (!id || id === 'undefined') return res.status(400).send('no image id');
-    // if there is an id string, cast it to mongoose's objectId type
-    const _id = new mongoose.Types.ObjectId(id);
-    // search for the image by id
-    gfs.find({ _id }).toArray((err, files) => {
-      if (!files || files.length === 0)
-        return res.status(400).send('no files exist');
-      // if a file exists, send the data
-      gfs.openDownloadStream(_id).pipe(res);
-    }); */
-    /* gfs.findOne({ _id: fileId }, function (err, file) {
-      if (err) return
-      res.status(400).send(err);
-      if (!file)
-        return
-      res.status(404).send(' ');
-      res.set('Content-Type', file.contentType);
-      res.set('Content-Disposition', 'attachment; filename="' + file.filename + '"');
-      var readstream = gfs.createReadStream({
-        _id: file._id
-      });
-      readstream.on("error", function (err) {
-        console.log("Got error while processing stream " + err.message);
-        res.end();
-      });
+    try {
+      const archivo = await file.findOne({ filename: filename }).exec();
+
+      if (!archivo) {
+        return res.status(404).send('Archivo no encontrado');
+      }
+
+      // Establecer el tipo de contenido de la respuesta
+      res.contentType(archivo.contentType);
+
+      // Establecer el encabezado Content-Disposition para indicar la descarga del archivo
+      res.setHeader('Content-Disposition', `attachment; filename="${archivo.filename}"`);
+
+      // Obtener el flujo del archivo desde GridFS y enviarlo como respuesta
+      const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(archivo._id));
       readstream.pipe(res);
-    }); */
-  });
-  /* gfs.files.findOne({ _id: id }, (err, file) => {
-    console.log(gfs)
-    if (!file || file.length === 0) {
-      return res.status(404).json({
-        error: 'Archivo no encontrado'
-      });
-    }
 
-    return res.json({
-      contentType: file.contentType
-    });
-  }); */
+    } catch (err) {
+      console.error(err);
+      res.status(500).send('Error interno del servidor');
+    }
+  });
+
 
 }
-/*  */
-module.exports = function (io) {
-  conn.once('open', () => {
-    const gfs = Grid(conn.db, mongoose.mongo);
-    const gridfsBucket = new mongoose.mongo.GridFSBucket(conn.db, { bucketName: 'uploads' });
-    gfs.collection('uploads');
 
+
+module.exports = function (io) {
+  //Conexion a GridFSBucket, se asignamos el bucket uploads que son las colecciones que manejara GridsFS
+  conn.once('open', () => {
+    const gridfsBucket = new mongoose.mongo.GridFSBucket(conn.db, { bucketName: 'uploads' });
     setupRoutes(io, gridfsBucket);
   });
 
+
   return router
+
 };
 

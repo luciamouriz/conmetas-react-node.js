@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
-import { dayToday, monthToday } from "../../../constants";
+import { dayToday, monthToday, urlDownload } from "../../../constants";
 import { getApi } from '../../../data/getApi';
 import { saveAs } from 'file-saver';
 
@@ -35,8 +35,14 @@ export const CardList = (day, month, year, data, activeButton, description) => {
 
     }
 
-    const downloadDocument = (id) => {
-        window.open(`http://localhost:5000/file/download/${id}`, '_blank'); 
+    const downloadDocument = (filename) => {
+        const downloadUrl = `http://localhost:5000/file/download/${filename}`;
+
+        // Crear un enlace temporal y simular un clic para iniciar la descarga
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = filename; // Nombre del archivo que se descargará
+        link.click();
     }
 
 
@@ -52,21 +58,28 @@ export const CardList = (day, month, year, data, activeButton, description) => {
                                 <p>{description && goal2.description.length > 11 ? `${goal2.description.substring(0, 11)}...` : goal2.description}</p>
                             </div>
                             <img src={finalGoal} alt="final goal" />
+                            {data.dataActivities.map((activity, index) => (
+                                goal2._id === activity.ref_goal &&
+                                <div key={index}>
+                                    <div>{activity.description}</div>
+                                    <button onClick={(e) => downloadDocument(activity.filename)}>Descargar</button>
+                                </div>
+                            ))}
                         </div>
                     }
                     {data.dataShortGoals.map((goal1) => (
                         year + "-" + numMonth + "-" + numDay === goal1.date &&
                         goal2._id == goal1.ref_long_goals &&
 
-                        <div /* onClick={handleShowButtonEditDelete} */ className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
+                        <div onClick={handleShowButtonEditDelete} className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
                             {goal1.start_time != "" && goal1.end_time != "" ?
                                 `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                             <span>{description && goal1.description.length > 17 ? goal1.description.substring(0, 17) + "..." : goal1.description}</span>
-                            {data.dataActivities.map((activity) => (
-                                activity.ref_short_goals === goal1._id &&
-                                <div>
+                            {data.dataActivities.map((activity, index) => (
+                                goal1._id === activity.ref_goal &&
+                                <div key={index}>
                                     <div>{activity.description}</div>
-                                    <button onClick={(e) => downloadDocument(activity.fileId)}>Descargar</button>
+                                    <button onClick={(e) => downloadDocument(activity.filename)}>Descargar</button>
                                 </div>
                             ))}
                         </div>

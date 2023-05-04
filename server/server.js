@@ -13,8 +13,8 @@ const io = require('socket.io')(http, {
 });
 
 const cors = require("cors");
-const gridfs = require("./routes/gridfs")(io);
 const useRoutes = require("./routes/goals")(io)
+const gridfs = require("./routes/gridfs")(io);
 const port = process.env.PORT || 5000;
 
 

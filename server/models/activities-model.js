@@ -12,7 +12,7 @@ const activitiessSchema = mongoose.Schema({
         type: String,
         required: true
     },
-    fileId: {
+    filename: {
         type: String,
         required: true
     },
@@ -20,7 +20,7 @@ const activitiessSchema = mongoose.Schema({
         type: String
     },
 
-    ref_short_goals: {
+    ref_goal: {
         type: String
     },
 

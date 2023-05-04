@@ -13,9 +13,9 @@ export const AddActivities = ({index}) => {
     date: '',
     title: '',
     description: '',
-    fileId: '',
+    filename: '',
     link: '',
-    ref_short_goals: ''
+    ref_goal: ''
   });
 
   //Al cambiar el valor de los input, cogeremos el valor y el nombre que le hemos dado
@@ -55,7 +55,7 @@ export const AddActivities = ({index}) => {
       </div>
       <div>
         <label>Adjuntar <span>*</span></label>
-        <Input type="file" onChange={(e) => handleInputChange('fileId', e.target.files[0])} />
+        <Input type="file" onChange={(e) => handleInputChange('filename', e.target.files[0])} />
         {/*         <img src={clip}/> */}
         <p className="text-attach">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
       </div>

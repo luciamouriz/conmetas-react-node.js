@@ -76,26 +76,29 @@ export const AddGoals = ({ closeAccept }) => {
         });
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
+        const userId = localStorage.getItem('user_id');
 
         if (longGoal == true) {
 
             const dataLongGoal = {
                 "description": inputDesc,
                 "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-                "color": randomColor
-
+                "color": randomColor,
+                "ref_user": userId
             };
 
             addApi(dataLongGoal, "long-goals").then((res) => {
                 dataActivity.map((activity) => {
                     const formData = new FormData();
-                    formData.append('file', activity.fileId); //Obtenemos el file de cada actividad
+                    //cuando seleccionamos un archivo pasamos el file y luego abajo se cambia el filename por el nombre + extension del archivo
+                    formData.append('file', activity.filename);
 
                     axios.post('file/upload', formData).then((response) => {
+                        console.log(res.data)
                         //Obtenemos el _id al añadir la meta en short_goals para luego añadirle ese mismo _id a ref_short_goals
-                        activity.ref_short_goals = res.data._id;
-                        //Obtenemos el Fileid al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese id para poder añadirlo
-                        activity.fileId = response.data.fileId;
+                        activity.ref_goal = res.data;
+                        //Obtenemos el filename al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese filename para poder añadirlo
+                        activity.filename = response.data.filename;
                         activity.date = dataLongGoal.date;
                         addApi(activity, "activities")
                     });
@@ -106,7 +109,7 @@ export const AddGoals = ({ closeAccept }) => {
 
         } else {
 
-            const userId = localStorage.getItem('user_id');
+
             const dataShortGoal = {
                 "description": inputDesc,
                 "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
@@ -121,14 +124,14 @@ export const AddGoals = ({ closeAccept }) => {
             addApi(dataShortGoal, "short-goals").then((res) => {
                 dataActivity.map((activity) => {
                     const formData = new FormData();
-                    formData.append('file', activity.fileId);
-                    
+                    //cuando seleccionamos un archivo pasamos el file y luego abajo se cambia el filename por el nombre + extension del archivo
+                    formData.append('file', activity.filename); 
+
                     axios.post('file/upload', formData).then((response) => {
-                        console.log(res.data)
                         //Obtenemos el _id al añadir la meta en short_goals para luego añadirle ese mismo _id a ref_short_goals
-                        activity.ref_short_goals = res.data;
-                        //Obtenemos el Fileid al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese id para poder añadirlo
-                        activity.fileId = response.data.fileId;
+                        activity.ref_goal = res.data;
+                        //Obtenemos el filename al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese filename para poder añadirlo
+                        activity.filename = response.data.filename;
                         activity.date = dataShortGoal.date;
                         addApi(activity, "activities")
                     });
@@ -194,7 +197,7 @@ export const AddGoals = ({ closeAccept }) => {
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
-                                    <AddActivities />
+                                    <AddActivities index={index} />
                                 </div>
                             </div>
                         ))}

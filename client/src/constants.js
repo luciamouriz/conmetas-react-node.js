@@ -8,3 +8,7 @@ export const monthToday = today.getMonth();
 export const yearToday = today.getFullYear();
 export const dateString = today.toISOString().substr(0, 10);
 export const urls = ["/", "/register", "/password"]
+export const urlDownload = "http://localhost:5000/file/download/"
+export const longGoal = "long-goals";
+export const shortGoal = "short-goals";
+export const activities = "activities";
