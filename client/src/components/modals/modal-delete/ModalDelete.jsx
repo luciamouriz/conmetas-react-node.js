@@ -20,7 +20,7 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
     const relatedShortGoals = shortGoals.filter(meta => idGoal.id === meta.ref_long_goals);
 
     const handleDelete = () => {
-        deleteOneGoal(idGoal.id, idGoal.classname, relatedShortGoals)
+        deleteOneGoal(idGoal.id, idGoal.url, relatedShortGoals)
         close();//Cerramos modal despues de dar aceptar y borrar
         activeOnMouseLeave() //activamos el mouseleave para quitar los botones
     }

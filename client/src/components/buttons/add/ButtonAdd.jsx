@@ -1,8 +1,8 @@
 import React, { useState } from "react"
 import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
-import { AddGoals } from "../../modals/add-goals-activities/AddGoals";
-import { FormGoals } from "../../modals/add-goals-activities/FormGoals";
+import { AddGoals } from "../../modals/goals-activities/AddGoals";
+import { FormGoals } from "../../modals/goals-activities/FormGoals";
 
 
 export const ButtonAdd = ({ day, month, year }) => {
@@ -25,7 +25,7 @@ export const ButtonAdd = ({ day, month, year }) => {
       <button className="button-add" onClick={handleClickAdd}>+</button>
       <MyProvider day={day} month={month} year={year}>
         <Modal show={showComponent} close={handleClickClose} editOrCreate={"CREATE"}> {/* close: Cerramos ventana modal */}
-          <FormGoals closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}
+          <FormGoals edit={false} closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}
         </Modal>
       </MyProvider>
     </React.Fragment>

@@ -11,10 +11,10 @@ export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
 
 
     const handleDeleteGoal = () => {
-        if (idGoal.classname === "long-goals") {
+        if (idGoal.url === "long-goals") {
             setShowModal(true)
         } else {
-            deleteOneGoal(idGoal.id, idGoal.classname)
+            deleteOneGoal(idGoal.id, idGoal.url)
         }
     }
 

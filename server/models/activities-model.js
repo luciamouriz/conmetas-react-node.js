@@ -19,7 +19,6 @@ const activitiessSchema = mongoose.Schema({
     link: {
         type: String
     },
-
     ref_goal: {
         type: String
     },

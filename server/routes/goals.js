@@ -8,21 +8,13 @@ const router = express.Router();
 module.exports = function (io) {
 
     //ACTIVIDADES
-    /*  router.get('/activities/:id', (req, res) => {
-         const { id } = req.params;
-         activitiessSchema
-             .findById(id)
-             .then(() => {
-                 const document = gridfsConfig.getDocument(id);
- 
-                 // Configurar la cabecera Content-Disposition
-                 res.setHeader('Content-Disposition', `attachment; filename="${document.filename}"`);
-             
-                 // Enviar el archivo como respuesta
-                 document.stream.pipe(res);
-             })
-             .catch((error) => res.json({ message: error }))
-     }); */
+    router.get('/activities/:id', (req, res) => {
+        const { id } = req.params;
+        activitiessSchema
+            .find({ ref_goal: id })
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
+    });
 
     router.get('/activities', (req, res) => {
         activitiessSchema
@@ -43,7 +35,18 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-  
+    router.patch('/activities/:id', (req, res) => {
+        const { id } = req.params;
+        const { title , description,  link } = activitiessSchema(req.body)
+        activitiessSchema
+            .updateMany({ref_goal: id}, { title , description,  link })
+            .then((data) => {
+               /*  io.emit('shortGoalPatch', { id: id, data: { description: description, start_time: start_time, end_time: end_time, ref_long_goals: ref_long_goals } }); */
+                console.log("Actividad con title " + title + " ha sido actualizada.");
+                res.json(data)
+            })
+            .catch((error) => res.json({ message: error }));
+    });
 
     ////GOALS////////////////////////////////////////////////////////
     router.post('/long-goals', async (req, res) => {
