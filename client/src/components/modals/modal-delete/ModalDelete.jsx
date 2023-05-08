@@ -4,6 +4,7 @@ import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
 import { deleteOneGoal } from '../../../data/deleteOneGoal';
 import warning from "../../../assets/warning.png"
+import { pathShortGoal } from '../../../constants';
 
 
 export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
@@ -13,7 +14,7 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
 
 
     useEffect(() => {
-        axios.get('short-goals')
+        axios.get(pathShortGoal)
             .then(response => setShortGoals(response.data));
     }, []);
 

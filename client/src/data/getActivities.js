@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
+import { pathActivities } from '../constants';
 const socket = io('http://localhost:5000');
 
 export const getActivities = () => {
@@ -10,7 +11,7 @@ export const getActivities = () => {
     /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 
     se actualize directamente en pantalla*/
     useEffect(() => {
-        axios.get('activities')
+        axios.get(pathActivities)
             .then(response => {
                 setActivities(response.data)
 

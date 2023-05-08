@@ -1,7 +1,6 @@
 import React, { useState } from "react"
 import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
-import { AddGoals } from "../../modals/goals-activities/AddGoals";
 import { FormGoals } from "../../modals/goals-activities/FormGoals";
 
 

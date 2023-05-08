@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import imgedit from "../../../assets/edit.svg";
-import { EditGoals } from "../../modals/edit-goals-activities/EditGoals";
 import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 import { FormGoals } from "../../modals/goals-activities/FormGoals";

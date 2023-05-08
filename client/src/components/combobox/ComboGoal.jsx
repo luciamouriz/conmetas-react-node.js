@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import arrow from "../../assets/arrow-combo.svg"
 import { getLongGoals } from '../../data/getLongGoals'
 import { getShortGoals } from "../../data/getShortGoals";

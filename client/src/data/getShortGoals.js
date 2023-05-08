@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
-import { shortGoal } from '../constants';
+import { pathShortGoal } from '../constants';
 const socket = io('http://localhost:5000');
 
 
@@ -13,7 +13,7 @@ export const getShortGoals = () => {
     /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 
         se actualize directamente en pantalla*/
     useEffect(() => {
-        axios.get(shortGoal)
+        axios.get(pathShortGoal)
             .then(response => {/* setGoals(response.data) */
                 const filteredGoals = response.data.filter((goal) => {
                     return goal.ref_user === user_id;

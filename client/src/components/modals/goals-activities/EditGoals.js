@@ -1,4 +1,5 @@
 import axios from "../../../axios";
+import { pathActivities } from "../../../constants";
 import { addApi } from "../../../data/addApi";
 import { updateApi } from "../../../data/updateApi"
 
@@ -8,7 +9,7 @@ export const EditGoals = (dataGoal, dataActivity, url, idGoal) => {
     updateApi(dataGoal, url, idGoal).then((res) => {
         dataActivity.map((activity) => {
             if (activity.id) {
-                updateApi(activity, "activities", activity.id)
+                updateApi(activity, pathActivities, activity.id)
             } else {
                 const formData = new FormData();
                 //cuando seleccionamos un archivo pasamos el file y luego abajo se cambia el filename por el nombre + extension del archivo
@@ -21,7 +22,7 @@ export const EditGoals = (dataGoal, dataActivity, url, idGoal) => {
                     activity.filename = response.data.filename;
                     activity.date = res.data.date;
                     console.log(activity)
-                    addApi(activity, "activities")
+                    addApi(activity, pathActivities)
                 });
             }
         })

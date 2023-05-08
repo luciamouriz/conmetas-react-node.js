@@ -1,10 +1,11 @@
 import axios from "../axios";
+import { pathLongGoal, pathShortGoal } from "../constants";
 
 export const deleteOneGoal = (id, name, shortGoals) => {
 
-    if (name === "long-goals") {
+    if (name === pathLongGoal) {
         shortGoals.map(goal => {
-            axios.delete(`short-goals/${goal._id}`);
+            axios.delete(`${pathShortGoal}/${goal._id}`);
         });
         axios.delete(`${name}/${id}`);
     } else {

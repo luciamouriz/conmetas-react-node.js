@@ -10,8 +10,8 @@ import { EditGoals } from './EditGoals';
 import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
-import axios from "../../../axios";
 import { deleteApi } from '../../../data/deleteApi';
+import { pathActivities, pathLongGoal, pathShortGoal } from '../../../constants';
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
@@ -83,7 +83,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "description": inputDesc
             };
 
-            EditGoals(dataLongGoal, dataActivity, "long-goals", idGoal.id)
+            EditGoals(dataLongGoal, dataActivity, pathLongGoal, idGoal.id)
 
         } else {
 
@@ -94,7 +94,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "ref_long_goals": selectCombo
             };
 
-            EditGoals(dataShortGoal, dataActivity, "short-goals", idGoal.id)
+            EditGoals(dataShortGoal, dataActivity, pathShortGoal, idGoal.id)
         }
 
         closeAccept()
@@ -121,7 +121,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "ref_user": userId
             };
 
-            AddGoals(dataLongGoal, dataActivity, "long-goals")
+            AddGoals(dataLongGoal, dataActivity, pathLongGoal)
 
         } else {
 
@@ -136,7 +136,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
             };
 
-            AddGoals(dataShortGoal, dataActivity, "short-goals")
+            AddGoals(dataShortGoal, dataActivity, pathShortGoal)
         }
 
         closeAccept()
@@ -156,7 +156,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         });
 
         //Obtenemos actividades de la meta
-        edit && getApi(idGoal.id, "activities").then(response => {
+        edit && getApi(idGoal.id, pathActivities).then(response => {
 
             response.data.map((activity, index) => {
 
@@ -183,11 +183,11 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     return (
 
         <div ref={parent} className="form-goals">
-            {edit && idGoal.url == "long-goals" ?
+            {edit && idGoal.url == pathLongGoal ?
                 <div className="radios">
                     <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true} />
                     <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false} />
-                </div> : edit && idGoal.url == "short-goals" ?
+                </div> : edit && idGoal.url == pathShortGoal ?
                     <div className="radios">
                         <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false} />
                         <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true} />
@@ -196,7 +196,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                         <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} />
                         <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} />
                     </div>}
-            {inputRadio == "c" || idGoal && idGoal.url == "short-goals" ?
+            {inputRadio == "c" || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">

@@ -1,5 +1,6 @@
 
 import axios from "../../../axios";
+import { pathActivities } from "../../../constants";
 import { addApi } from "../../../data/addApi"
 
 export const AddGoals = (dataGoal, dataActivity, url) => {
@@ -18,7 +19,7 @@ export const AddGoals = (dataGoal, dataActivity, url) => {
                 //Obtenemos el filename al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese filename para poder añadirlo
                 activity.filename = response.data.filename;
                 activity.date = dataGoal.date;
-                addApi(activity, "activities")
+                addApi(activity, pathActivities)
             });
         })
 
