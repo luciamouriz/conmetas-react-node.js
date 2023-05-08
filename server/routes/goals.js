@@ -39,11 +39,23 @@ module.exports = function (io) {
         const { id } = req.params;
         const { title , description,  link } = activitiessSchema(req.body)
         activitiessSchema
-            .updateMany({ref_goal: id}, { title , description,  link })
+            .findByIdAndUpdate(id, { title , description,  link })
             .then((data) => {
                /*  io.emit('shortGoalPatch', { id: id, data: { description: description, start_time: start_time, end_time: end_time, ref_long_goals: ref_long_goals } }); */
-                console.log("Actividad con title " + title + " ha sido actualizada.");
+                console.log("Actividad con id " + id + " ha sido actualizada.");
                 res.json(data)
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
+    router.delete('/activities/:id', (req, res) => {
+        const { id } = req.params;
+        activitiessSchema
+            .findByIdAndDelete(id)
+            .then(() => {
+              /*   io.emit('longGoalDelete', id) */
+                console.log("Actividad con id " + id + " ha sido eliminada.");
+                res.json({ message: 'Successfully deletedDDD.' })
             })
             .catch((error) => res.json({ message: error }));
     });

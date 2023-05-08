@@ -10,6 +10,8 @@ import { EditGoals } from './EditGoals';
 import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
+import axios from "../../../axios";
+import { deleteApi } from '../../../data/deleteApi';
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
@@ -28,12 +30,16 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
 
     const handleRemoveActivities = (index) => {
+        //Eliminar actividades dentro de la ventana (x)
         const updatedActivities = [...openActivities];
+        console.log(updatedActivities[index])
+        deleteApi("activities", updatedActivities[index]._id)
         updatedActivities[index] = false;
         setOpenActivities(updatedActivities);
     }
 
     const handleAddActivities = () => {
+        //Añadimos true cada vez que hacemos click en el boton de AddActivities
         setOpenActivities([...openActivities, true]);
         //Para que se agrande el modal al añadir una actividad
         parent.current.parentNode.classList.add("height")
@@ -41,7 +47,8 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
 
     const handleAddActivitiesData = (data, index) => {
-        console.log(data)
+        //Nos devuelve las actividades con sus propiedades. 
+        //Funcion usada en el Provider
         setDataActivity((prevData) => {
             const newData = [...prevData];
             newData[index] = data;
@@ -56,6 +63,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             setValidation("");
             setChecked(false);
             setOpenActivities([]);
+            //Si es editar no cambiara el tamaño de la ventana modal
             !edit && parent.current.parentNode.classList.remove("height")
 
         } else {
@@ -139,6 +147,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     useEffect(() => {//si edit es true
         edit && parent.current.parentNode.classList.add("height")
+        //Obtenemos campos desde base de datos de las metas, tanto short como Long
         edit && idGoal && getApi(idGoal.id, idGoal.url).then(response => {
             setInputDesc(response.data.description)
             setSelectCombo(response.data.ref_long_goals)
@@ -146,21 +155,25 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             setInputHour2(response.data.end_time)
         });
 
+        //Obtenemos actividades de la meta
         edit && getApi(idGoal.id, "activities").then(response => {
 
             response.data.map((activity, index) => {
-                
+
                 setOpenActivities((prevData) => {
                     const newData = [...prevData];
                     newData[index] = activity;
                     return newData;
                 });
-                console.log(activity)
+
+
                 setActivityData((prevData) => {
                     const newData = [...prevData];
                     newData[index] = activity;
                     return newData;
                 })
+
+
             })
         });
 
@@ -208,11 +221,12 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
-                                    <FormActivities index={index} />
+                                    <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>
                             </div>
                         ))}
                     </ActivityContext.Provider>
+                    {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Objetivo"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Objetivo"} />}
@@ -237,6 +251,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             </div>
                         ))}
                     </ActivityContext.Provider>
+                    {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className="button-add-activity" onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Objetivo"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />}
