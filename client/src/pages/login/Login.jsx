@@ -3,7 +3,7 @@ import { PrimaryButton } from '../../components/buttons/PrimaryButton'
 import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link, useNavigate } from 'react-router-dom'
 import { getApi } from '../../data/getApi'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { UILogin } from './UILogin'
 
 export const Login = () => {
@@ -16,28 +16,32 @@ export const Login = () => {
     const navigate = useNavigate();
 
 
+    useEffect(() => {
+        if (localStorage.getItem('user_id')) location.href = "/calendar"
+    }, []);
 
-    const handlePassword = (value) => {
+
+    /* const handlePassword = () => {
         setInputPassword(value);
         value == '' && setValidation('')
     }
 
-    const handleUser = (value) => {
+    const handleUser = () => {
         setInputUser(value);
         value == '' && setValidation('')
-    }
+    } */
 
 
 
     const handleAcceptClick = (e) => {
-        e.preventDefault();
+        e.preventDefault()
         inputUser && getApi(inputUser, "users").then(response => {
             const user = response.data.user;
             const password = response.data.password;
             if (user && password == inputPassword) {
                 localStorage.setItem('user_id', response.data._id);
                 localStorage.setItem('user_name', user);
-                navigate("/myday");
+                navigate("/calendar");
             } else {
                 setValidation("Contraseña incorrecta")
             }
@@ -54,17 +58,15 @@ export const Login = () => {
         <UILogin title="Inicio de sesión">
             <div className='email-login'>
                 <label>Email/Usuario</label>
-                <Input type={"text"} onChange={handleUser} />
+                <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />
             </div>
             <div className='password-login'>
                 <label>Contraseña</label>
-                <Input type={"password"} onChange={handlePassword} />
+                <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
             </div>
             <div className='error-login'>{validation}</div>
             <div className='buttons-login'>
-                <Link to="/myday">
-                    <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
-                </Link>
+                <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                 <Link to="/register">
                     <SecondaryButton name={"Registrate"} />
                 </Link>

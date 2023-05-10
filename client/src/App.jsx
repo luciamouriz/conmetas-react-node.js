@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { Profiler, useState } from "react";
 import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
 import { Routes, Route, useLocation } from 'react-router-dom'
@@ -9,6 +9,7 @@ import { Register } from "./pages/login/Register";
 import { Password } from "./pages/login/Password";
 import { urls } from "./constants";
 import { Calendar } from "./pages/Calendar";
+import { Profile } from "./pages/Profile";
 
 export default function App() {
 
@@ -42,6 +43,7 @@ export default function App() {
                 <Aside close={closeAside} />}
             <Routes>
                 <Route path="/" element={<Login />} />
+                <Route path="/profile" element={<Profile />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/password" element={<Password />} />
                 <Route path="/calendar" element={<Calendar />} />

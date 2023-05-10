@@ -1,0 +1,17 @@
+.button-config,
+.button-sign-off {
+    width: 100%;
+    display: flex;
+    padding: 4px 4px;
+    border: 4px solid var(--primary-color);
+    font-family: var(--font-montserrat);
+    font-size: 16px;
+    color: var(--primary-color);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+
+    }
+}

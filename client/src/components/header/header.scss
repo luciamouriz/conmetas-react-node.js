@@ -1,4 +1,5 @@
 header {
+    position: relative;
     grid-area: header;
     display: flex;
     align-items: center;
@@ -16,5 +17,19 @@ header {
             border-radius: 3px;
             cursor: pointer;
         }
+    }
+
+    .buttons-profile {
+        position: absolute;
+        top: 90%;
+        right: 2%;
+        width: 10%;
+        padding: 10px;
+        text-align: start;
+        background: var(--white-color);
+        border: 0.5px solid #9D9D9D;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.14);
+        border-radius: 5px;
+
     }
 }

@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import finalGoal from "../../../assets/final-goal.svg";
+import download from "../../../assets/download.svg";
+import link from "../../../assets/link.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 import { dayToday, monthToday, urlDownload } from "../../../constants";
 
@@ -52,17 +54,28 @@ export const CardList = (day, month, year, data, activeButton, description) => {
                     {year + "-" + numMonth + "-" + numDay === goal2.date &&
                         <div onClick={handleShowButtonEditDelete} className='long-goals' id={goal2._id} style={{ backgroundColor: styleGoals(goal2) }}>
                             <div>
+                                <p className='goal-final'>
                                 <span>Objetivo Final</span>
+                                    <img src={finalGoal} alt="final goal" />
+                                    
+                                </p>
                                 <p>{description && goal2.description.length > 11 ? `${goal2.description.substring(0, 11)}...` : goal2.description}</p>
+
                             </div>
-                            <img src={finalGoal} alt="final goal" />
-                            {data.dataActivities.map((activity, index) => (
-                                goal2._id === activity.ref_goal &&
-                                <div key={index}>
-                                    <div>{activity.description}</div>
-                                    <button onClick={(e) => downloadDocument(activity.filename)}>Descargar</button>
-                                </div>
-                            ))}
+                            <div className='activities'>
+                                {data.dataActivities.map((activity, index) => (
+                                    goal2._id === activity.ref_goal &&
+                                    <div key={index} className='activity'>
+                                        <button onClick={(e) => downloadDocument(activity.filename)}>
+                                            <img src={download} alt={"Descarga"} />
+                                        </button>
+                                        {activity.link && <a href={activity.link} target="_blank">
+                                            <img src={link} alt={"Enlace"} />
+                                        </a>}
+                                        <div>{activity.description}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     }
                     {data.dataShortGoals.map((goal1) => (
@@ -73,13 +86,20 @@ export const CardList = (day, month, year, data, activeButton, description) => {
                             {goal1.start_time != "" && goal1.end_time != "" ?
                                 `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                             <span>{description && goal1.description.length > 17 ? goal1.description.substring(0, 17) + "..." : goal1.description}</span>
-                            {data.dataActivities.map((activity, index) => (
-                                goal1._id === activity.ref_goal &&
-                                <div key={index}>
-                                    <div>{activity.description}</div>
-                                    <button onClick={(e) => downloadDocument(activity.filename)}>Descargar</button>
-                                </div>
-                            ))}
+                            <div className='activities'>
+                                {data.dataActivities.map((activity, index) => (
+                                    goal2._id === activity.ref_goal &&
+                                    <div key={index} className='activity'>
+                                        <button onClick={(e) => downloadDocument(activity.filename)}>
+                                            <img src={download} alt={"Descarga"} />
+                                        </button>
+                                        {activity.link && <a href={activity.link} target="_blank">
+                                            <img src={link} alt={"Enlace"} />
+                                        </a>}
+                                        <div>{activity.description}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
 
                     ))}
