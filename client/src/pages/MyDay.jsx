@@ -1,16 +1,19 @@
 import React from 'react'
-import { CardGoals } from '../components/calendar/card-day/CardGoals';
+import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
 import { months, dayToday, monthToday, yearToday } from "../constants";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
-import { Card } from '../components/calendar/card-day/Card';
+import { Card } from '../components/calendar/cards/Card';
+import { getActivities } from '../data/getActivities';
+import { CardActivities } from '../components/calendar/cards/CardActivities';
 
 export const MyDay = () => {
 
   const dataShortGoals = getShortGoals();
   const dataLongGoals = getLongGoals();
+  const dataActivities = getActivities();
 
   function obtenerUltimoDiaMes(anio, mes) {
     // Crear una nueva instancia de Date con el primer día del siguiente mes
@@ -22,23 +25,33 @@ export const MyDay = () => {
   }
 
   const itemCount = 6;
-  let listItems = [];
+  let listGoals = [];
   let day = dayToday;
   const nextMonth = new Date(yearToday, monthToday + 1, 1);
   let ultimoDiaMes = new Date(nextMonth - 1);
 
   for (let i = 1; i <= itemCount; i++) {
     if (day === dayToday) {
-      listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+      listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals }} />]
     } else {
       if (day > ultimoDiaMes.getDate()) {
-        listItems = [...listItems, <Card classname={'days-myday-disabled'}/>]
+        listGoals = [...listGoals, <Card classname={'days-myday-disabled'} />]
       } else {
-        listItems = [...listItems, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShort: dataShortGoals, dataLong: dataLongGoals }} />]
+        listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals }} />]
+
       }
     }
     day = day + 1;
   }
+
+
+  const filteredActivities = dataActivities.filter((activity) => {
+    return Number(activity.date.substring(10, 8)) < dayToday
+  });
+
+  const sortedDates = filteredActivities.sort((a, b) => {
+    return new Date(a.date) - new Date(b.date);
+  });
 
   return (
     <main>
@@ -49,11 +62,14 @@ export const MyDay = () => {
       </div>
       <div className='recent-goals'>
         <p className='title-goals'>Objetivos <img src={triangle} /> {months[monthToday]}</p>
-        {listItems}
+        {listGoals}
       </div>
-      <div className='recent-goals'>
+      <div className='recent-activities'>
         <p className='title-goals'>Actividades <img src={triangle} /> {months[monthToday]}</p>
-        {listItems}
+        {sortedDates.map((activity, index) => (
+          index <= 3 && <CardActivities dataActivity={activity} />
+        ))}
+
       </div>
     </main>
   )

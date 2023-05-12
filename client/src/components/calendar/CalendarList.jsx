@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { CardRectangle } from "./card-day/CardRectangle";
+import { CardRectangle } from "./cards/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
-import { CardDay } from "./card-day/CardDay";
+import { CardDay } from "./cards/CardDay";
 import { dayToday, monthToday, yearToday, week } from "../../constants";
 import { getLongGoals } from "../../data/getLongGoals";
 import { getShortGoals } from "../../data/getShortGoals";

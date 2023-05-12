@@ -63,7 +63,7 @@ export const CardList = (day, month, year, data, activeButton, description) => {
 
                             </div>
                             <div className='activities'>
-                                {data.dataActivities.map((activity, index) => (
+                                {data.dataActivities && data.dataActivities.map((activity, index) => (
                                     goal2._id === activity.ref_goal &&
                                     <div key={index} className='activity'>
                                         <button onClick={(e) => downloadDocument(activity.filename)}>
@@ -87,7 +87,7 @@ export const CardList = (day, month, year, data, activeButton, description) => {
                                 `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                             <span>{description && goal1.description.length > 17 ? goal1.description.substring(0, 17) + "..." : goal1.description}</span>
                             <div className='activities'>
-                                {data.dataActivities.map((activity, index) => (
+                                {data.dataActivities && data.dataActivities.map((activity, index) => (
                                     goal2._id === activity.ref_goal &&
                                     <div key={index} className='activity'>
                                         <button onClick={(e) => downloadDocument(activity.filename)}>

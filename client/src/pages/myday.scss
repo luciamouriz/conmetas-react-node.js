@@ -33,6 +33,26 @@
     }
 }
 
+.title-goals {
+    font-weight: 400;
+    font-size: 28px;
+    font-family: var(--font-montserratAlter);
+    margin-bottom: 30px;
+}
+
+.recent-activities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 2fr;
+    margin-top: 5em;
+    padding: 30px;
+
+    .myday-activity {
+        grid-row: 2;
+    }
+
+}
+
 .recent-goals {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -41,12 +61,6 @@
     margin-top: 5em;
     background-color: var(--secondary-color-light);
 
-    .title-goals {
-        font-weight: 400;
-        font-size: 28px;
-        font-family: var(--font-montserratAlter);
-        margin-bottom: 30px;
-    }
 
     .days-myday-disabled {
         width: 250px;

@@ -38,28 +38,24 @@
 
 }
 
-main {
+.rrss {
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-}
 
-fieldset {
-    width: 40%;
-    padding: 3em;
-    border-radius: 3px;
 
-    legend {
-        font-size: 20px;
-        font-weight: 500;
-        color: var(--primary-color)
-    }
-
-    .rrss {
+    fieldset {
+        width: 40%;
+        padding: 3em;
+        border-radius: 3px;
         display: flex;
-        justify-content: center;
-        gap: 6em;
+        flex-direction: row;
+        gap: 5em;
+
+        legend {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--primary-color)
+        }
 
         .rrss-01,
         .rrss-02,
@@ -68,6 +64,10 @@ fieldset {
             display: flex;
             flex-direction: column;
             gap: 5px;
+
+            label {
+                margin-top: 1em;
+            }
         }
 
 
@@ -80,5 +80,8 @@ fieldset {
 .buttons {
     display: flex;
     gap: 60px;
-    margin-top: 60px;
+    margin-top: 5em;
+    margin-bottom: 5em;
+    justify-content: center;
+    align-items: center;
 }

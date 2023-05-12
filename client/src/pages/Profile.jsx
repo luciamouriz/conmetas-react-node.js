@@ -31,9 +31,9 @@ export const Profile = () => {
           <Input />
         </div>
       </div>
-      <fieldset>
-        <legend>Redes Sociales</legend>
-        <div className='rrss'>
+      <div className='rrss'>
+        <fieldset>
+          <legend>Redes Sociales</legend>
           <div className='rrss-01'>
             <label>Facebook</label>
             <Input />
@@ -43,9 +43,9 @@ export const Profile = () => {
             <Input />
           </div>
           <div className='rrss-02'>
-            <label>Github</label>
+            <label>Twitter</label>
             <Input />
-            <label>CodePen</label>
+            <label>Pinterest</label>
             <Input />
             <label>Youtube</label>
             <Input />
@@ -55,11 +55,11 @@ export const Profile = () => {
             <Input />
             <label>CodePen</label>
             <Input />
-            <label>Youtube</label>
+            <label>Notion</label>
             <Input />
           </div>
-        </div>
-      </fieldset>
+        </fieldset>
+      </div>
       <div className='buttons'>
         <PrimaryButton name={"Guardar"} />
         <SecondaryButton name={"Salir"} />
