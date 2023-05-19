@@ -5,8 +5,8 @@ import { InputTime } from '../../inputs/InputTime';
 import { Input } from '../../inputs/Input';
 import { ComboGoal } from '../../combobox/ComboGoal';
 import { PrimaryButton } from '../../buttons/PrimaryButton';
-import { AddGoals } from './AddGoals';
-import { EditGoals } from './EditGoals';
+import { addGoals } from './addGoals';
+import { editGoals } from './editGoals';
 import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
@@ -83,7 +83,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "description": inputDesc
             };
 
-            EditGoals(dataLongGoal, dataActivity, pathLongGoal, idGoal.id)
+            editGoals(dataLongGoal, dataActivity, pathLongGoal, idGoal.id)
 
         } else {
 
@@ -94,7 +94,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "ref_long_goals": selectCombo
             };
 
-            EditGoals(dataShortGoal, dataActivity, pathShortGoal, idGoal.id)
+            editGoals(dataShortGoal, dataActivity, pathShortGoal, idGoal.id)
         }
 
         closeAccept()
@@ -121,7 +121,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "ref_user": userId
             };
 
-            AddGoals(dataLongGoal, dataActivity, pathLongGoal)
+            addGoals(dataLongGoal, dataActivity, pathLongGoal)
 
         } else {
 
@@ -136,7 +136,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
             };
 
-            AddGoals(dataShortGoal, dataActivity, pathShortGoal)
+            addGoals(dataShortGoal, dataActivity, pathShortGoal)
         }
 
         closeAccept()

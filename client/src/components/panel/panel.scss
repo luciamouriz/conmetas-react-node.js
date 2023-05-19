@@ -22,7 +22,7 @@
             display: none;
         }
 
-        .description {
+        .title {
             position: relative;
 
             img {
@@ -33,7 +33,7 @@
                 z-index: 100;
             }
 
-            .input-description {
+            .input-title {
                 position: absolute;
                 bottom: 4%;
                 width: 90%;

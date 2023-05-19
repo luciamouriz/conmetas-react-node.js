@@ -3,7 +3,7 @@ import { pathActivities } from "../../../constants";
 import { addApi } from "../../../data/addApi";
 import { updateApi } from "../../../data/updateApi"
 
-export const EditGoals = (dataGoal, dataActivity, url, idGoal) => {
+export const editGoals = (dataGoal, dataActivity, url, idGoal) => {
 
 
     updateApi(dataGoal, url, idGoal).then((res) => {

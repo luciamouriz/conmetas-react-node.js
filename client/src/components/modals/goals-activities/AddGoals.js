@@ -3,7 +3,7 @@ import axios from "../../../axios";
 import { pathActivities } from "../../../constants";
 import { addApi } from "../../../data/addApi"
 
-export const AddGoals = (dataGoal, dataActivity, url) => {
+export const addGoals = (dataGoal, dataActivity, url) => {
 
 
     addApi(dataGoal, url).then((res) => {

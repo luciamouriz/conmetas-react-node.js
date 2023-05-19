@@ -10,6 +10,7 @@ const conn = require("../db/conn");
 
 // Definir el esquema y modelo para la colección "uploads.files"
 const fileSchema = new mongoose.Schema({
+  title: String,
   filename: String,
   contentType: String,
   length: Number,
@@ -57,6 +58,12 @@ function setupRoutes(io, gfs) {
 
   });
 
+  // Ruta para subir archivos
+  router.post('/upload-panel', upload.single('file'), (req, res) => {
+    const id = req.file.id;
+    res.json({ id });
+
+  });
 
   // Ruta para descargar archivos
   router.get('/download/:filename', async (req, res) => {

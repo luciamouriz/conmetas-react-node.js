@@ -24,19 +24,12 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/users/:user', (req, res) => {
-        const { user } = req.params;
-        userSchema.findOne({ user })
-            .then((user) => {
-                if (!user) {
-                    res.status(404).send(`Usuario \${username} no encontrado`);
-                } else {
-                    res.send(user);
-                }
-            })
-            .catch((error) => {
-                res.status(500).send(`Error interno del servidor: \${error}`);
-            });
+    router.get('/users/:id', (req, res) => {
+        const { id } = req.params;
+        userSchema
+            .findById(id)
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
     });
    
 /* router.get('/users/:email', (req, res) => {

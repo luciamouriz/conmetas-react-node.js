@@ -1,12 +1,10 @@
 const mongoose = require('mongoose')
 const panelSchema = mongoose.Schema({
-    title: {
-        type: String
-    },
-    filename: {
-        type: String,
-        required: true
+    
+    ref_pics: {
+        type: Array
     }
+    
 
 });
 
