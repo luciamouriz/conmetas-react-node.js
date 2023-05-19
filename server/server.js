@@ -13,8 +13,12 @@ const io = require('socket.io')(http, {
 });
 
 const cors = require("cors");
-const useRoutes = require("./routes/goals")(io)
-const gridfs = require("./routes/gridfs")(io);
+const routeGoals = require("./routes/goals")(io)
+const routesActivities = require("./routes/activities")(io)
+const routesUsers = require("./routes/users")(io)
+const routesRRSS = require("./routes/rrss")(io)
+const routesPanel = require("./routes/panel")(io)
+const routeGridfs = require("./routes/gridfs")(io)
 const port = process.env.PORT || 5000;
 
 
@@ -26,8 +30,12 @@ app.get('/', (req, res) => {
 // Parsear el body de las peticiones POST
 app.use(cors());
 app.use(express.json())
-app.use('/', useRoutes) //api/users
-app.use('/file', gridfs)
+app.use('/', routeGoals)
+app.use('/', routesActivities)
+app.use('/', routesRRSS)
+app.use('/', routesPanel)
+app.use('/', routesUsers)
+app.use('/file', routeGridfs)
 
 
 io.on('connection', (socket) => {

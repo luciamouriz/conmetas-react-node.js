@@ -1,66 +1,10 @@
 const express = require("express")
 const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
-const userSchema = require("../models/user-model")
-const activitiessSchema = require("../models/activities-model");
 const router = express.Router();
 
 module.exports = function (io) {
 
-    //ACTIVIDADES
-    router.get('/activities/:id', (req, res) => {
-        const { id } = req.params;
-        activitiessSchema
-            .find({ ref_goal: id })
-            .then((data) => res.json(data))
-            .catch((error) => res.json({ message: error }))
-    });
-
-    router.get('/activities', (req, res) => {
-        activitiessSchema
-            .find()
-            .then((data) => res.json(data))
-            .catch((error) => res.json({ message: error }))
-    });
-
-
-    router.post('/activities', async (req, res) => {
-        const activity = await activitiessSchema(req.body)
-        activity
-            .save()
-            .then((data) => {
-                console.log("Actividad " + data + " se a añadido.");
-                res.json(data)
-            })
-            .catch((error) => res.json({ message: error }))
-    });
-
-    router.patch('/activities/:id', (req, res) => {
-        const { id } = req.params;
-        const { title , description,  link } = activitiessSchema(req.body)
-        activitiessSchema
-            .findByIdAndUpdate(id, { title , description,  link })
-            .then((data) => {
-               /*  io.emit('shortGoalPatch', { id: id, data: { description: description, start_time: start_time, end_time: end_time, ref_long_goals: ref_long_goals } }); */
-                console.log("Actividad con id " + id + " ha sido actualizada.");
-                res.json(data)
-            })
-            .catch((error) => res.json({ message: error }));
-    });
-
-    router.delete('/activities/:id', (req, res) => {
-        const { id } = req.params;
-        activitiessSchema
-            .findByIdAndDelete(id)
-            .then(() => {
-              /*   io.emit('longGoalDelete', id) */
-                console.log("Actividad con id " + id + " ha sido eliminada.");
-                res.json({ message: 'Successfully deletedDDD.' })
-            })
-            .catch((error) => res.json({ message: error }));
-    });
-
-    ////GOALS////////////////////////////////////////////////////////
     router.post('/long-goals', async (req, res) => {
         const goals = await longGoalsSchema(req.body)
         goals
@@ -170,50 +114,6 @@ module.exports = function (io) {
             })
             .catch((error) => res.json({ message: error }));
     });
-
-
-    router.post('/users', (req, res) => {
-        const user = userSchema(req.body)
-        user
-            .save()
-            .then((data) => {
-                /*  io.emit('shortGoalPost', data) */
-                console.log("Usuario " + data + " se a añadido.");
-                res.json(data)
-            })
-            .catch((error) => res.json({ message: error }))
-    });
-
-    //GET users
-    router.get('/users', (req, res) => {
-        userSchema
-            .find()
-            .then((data) => res.json(data))
-            .catch((error) => res.json({ message: error }))
-    });
-
-    router.get('/users/:user', (req, res) => {
-        const { user } = req.params;
-        userSchema.findOne({ user })
-            .then((user) => {
-                if (!user) {
-                    res.status(404).send(`Usuario \${username} no encontrado`);
-                } else {
-                    res.send(user);
-                }
-            })
-            .catch((error) => {
-                res.status(500).send(`Error interno del servidor: \${error}`);
-            });
-    });
-
-    /* router.get('/users/:email', (req, res) => {
-        const { email } = req.params;
-        userSchema
-            .findById(email)
-            .then((data) => res.json(data))
-            .catch((error) => res.json({ message: error }))
-    }); */
 
     return router
 }

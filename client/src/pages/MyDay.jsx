@@ -1,4 +1,3 @@
-import React from 'react'
 import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
@@ -8,21 +7,15 @@ import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';
 import { getActivities } from '../data/getActivities';
 import { CardActivities } from '../components/calendar/cards/CardActivities';
+import { Panel } from '../components/panel/Panel';
 
 export const MyDay = () => {
 
   const dataShortGoals = getShortGoals();
   const dataLongGoals = getLongGoals();
   const dataActivities = getActivities();
+  /* const [selectedImage, setSelectedImage] = useState('') */
 
-  function obtenerUltimoDiaMes(anio, mes) {
-    // Crear una nueva instancia de Date con el primer día del siguiente mes
-    let nextMonth = new Date(anio, mes + 1, 1);
-    // Restarle 1 día para obtener el último día del mes actual
-    let ultimoDiaMes = new Date(nextMonth - 1);
-    // Devolver el día del mes
-    return ultimoDiaMes.getDate();
-  }
 
   const itemCount = 6;
   let listGoals = [];
@@ -44,14 +37,30 @@ export const MyDay = () => {
     day = day + 1;
   }
 
-
+  //Filtrado de actividades
   const filteredActivities = dataActivities.filter((activity) => {
     return Number(activity.date.substring(10, 8)) < dayToday
   });
 
+  ////Ordenar por fecha
   const sortedDates = filteredActivities.sort((a, b) => {
     return new Date(a.date) - new Date(b.date);
   });
+
+  //Filtrado de los objetivos
+  const filteredShortGoals = dataShortGoals.filter((goal) => {
+    return sortedDates.filter((activity) => {
+      return activity.ref_goal == goal._id
+    })
+  })
+
+  const filteredLongGoals = dataLongGoals.filter((goal) => {
+    return sortedDates.filter((activity) => {
+      return activity.ref_goal == goal._id
+    })
+  })
+
+
 
   return (
     <main>
@@ -61,15 +70,25 @@ export const MyDay = () => {
         <p className='phrase'>Céntrate hacia donde quieres ir, no en lo que temes</p>
       </div>
       <div className='recent-goals'>
-        <p className='title-goals'>Objetivos <img src={triangle} /> {months[monthToday]}</p>
+        <p className='title-goals'><img src={triangle} />  Proximos Objetivos </p>
         {listGoals}
       </div>
       <div className='recent-activities'>
-        <p className='title-goals'>Actividades <img src={triangle} /> {months[monthToday]}</p>
+        <p className='title-goals'><img src={triangle} /> Ultimas actividades añadidas </p>
         {sortedDates.map((activity, index) => (
-          index <= 3 && <CardActivities dataActivity={activity} />
+          index <= 3 && <CardActivities dataActivity={activity} dataGoal={filteredShortGoals.concat(filteredLongGoals)} />
         ))}
 
+      </div>
+      <div className='recent-panel'>
+        <h2 className='title-goals'><img src={triangle} /> Panel Motivacional
+          <p>Añade fotografías que te motiven para llegar a tu meta final</p></h2>
+        <Panel />
+
+      </div>
+
+      <div className='recent-activities'>
+        <p className='title-goals'><img src={triangle} /> Enlaces de interes </p>
       </div>
     </main>
   )

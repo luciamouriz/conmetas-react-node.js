@@ -37,16 +37,6 @@ export const FormActivities = ({ index, editActivity }) => {
 
   return (
     <div className="form-activities">
-      {/* <div>
-        <label>Portada</label>
-        <input type="file" onChange={(event) => {
-          setSelectedImage(URL.createObjectURL(event.target.files[0]));
-        }} />
-        <div className="image-preview" >
-          {selectedImage && (<img src={selectedImage} alt="Selected" />)}
-        </div>
-
-      </div> */}
       <div>
         <label>Titulo <span>*</span></label>
         <Input onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />

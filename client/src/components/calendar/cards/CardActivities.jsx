@@ -1,22 +1,29 @@
 import { months, yearToday } from "../../../constants"
-
-export const CardActivities = ({ dataActivity }) => {
+import download from "../../../assets/download.svg"
+import link from "../../../assets/link.svg"
+export const CardActivities = ({ dataActivity, dataGoal }) => {
 
     const day = dataActivity.date.substring(10, 8).replace(/(^|-)0+/g, '\$1')
 
 
     return (
         <div className='myday-activity'>
-            <h2>{`${day} ${months[Number(dataActivity.date.substring(7, 6)) - 1]} ${yearToday}`}</h2>
+            <div className="goal">
+                <h2>{`${day} ${months[Number(dataActivity.date.substring(7, 6)) - 1]} ${yearToday}`}</h2>
+                <p>{dataGoal.map((goal) => (
+                    goal._id === dataActivity.ref_goal && goal.description
+                ))}
+                </p>
+            </div>
             <hr />
             <div className="description">
                 <h3>{dataActivity.title}</h3>
                 <p>{dataActivity.description}</p>
             </div>
-            <hr />
             <div className="download">
-                <a href={dataActivity.link}>Link</a>
-                <p>{dataActivity.filename}</p>
+                <div className="filename"><img src={download} /></div>
+                <a href={dataActivity.link}><img src={link} /></a>
+
             </div>
         </div>
     )

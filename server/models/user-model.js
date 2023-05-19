@@ -1,5 +1,5 @@
 const mongoose = require('mongoose')
-const UserSchema = mongoose.Schema({
+const userSchema = mongoose.Schema({
     user: {
         type: String,
         required: true
@@ -19,8 +19,14 @@ const UserSchema = mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    ref_panel:{
+        type: String
+    },
+    ref_rrss:{
+        type: String
     }
 
 });
 
-module.exports = mongoose.model('users', UserSchema) //users es la coleccion de nuestro mongodb de la base de datos conmetas
+module.exports = mongoose.model('users', userSchema) //users es la coleccion de nuestro mongodb de la base de datos conmetas
