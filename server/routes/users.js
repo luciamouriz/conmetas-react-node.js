@@ -31,13 +31,26 @@ module.exports = function (io) {
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });
-   
-/* router.get('/users/:email', (req, res) => {
-        const { email } = req.params;
+
+    router.patch('/users/:id', (req, res) => {
+        const { id } = req.params;
+        const { user, name, surname } = userSchema(req.body);
         userSchema
-            .findById(email)
-            .then((data) => res.json(data))
-            .catch((error) => res.json({ message: error }))
-    }); */
+            .findByIdAndUpdate(id, { user, name, surname })
+            .then((data) => {
+               /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
+                console.log("Usuario id " + id + " ha sido actualizada.");
+                res.json(data)
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
+    /* router.get('/users/:email', (req, res) => {
+            const { email } = req.params;
+            userSchema
+                .findById(email)
+                .then((data) => res.json(data))
+                .catch((error) => res.json({ message: error }))
+        }); */
     return router
 }

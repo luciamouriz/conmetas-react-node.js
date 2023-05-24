@@ -12,3 +12,5 @@ export const urlDownload = "http://localhost:5000/file/download/"
 export const pathLongGoal = "long-goals";
 export const pathShortGoal = "short-goals";
 export const pathActivities = "activities";
+export const pathUsers = "users";
+export const pathUserLinks = "user-links";

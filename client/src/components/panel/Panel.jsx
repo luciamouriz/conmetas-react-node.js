@@ -28,7 +28,7 @@ export const Panel = () => {
         getApi(user_id, "users").then((res) => {
             axios.post('file/upload-panel', formData).then((response) => {
                 /*  response.data.filename; */
-
+                event.target.classList.add(`${response.data.id}`)
                 console.log(res.data.ref_panel)
                 updateApi({ ref_pics: response.data.id }, "panel-pics", res.data.ref_panel)
 
@@ -42,6 +42,10 @@ export const Panel = () => {
 
     }
 
+    const handleClickFile = (index) => {
+        document.getElementById(`image-input-${index}`).click()
+
+    }
 
     return (
         <div className='panel'>
@@ -52,7 +56,7 @@ export const Panel = () => {
                         <img src={pin} />
                     </div>
                     <button onClick={() => handleClick(index)}>{!images[index] && "+"}</button>
-                    <input id={`image-input-${index}`} type="file" onChange={(event) => handleImageUpload(event, index)} />
+                    <input id={`image-input-${index}`} type="file"  onChange={(event) => handleImageUpload(event, index)} />
                     {images[index] && <img src={images[index]} alt={`Uploaded image ${index}`} />}
                 </div>
             ))}

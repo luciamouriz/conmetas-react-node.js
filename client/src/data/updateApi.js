@@ -9,6 +9,7 @@ export const updateApi = async (data, path, id) => {
             'Content-Type': 'application/json'
         }
     };
+    
     return await axios.patch(path0, data, config);
 
 } 

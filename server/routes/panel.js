@@ -26,37 +26,29 @@ module.exports = function (io) {
 
     router.patch('/panel-pics/:id', (req, res) => {
         const { id } = req.params;
-        const { ref_pics } = panelSchema(req.body);
+        const { ref_pics } = req.body;
 
         panelSchema
             .findById(id)
             .then((panel) => {
+
                 if (!panel) {
                     return res.status(404).json({ error: 'No se encontró el panel con el ID proporcionado' });
                 }
 
-                // Comprobar si el id ya existe en el array ref_pics
-                const index = panel.ref_pics.findIndex(filename => filename === id);
-
+                const index = panel.ref_pics.findIndex(filename => filename === ref_pics);
                 if (index !== -1) {
-                    // El id ya existe, enviar respuesta de error
-                    return res.status(400).json({ error: 'El ID ya existe en el array ref_pics' });
-                }
 
-                // Buscar un hueco en el array ref_pics
-                const emptyIndex = panel.ref_pics.findIndex(filename => !filename);
-
-                if (emptyIndex !== -1) {
-                    // Hay un hueco en el array, actualizar el filename
-                    panel.ref_pics[emptyIndex] = id;
+                    panel.ref_pics[index] = ref_pics;
                 } else {
-                    // No hay hueco en el array, agregar el filename al final
-                    panel.ref_pics.push(id);
+                    panel.ref_pics.push(ref_pics);
+
                 }
 
                 // Guardar los cambios en el panel
                 return panel.save();
             })
+
             .then((data) => {
                 /* io.emit('shortGoalPatch', { id: id, data: { description: description, start_time: start_time, end_time: end_time, ref_long_goals: ref_long_goals } }); */
                 console.log("PANEL con ID " + id + " ha sido actualizado.");
