@@ -10,6 +10,7 @@ import { Password } from "./pages/login/Password";
 import { urls } from "./constants";
 import { Calendar } from "./pages/Calendar";
 import { Profile } from "./pages/Profile";
+import { Goals } from "./pages/Goals";
 
 export default function App() {
 
@@ -47,6 +48,7 @@ export default function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/password" element={<Password />} />
                 <Route path="/calendar" element={<Calendar />} />
+                <Route path="/goals" element={<Goals />} />
                 <Route path="/myday" element={<MyDay />} />
             </Routes>
         </div>

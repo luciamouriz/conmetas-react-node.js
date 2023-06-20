@@ -43,7 +43,7 @@ export const Aside = ({ close }) => {
                         <img src={goals} />
                         <p>CALENDARIO</p>
                     </NavLink>
-                    <NavLink to="/projects" className="link">
+                    <NavLink to="/goals" className="link">
                         <img src={project} />
                         <p>OBJETIVOS</p>
                     </NavLink>

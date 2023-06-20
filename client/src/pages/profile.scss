@@ -1,12 +1,35 @@
+.user{
+    font-size: 30px;
+    margin-left: 2em;
+    span{
+        font-size: 15px;
+    }
+}
+
+.success{
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    top: 15%;
+    text-align: center;
+    background-color: var(--color-success);
+    width: 20%;
+    
+}
 .profile {
     display: flex;
     gap: 10em;
     justify-content: center;
     align-items: center;
-    margin-bottom: 6em;
+    margin-bottom: 4em;
+    flex-wrap: wrap;
 
     input {
-        width: 110%;
+        width: 20em;
+    }
+
+    input[type="password"] {
+        width: 10em;
     }
 
     label {
@@ -14,9 +37,28 @@
     }
 
     .photo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        p {
+            width: 50%;
+            margin-top: 20px;
+            color: var(--gray-dark);
+        }
+
         img {
-            width: 80%;
+            width: 120px;
+            height: 120px;
+            border-radius: 3px;
             margin-bottom: 20px;
+            object-fit: cover;
+            border: 1px solid var(--gray-br-textfield);
+        }
+
+        input {
+            display: none;
         }
     }
 
@@ -37,6 +79,13 @@
 
 
 }
+  
+.validation{
+    text-align: center;
+    margin-bottom: 4em;
+    color:var(--color-error);
+    font-weight: 500;
+ }
 
 .rrss {
     display: flex;

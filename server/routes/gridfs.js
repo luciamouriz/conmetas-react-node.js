@@ -54,9 +54,48 @@ function setupRoutes(io, gfs) {
   // Ruta para subir archivos
   router.post('/upload', upload.single('file'), (req, res) => {
     const filename = req.file.filename;
-    res.json({ filename });
+    const id = req.file.id;
+    res.json({ filename, id });
 
   });
+
+
+  router.get('/upload/:id', async (req, res) => {
+    const id = req.params.id;
+    try {
+      const files = await file.findOne({ _id: id }).exec();
+
+      if (!files || files.length === 0) {
+        return res.json({ exists: false });
+      }
+
+      return res.json({ exists: true });
+
+    } catch (err) {
+      console.error(err);
+      res.status(500).send('Error interno del servidor');
+    }
+  })
+
+  router.delete('/upload/:id', async (req, res) => {
+    const id = req.params.id;
+    try {
+      const files = await file.findOne({ _id: id }).exec();
+
+      gfs.delete(new mongoose.Types.ObjectId(id), (err) => {
+        if (err) {
+          console.error(err);
+          return res.status(500).json({ message: 'Error al eliminar el archivo de GridFS' });
+        }
+
+        return res.json({ message: 'Archivo eliminado exitosamente' });
+      });
+
+    } catch (err) {
+      console.error(err);
+      res.status(500).send('Error interno del servidor');
+    }
+  })
 
   // Ruta para subir archivos
   router.post('/upload-panel', upload.single('file'), (req, res) => {
@@ -64,6 +103,12 @@ function setupRoutes(io, gfs) {
     res.json({ id });
 
   });
+
+  router.get('/download/:id', (req, res) => {
+    const id = req.params.id;
+    const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
+    readstream.pipe(res);
+  })
 
   // Ruta para descargar archivos
   router.get('/download/:filename', async (req, res) => {

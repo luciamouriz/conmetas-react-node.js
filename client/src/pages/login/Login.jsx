@@ -17,7 +17,7 @@ export const Login = () => {
 
 
     useEffect(() => {
-        if (localStorage.getItem('user_id')) location.href = "/calendar"
+        if (localStorage.getItem('user_id')) location.href = "/calendar" 
     }, []);
 
 
@@ -35,11 +35,11 @@ export const Login = () => {
 
     const handleAcceptClick = (e) => {
         e.preventDefault()
-        inputUser && getApi(inputUser, "users").then(response => {
-            const user = response.data.user;
-            const password = response.data.password;
+        inputUser && getApi(inputUser, "users").then((response) => {
+            const user = response.data[0].user;
+            const password = response.data[0].password;
             if (user && password == inputPassword) {
-                localStorage.setItem('user_id', response.data._id);
+                localStorage.setItem('user_id', response.data[0]._id);
                 localStorage.setItem('user_name', user);
                 navigate("/calendar");
             } else {

@@ -7,7 +7,7 @@ header {
     padding: 1em 3em;
     box-shadow: 0px 4px 4px 1px rgba(0, 0, 0, 0.07);
 
-    .header-buttons {
+    .buttons-header {
         display: flex;
         gap: 30px;
 
@@ -16,6 +16,16 @@ header {
             border: 0;
             border-radius: 3px;
             cursor: pointer;
+        }
+
+        .user-header {
+            img {
+                width: 40px;
+                height: 40px;
+                border-radius: 3px;
+                object-fit: cover;
+                border: 1px solid var(--gray-br-textfield);
+            }
         }
     }
 

@@ -32,13 +32,21 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
+    router.get('/users/:user', (req, res) => {
+        const { user } = req.params;
+        userSchema
+            .find({ user: user })
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
+    });
+
     router.patch('/users/:id', (req, res) => {
         const { id } = req.params;
-        const { user, name, surname } = userSchema(req.body);
+        const { user, name, surname, email, ref_img } = userSchema(req.body);
         userSchema
-            .findByIdAndUpdate(id, { user, name, surname })
+            .findByIdAndUpdate(id, { user, name, surname, email, ref_img })
             .then((data) => {
-               /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
+                /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
                 console.log("Usuario id " + id + " ha sido actualizada.");
                 res.json(data)
             })

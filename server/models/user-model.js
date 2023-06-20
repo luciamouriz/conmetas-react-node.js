@@ -20,6 +20,9 @@ const userSchema = mongoose.Schema({
         type: String,
         required: true
     },
+    ref_img: {
+        type: String
+    },
     ref_panel:{
         type: String
     },
