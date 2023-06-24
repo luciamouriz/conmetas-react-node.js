@@ -4,7 +4,7 @@ import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { SecondaryButton } from '../components/buttons/SecondaryButton';
 import { getApi } from '../data/getApi';
-import { pathUserLinks, pathUsers, urlDownload } from '../constants';
+import { pathUserLinks, pathUsers, urlDownload, user_id } from '../constants';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
@@ -34,7 +34,7 @@ export const Profile = () => {
   const [validation, setValidation] = useState('');
   const [confirmation, setConfirmation] = useState(false);
   const [refImg, setRefImg] = useState('');
-  const user_id = localStorage.getItem('user_id');
+  
   const inputRef = useRef(null);
 
 

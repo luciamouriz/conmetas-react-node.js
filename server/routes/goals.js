@@ -34,6 +34,16 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
+    //GET 1 user
+    router.get('/long-goals/user/:id', (req, res) => {
+        const { id } = req.params;
+        longGoalsSchema
+            .find({ ref_user: id })
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
+    });
+
+
     router.delete('/long-goals/:id', (req, res) => {
         const { id } = req.params;
         longGoalsSchema
@@ -77,6 +87,14 @@ module.exports = function (io) {
     router.get('/short-goals', (req, res) => {
         shortGoalsSchema
             .find()
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
+    });
+
+    router.get('/short-goals/user/:id', (req, res) => {
+        const { id } = req.params;
+        shortGoalsSchema
+            .find({ ref_user: id })
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });

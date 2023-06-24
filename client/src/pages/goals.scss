@@ -1,0 +1,69 @@
+.percentages-goals {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4em;
+}
+
+.all-goals {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 30px;
+
+    .goals-title{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        margin-right: 68em;
+    }
+
+    .line {
+        flex-basis: 100%;
+        margin-top: 30px;
+    }
+
+    .line-goals {
+        width: 3%;
+        height: 0.1px;
+        align-self: center;
+    }
+
+    .goals-long-goals{
+        outline: 6px solid var(--primary-color-transparent)
+    }
+
+    .goals-long-goals,
+    .goals-short-goals {
+        width: 15%;
+        text-align: center;
+       margin: 20px 0 20px 0;
+
+
+        .date {
+            border: 0.5px solid #6F6F6F;
+            padding: 19px;
+            font-size: 20px;
+        }
+
+        .description {
+            border: 0.5px solid #6F6F6F;
+            border-top: 0;
+            padding: 20px;
+            font-weight: 500;
+        }
+
+        .date-short {
+            border: 0.5px solid #6F6F6F;
+            padding: 19px;
+            font-size: 20px;
+        }
+
+        .description-short {
+            border: 0.5px solid #6F6F6F;
+            border-bottom: 0;
+            padding: 20px;
+            font-weight: 500;
+        }
+    }
+}

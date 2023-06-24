@@ -32,4 +32,25 @@ button {
 main {
     grid-area: main;
     margin-top: 2em;
+
+    .title {
+        font-weight: 400;
+        font-size: 28px;
+        font-family: var(--font-montserratAlter);
+        padding: 30px;
+        margin-bottom: 30px;
+    }
+
+    .container-bg {
+        padding: 30px;
+        margin-top: 9em;
+        margin-bottom: 30px;
+        background-color: var(--secondary-color-light);
+
+        .title-bg {
+            font-weight: 400;
+            font-size: 28px;
+            font-family: var(--font-montserratAlter);
+        }
+    }
 }
