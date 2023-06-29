@@ -1,11 +1,10 @@
 
-
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const week = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 export const today = new Date()
 export const dayToday = today.getDate();
 export const monthToday = today.getMonth();
-export const monthTodayN = Number(today.getMonth())+1;
+export const monthTodayN = Number(today.getMonth()) + 1;
 export const yearToday = today.getFullYear();
 export const dateString = today.toISOString().substr(0, 10);
 export const urls = ["/", "/register", "/password"]
@@ -16,5 +15,12 @@ export const pathShortGoal = "short-goals";
 export const pathShortGoalUser = "short-goals/user";
 export const pathActivities = "activities";
 export const pathUsers = "users";
+export const pathUsersUser = "users/user";
 export const pathUserLinks = "user-links";
 export const user_id = localStorage.getItem('user_id');
+
+export const validateDate = (dateData) => {
+    const [year, month, day] = dateData.split('-');
+    const monthZero = parseInt(month, 10);
+    return `${day} ${months[monthZero-1]} ${year}`
+}

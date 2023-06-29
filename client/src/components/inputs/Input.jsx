@@ -1,6 +1,6 @@
 
 import PropTypes from 'prop-types';
-export const Input = ({ onChange, value, classname, type }) => {
+export const Input = ({ onChange, value, classname, type, placeholder }) => {
 
   
     /* const handleChange = event => {
@@ -8,7 +8,7 @@ export const Input = ({ onChange, value, classname, type }) => {
     } */
 
     return (
-        <input className={classname === undefined ? "input" : classname} accept="image/*" value={value} type={type === undefined ? "text" : type} onChange={onChange} />
+        <input className={classname === undefined ? "input" : classname} placeholder={placeholder} accept="image/*" value={value} type={type === undefined ? "text" : type} onChange={onChange} />
 
     )
 

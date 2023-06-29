@@ -1,9 +1,14 @@
 
 import { useEffect, useState } from "react";
 import triangle from "../assets/triangle.svg";
-import { getApi } from "../data/getApi";
-import { monthToday, monthTodayN, pathLongGoalUser, pathShortGoalUser, today, user_id, yearToday } from "../constants";
+import arrowGoals from "../assets/arrow-goals.svg";
+import imgSearch from "../assets/search.svg";
+import { monthToday, monthTodayN, today, validateDate, yearToday } from "../constants";
 import { Circle } from "../components/circle/Circle";
+import { Combobox } from "../components/combobox/Combobox";
+import { getLongGoals } from "../data/getLongGoals";
+import { Input } from "../components/inputs/Input";
+import { getShortGoals } from "../data/getShortGoals";
 
 export const Goals = () => {
 
@@ -27,59 +32,93 @@ export const Goals = () => {
     //DATOS
     const [dataLongGoal, setDataLongGoal] = useState([]);
     const [dataShortGoal, setDataShortGoal] = useState([]);
+    const dataLongGoals = getLongGoals()
+    const dataShortGoals = getShortGoals()
+
+    //UI
+    const [comboboxLongGoals, setComboboxLongGoals] = useState('');
+    const [comboboxShortGoals, setComboboxShortGoals] = useState('');
+    const [inputDate, setInputDate] = useState('');
+    const [inputSearch, setInputSearch] = useState('');
+
+
+
+    const filterGoals = () => {
+       
+
+        const filterLongGoals = dataLongGoals.filter((goal) => {
+
+            return (
+                dataShortGoal.map((goal2) => {
+                   
+                        (inputDate == '' || goal.date == inputDate) &&
+                        (inputDate == '' || goal2.date == inputDate) &&
+                        (comboboxLongGoals == 0 || goal._id == comboboxLongGoals) &&
+                        (inputSearch == '' || goal.description.toLowerCase().includes(inputSearch.toLowerCase()))
+                })
+            );
+
+        });
+
+       
+
+        setDataLongGoal(filterLongGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
+
+    }
+
+
 
     useEffect(() => {
 
 
+        filterGoals()
+
+        //Obtenemos los dias de la semana actual para el porcentaje semanal de objetivos
         for (let i = 0; i < 7; i++) {
             const dayDate = new Date(yearToday, monthToday, firstDayOfWeek + i);
             weekDays.push(dayDate.getDate());
         }
 
-        getApi(user_id, pathLongGoalUser).then((response) => {
+        //Objetivos a largo plazo
+        const goalsMonth = dataLongGoals.filter((goal) => {
+            return goal.date.substring(5, 7) == monthTodayN
+        });
 
-            setDataLongGoal(response.data.sort((a, b) => new Date(b.date) - new Date(a.date))) //ORDENAR POR FECHA
-
-            const goalsMonth = response.data.filter((goal) => {
-                return goal.date.substring(5, 7) == monthTodayN
-            });
-
-            const goalsWeek = goalsMonth.filter((goal) => {
-                return weekDays.includes(parseInt(goal.date.substring(8, 10))) == true;
-            });
+        const goalsWeek = goalsMonth.filter((goal) => {
+            return weekDays.includes(parseInt(goal.date.substring(8, 10))) == true;
+        });
 
 
-            setPercentageYear({ longGoal: response.data.length })
-            setPercentageMonth({ longGoal: goalsMonth.length })
-            setPercentageWeek({ longGoal: goalsWeek.length })
+        setPercentageYear({ longGoal: dataLongGoals.length })
+        setPercentageMonth({ longGoal: goalsMonth.length })
+        setPercentageWeek({ longGoal: goalsWeek.length })
 
-            setPercentageYearTotal(response.data.length)
-            setPercentageMonthTotal(goalsMonth.length)
-            setPercentageWeekTotal(goalsWeek.length)
-
-            getApi(user_id, pathShortGoalUser).then((response) => {
-                setDataShortGoal(response.data)
-                const goalsMonth = response.data.filter((goal) => {
-                    return goal.date.substring(5, 7) == monthTodayN
-                });
-
-                const goalsWeek = goalsMonth.filter((goal) => {
-                    return weekDays.includes(parseInt(goal.date.substring(8, 10))) == true;
-                });
-
-                setPercentageYear(prevState => ({ ...prevState, shortGoal: response.data.length }));
-                setPercentageMonth(prevState => ({ ...prevState, shortGoal: goalsMonth.length }));
-                setPercentageWeek(prevState => ({ ...prevState, shortGoal: goalsWeek.length }))
-
-                setPercentageMonthTotal(percentage => percentage + goalsMonth.length)
-                setPercentageYearTotal(percentage => percentage + response.data.length)
-                setPercentageWeekTotal(percentage => percentage + goalsWeek.length)
-
-            })
-        })
+        setPercentageYearTotal(dataLongGoals.length)
+        setPercentageMonthTotal(goalsMonth.length)
+        setPercentageWeekTotal(goalsWeek.length)
 
 
-    }, []);
+        //Objetivos a corto plazo
+        const shortGoalsMonth = dataShortGoals.filter((goal) => {
+            return goal.date.substring(5, 7) == monthTodayN
+        });
+
+        const shortGoalsWeek = shortGoalsMonth.filter((goal) => {
+            return weekDays.includes(parseInt(goal.date.substring(8, 10))) == true;
+        });
+
+        setDataShortGoal(dataShortGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
+        setPercentageYear(prevState => ({ ...prevState, shortGoal: dataShortGoals.length }));
+        setPercentageMonth(prevState => ({ ...prevState, shortGoal: shortGoalsMonth.length }));
+        setPercentageWeek(prevState => ({ ...prevState, shortGoal: shortGoalsWeek.length }))
+
+        setPercentageMonthTotal(percentage => percentage + shortGoalsMonth.length)
+        setPercentageYearTotal(percentage => percentage + dataShortGoals.length)
+        setPercentageWeekTotal(percentage => percentage + shortGoalsWeek.length)
+
+    }, [comboboxLongGoals, inputDate, inputSearch, dataLongGoals, dataShortGoals])
+
+
 
 
     return (
@@ -93,14 +132,33 @@ export const Goals = () => {
             <div className='container-bg'>
                 <img src={triangle} />
                 <span className="title-bg"> Todos tus Objetivos</span>
+                <div className="filter-goals">
+                    <div className="filter-01">
+                        <div className="filter-search">
+                            <label>Buscar por descripción</label>
+                            <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
+                            <img src={imgSearch} />
+                        </div>
+                        <label>Fecha</label>
+                        <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
+                    </div>
+                    <div className="filter-02">
+                        <label>Objetivo a largo plazo</label>
+                        <Combobox name={"Selecciona un objetivo a largo plazo"} data={dataLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
+                        <label>Objetivo a corto plazo</label>
+                        <Combobox name={"Selecciona un objetivo a corto plazo"} data={dataShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                    </div>
+                </div>
+                <div className="goals-title">
+                    <span>Objetivo a largo plazo</span>
+                    <span className="short-goals">Objetivos a corto plazo dependientes
+                        <img src={arrowGoals} />
+                    </span>
+                </div>
                 {dataLongGoal.map((goal) => (
                     <div className="all-goals">
-                        <div className="goals-title">
-                            <span>Objetivo largo plazo</span>
-                            <span>Objetivos a corto plazo</span>
-                        </div>
                         <div className="goals-long-goals">
-                            <p className="date" style={{ backgroundColor: "white" }}>{goal.date}</p>
+                            <p className="date" style={{ backgroundColor: "white" }}>{validateDate(goal.date)}</p>
                             <p className="description" style={{ backgroundColor: goal.color }}>{goal.description}</p>
                         </div>
                         {dataShortGoal.map((goal2) => (
@@ -108,9 +166,8 @@ export const Goals = () => {
                             <>
                                 <hr className="line-goals" />
                                 <div className="goals-short-goals">
-
                                     <p className="description-short" style={{ backgroundColor: goal.color }}>{goal2.description}</p>
-                                    <p className="date-short" style={{ backgroundColor: "white" }}>{goal2.date}</p>
+                                    <p className="date-short" style={{ backgroundColor: "white" }}>{validateDate(goal2.date)}</p>
                                 </div>
                             </>
 

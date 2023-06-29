@@ -6,17 +6,29 @@
     margin-top: 4em;
 }
 
+.goals-title {
+    display: flex;
+    justify-content: space-between;
+    margin: 8em 32em 1em 2em;
+
+    span {
+        font-weight: 300;
+        font-size: 20px;
+        color: var(--primary-color);
+    }
+
+    .short-goals {
+        display: flex;
+        gap: 20px;
+    }
+}
+
 .all-goals {
     display: flex;
     flex-wrap: wrap;
     padding: 30px;
 
-    .goals-title{
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        margin-right: 68em;
-    }
+
 
     .line {
         flex-basis: 100%;
@@ -29,7 +41,7 @@
         align-self: center;
     }
 
-    .goals-long-goals{
+    .goals-long-goals {
         outline: 6px solid var(--primary-color-transparent)
     }
 
@@ -37,33 +49,72 @@
     .goals-short-goals {
         width: 15%;
         text-align: center;
-       margin: 20px 0 20px 0;
+        margin: 20px 0 20px 0;
 
 
         .date {
-            border: 0.5px solid #6F6F6F;
+            border: 0.5px solid #939393;
             padding: 19px;
             font-size: 20px;
         }
 
         .description {
-            border: 0.5px solid #6F6F6F;
+            border: 0.5px solid #939393;
             border-top: 0;
             padding: 20px;
             font-weight: 500;
         }
 
         .date-short {
-            border: 0.5px solid #6F6F6F;
+            border: 0.5px solid #939393;
             padding: 19px;
             font-size: 20px;
         }
 
         .description-short {
-            border: 0.5px solid #6F6F6F;
+            border: 0.5px solid #939393;
             border-bottom: 0;
             padding: 20px;
             font-weight: 500;
         }
     }
+}
+
+.filter-goals {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    margin-top: 6em;
+
+    label {
+        margin-right: 10px;
+        margin-left: 40px;
+    }
+
+
+    .combobox {
+        width: 23%;
+    }
+
+    input {
+        color: var(--primary-color)
+    }
+
+    .filter-01 {
+        display: flex;
+        align-items: center;
+
+        .filter-search {
+            position: relative;
+            input{
+                width: 500px;
+            }
+            img {
+                position: absolute;
+                right: 2%;
+                top: 20%;
+            }
+        }
+    }
+
 }

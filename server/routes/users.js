@@ -32,7 +32,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/users/:user', (req, res) => {
+    router.get('/users/user/:user', (req, res) => {
         const { user } = req.params;
         userSchema
             .find({ user: user })

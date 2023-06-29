@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getApi } from '../../data/getApi'
 import { useEffect, useState } from 'react'
 import { UILogin } from './UILogin'
+import { pathUsersUser } from '../../constants'
 
 export const Login = () => {
 
@@ -17,7 +18,7 @@ export const Login = () => {
 
 
     useEffect(() => {
-        if (localStorage.getItem('user_id')) location.href = "/calendar" 
+        if (localStorage.getItem('user_id')) location.href = "/calendar"
     }, []);
 
 
@@ -35,9 +36,10 @@ export const Login = () => {
 
     const handleAcceptClick = (e) => {
         e.preventDefault()
-        inputUser && getApi(inputUser, "users").then((response) => {
+        inputUser && getApi(inputUser, pathUsersUser).then((response) => {
             const user = response.data[0].user;
             const password = response.data[0].password;
+
             if (user && password == inputPassword) {
                 localStorage.setItem('user_id', response.data[0]._id);
                 localStorage.setItem('user_name', user);
