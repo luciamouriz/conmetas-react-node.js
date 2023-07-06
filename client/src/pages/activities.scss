@@ -1,0 +1,10 @@
+.all-activities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-left: 30px;
+
+    .card-activity {
+        margin-bottom: 30px;
+    }
+
+}

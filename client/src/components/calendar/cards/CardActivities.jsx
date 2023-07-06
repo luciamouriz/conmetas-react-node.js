@@ -1,19 +1,19 @@
 import { months, yearToday } from "../../../constants"
 import download from "../../../assets/download.svg"
 import link from "../../../assets/link.svg"
+
 export const CardActivities = ({ dataActivity, dataGoal }) => {
 
     const day = dataActivity.date.substring(10, 8).replace(/(^|-)0+/g, '\$1')
 
-
     return (
-        <div className='myday-activity'>
-            <div className="goal">
+        <div className='card-activity'>
+            <div className="goal" >
                 <h2>{`${day} ${months[Number(dataActivity.date.substring(7, 6)) - 1]} ${yearToday}`}</h2>
-                <p>{dataGoal.map((goal) => (
-                    goal._id === dataActivity.ref_goal && goal.description
+                {dataGoal.map((goal) => (
+                   <p style={{ backgroundColor: goal.color }}>{goal._id === dataActivity.ref_goal && goal.description}</p>
                 ))}
-                </p>
+                
             </div>
             <hr />
             <div className="description">

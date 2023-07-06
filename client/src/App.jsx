@@ -11,12 +11,13 @@ import { urls } from "./constants";
 import { Calendar } from "./pages/Calendar";
 import { Profile } from "./pages/Profile";
 import { Goals } from "./pages/Goals";
+import { Activities } from "./pages/Activities";
 
 export default function App() {
 
     const [showAside, setShowAside] = useState(true);
     const location = useLocation();
-    
+
     const closeAside = () => {
         if (showAside == true) {
             setShowAside(false)
@@ -37,8 +38,8 @@ export default function App() {
 
         <div className={`container ${showAside &&
             !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}>
-            
-            
+
+
             <Header />
             {!urls.includes(location.pathname) &&
                 <Aside close={closeAside} />}
@@ -50,6 +51,7 @@ export default function App() {
                 <Route path="/calendar" element={<Calendar />} />
                 <Route path="/goals" element={<Goals />} />
                 <Route path="/myday" element={<MyDay />} />
+                <Route path="/activities" element={<Activities />} />
             </Routes>
         </div>
 

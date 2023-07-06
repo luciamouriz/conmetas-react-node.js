@@ -32,7 +32,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const handleRemoveActivities = (index) => {
         //Eliminar actividades dentro de la ventana (x)
         const updatedActivities = [...openActivities];
-        console.log(updatedActivities[index])
         deleteApi("activities", updatedActivities[index]._id)
         updatedActivities[index] = false;
         setOpenActivities(updatedActivities);

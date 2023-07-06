@@ -6,7 +6,6 @@ import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 import { dayToday, monthToday, urlDownload } from "../../../constants";
 
 export const CardList = (day, month, year, data, activeButton, description) => {
-
     /**
      * Logica de todas las tarjetas de los dias del calendario
      */
