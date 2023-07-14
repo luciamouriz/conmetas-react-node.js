@@ -4,7 +4,7 @@ import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
 import { deleteOneGoal } from '../../../data/deleteOneGoal';
 import warning from "../../../assets/warning.png"
-import { pathShortGoal } from '../../../constants';
+import { pathShortGoal } from '../../../generic';
 
 
 export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {

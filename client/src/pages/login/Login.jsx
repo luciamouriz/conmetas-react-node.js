@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getApi } from '../../data/getApi'
 import { useEffect, useState } from 'react'
 import { UILogin } from './UILogin'
-import { pathUsersUser } from '../../constants'
+import { pathUsersUser } from '../../generic'
 
 export const Login = () => {
 

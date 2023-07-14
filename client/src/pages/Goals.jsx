@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import triangle from "../assets/triangle.svg";
 import arrowGoals from "../assets/arrow-goals.svg";
 import imgSearch from "../assets/search.svg";
-import { monthToday, monthTodayN, today, validateDate, yearToday } from "../constants";
+import { monthToday, monthTodayN, today, validateDate, yearToday } from "../generic";
 import { Circle } from "../components/circle/Circle";
 import { Combobox } from "../components/combobox/Combobox";
 import { getLongGoals } from "../data/getLongGoals";
@@ -44,14 +44,14 @@ export const Goals = () => {
 
 
     const filterGoals = () => {
-       
+
 
         const filterLongGoals = dataLongGoals.filter((goal) => {
 
             return (
                 dataShortGoal.map((goal2) => {
-                   
-                        (inputDate == '' || goal.date == inputDate) &&
+
+                    (inputDate == '' || goal.date == inputDate) &&
                         (inputDate == '' || goal2.date == inputDate) &&
                         (comboboxLongGoals == 0 || goal._id == comboboxLongGoals) &&
                         (inputSearch == '' || goal.description.toLowerCase().includes(inputSearch.toLowerCase()))
@@ -60,7 +60,7 @@ export const Goals = () => {
 
         });
 
-       
+
 
         setDataLongGoal(filterLongGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
 
@@ -132,21 +132,23 @@ export const Goals = () => {
             <div className='container-bg'>
                 <img src={triangle} />
                 <span className="title-bg"> Todos tus Objetivos</span>
-                <div className="filter-goals">
-                    <div className="filter-01">
-                        <div className="filter-search">
-                            <label>Buscar por descripción</label>
-                            <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
-                            <img src={imgSearch} />
-                        </div>
+                <div className="filter">
+                    <div className="filter-search">
+                        <label>Buscar</label>
+                        <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
+                        <img src={imgSearch} />
+                    </div>
+                    <div>
                         <label>Fecha</label>
                         <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
                     </div>
-                    <div className="filter-02">
+                    <div>
                         <label>Objetivo a largo plazo</label>
-                        <Combobox name={"Selecciona un objetivo a largo plazo"} data={dataLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
+                        <Combobox name={"Seleccionar Obj a largo plazo"} data={dataLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
+                    </div>
+                    <div>
                         <label>Objetivo a corto plazo</label>
-                        <Combobox name={"Selecciona un objetivo a corto plazo"} data={dataShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                        <Combobox name={"Seleccionar Obj a corto plazo"} data={dataShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
                     </div>
                 </div>
                 <div className="goals-title">

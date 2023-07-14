@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { CardRectangle } from "./cards/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
 import { CardDay } from "./cards/CardDay";
-import { dayToday, monthToday, yearToday, week } from "../../constants";
+import { dayToday, monthToday, yearToday, week } from "../../generic";
 import { getLongGoals } from "../../data/getLongGoals";
 import { getShortGoals } from "../../data/getShortGoals";
 import { getActivities } from "../../data/getActivities";

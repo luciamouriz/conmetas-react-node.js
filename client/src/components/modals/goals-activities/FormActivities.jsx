@@ -47,9 +47,7 @@ export const FormActivities = ({ index, editActivity }) => {
       </div>
       <div>
         <label>Adjuntar <span>*</span></label>
-
-        <Input type="file" onChange={(e) => handleInputChange('filename', e.target.files[0])} />
-
+        <input type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" onChange={(e) => handleInputChange('filename', e.target.files[0])} />
         {/*         <img src={clip}/> */}
         <p className="text-attach">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
       </div>

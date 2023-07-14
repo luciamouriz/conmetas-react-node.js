@@ -1,7 +1,7 @@
 import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
-import { months, dayToday, monthToday, yearToday } from "../constants";
+import { months, dayToday, monthToday, yearToday } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';

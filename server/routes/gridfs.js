@@ -111,7 +111,7 @@ function setupRoutes(io, gfs) {
   })
 
   // Ruta para descargar archivos
-  router.get('/download/:filename', async (req, res) => {
+  router.get('/download/filename/:filename', async (req, res) => {
 
     //Busqueda del filename que es el archivo nombre + extension.
     //Se descarga perfectamente mediante la ruta /file/download/filename, 

@@ -4,7 +4,7 @@ import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { SecondaryButton } from '../components/buttons/SecondaryButton';
 import { getApi } from '../data/getApi';
-import { pathUserLinks, pathUsers, urlDownload, user_id } from '../constants';
+import { pathUserLinks, pathUsers, urlDownload, user_id } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';

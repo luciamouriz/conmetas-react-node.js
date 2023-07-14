@@ -1,5 +1,5 @@
 import axios from "../../../axios";
-import { pathActivities } from "../../../constants";
+import { pathActivities } from "../../../generic";
 import { addApi } from "../../../data/addApi";
 import { updateApi } from "../../../data/updateApi"
 

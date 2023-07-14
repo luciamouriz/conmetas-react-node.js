@@ -8,7 +8,7 @@ export const monthTodayN = Number(today.getMonth()) + 1;
 export const yearToday = today.getFullYear();
 export const dateString = today.toISOString().substr(0, 10);
 export const urls = ["/", "/register", "/password"]
-export const urlDownload = "http://localhost:5000/file/download/"
+export const urlDownload = "http://localhost:5000/file/download/filename/"
 export const pathLongGoal = "long-goals";
 export const pathLongGoalUser = "long-goals/user";
 export const pathShortGoal = "short-goals";
@@ -23,4 +23,14 @@ export const validateDate = (dateData) => {
     const [year, month, day] = dateData.split('-');
     const monthZero = parseInt(month, 10);
     return `${day} ${months[monthZero-1]} ${year}`
+}
+
+export const downloadDocument = (filename) => {
+    const downloadUrl = `${urlDownload}${filename}`;
+
+    // Crear un enlace temporal y simular un clic para iniciar la descarga
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = filename; // Nombre + Foramto del archivo que se descargará
+    link.click();
 }

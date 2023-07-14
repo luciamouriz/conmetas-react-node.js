@@ -3,10 +3,9 @@ import finalGoal from "../../../assets/final-goal.svg";
 import download from "../../../assets/download.svg";
 import link from "../../../assets/link.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
-import { dayToday, monthToday, urlDownload } from "../../../constants";
+import { dayToday, downloadDocument, monthToday, urlDownload } from "../../../generic";
 
 export const CardList = (day, month, year, data, activeButton, description) => {
-
     /**
      * Logica de todas las tarjetas de los dias del calendario
      */
@@ -33,16 +32,6 @@ export const CardList = (day, month, year, data, activeButton, description) => {
             return goal2.color
         }
 
-    }
-
-    const downloadDocument = (filename) => {
-        const downloadUrl = `${urlDownload}${filename}`;
-
-        // Crear un enlace temporal y simular un clic para iniciar la descarga
-        const link = document.createElement('a');
-        link.href = downloadUrl;
-        link.download = filename; // Nombre + Foramto del archivo que se descargará
-        link.click();
     }
 
 

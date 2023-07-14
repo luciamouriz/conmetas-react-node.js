@@ -3,7 +3,7 @@ import iconadd from "../../../assets/iconadd.svg";
 import iconedit from "../../../assets/iconedit.svg";
 import { MyContext } from "../../MyProvider";
 import ReactDOM from 'react-dom';
-import { months } from "../../../constants";
+import { months } from "../../../generic";
 
 export const Modal = ({ children, show, close, editOrCreate }) => {
 

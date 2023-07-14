@@ -11,7 +11,7 @@ import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
 import { deleteApi } from '../../../data/deleteApi';
-import { pathActivities, pathLongGoal, pathShortGoal } from '../../../constants';
+import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
@@ -32,7 +32,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const handleRemoveActivities = (index) => {
         //Eliminar actividades dentro de la ventana (x)
         const updatedActivities = [...openActivities];
-        console.log(updatedActivities[index])
         deleteApi("activities", updatedActivities[index]._id)
         updatedActivities[index] = false;
         setOpenActivities(updatedActivities);

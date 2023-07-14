@@ -3,7 +3,7 @@ import logo from "../../assets/logo.svg"
 import notification from "../../assets/notification.svg"
 import userPhoto from "../../assets/user.svg"
 import { useLocation } from 'react-router-dom'
-import { pathUsers, urlDownload, urls } from "../../constants"
+import { pathUsers, urlDownload, urls } from "../../generic"
 import { useEffect, useState } from "react"
 import { ButtonConfig } from "../buttons/profile/ButtonConfig"
 import { ButtonSignOff } from "../buttons/profile/ButtonSignOff"

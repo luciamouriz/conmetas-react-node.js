@@ -1,4 +1,4 @@
-.myday-activity {
+.card-activity {
     width: 348px;
     height: 384px;
     background: var(--white-color);
@@ -11,7 +11,10 @@
         text-align: center;
         text-transform: uppercase;
         background-color: var(--secondary-color-light);
-
+        display: flex;
+        gap:10px;
+        flex-direction: column;
+        
         h2 {
             font-weight: 500;
             margin-bottom: 10px;
@@ -44,7 +47,7 @@
         a,
         .filename {
             border: solid #9D9D9D 1px;
-            padding: 10px;
+            padding: 7px;
             border-radius: 5px;
             cursor: pointer;
         }

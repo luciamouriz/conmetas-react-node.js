@@ -1,0 +1,54 @@
+.all-activities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-left: 30px;
+    margin-top: 5em;
+
+    .card-activity {
+        margin-bottom: 40px;
+    }
+
+}
+
+.filter {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: 40px;
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        input {
+            width: 200px;
+        }
+
+        .combobox {
+            width: 300px;
+        }
+    }
+
+    .filter-search {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        input {
+            width: 400px;
+        }
+
+        img {
+            position: absolute;
+            right: 2%;
+            top: 55%;
+        }
+    }
+}
+
+input {
+    color: var(--primary-color)
+}

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
 import { CalendarList } from "../components/calendar/CalendarList"
-import { months, monthToday, yearToday } from "../constants";
+import { months, monthToday, yearToday } from "../generic";
 
 
 export const Calendar = () => {

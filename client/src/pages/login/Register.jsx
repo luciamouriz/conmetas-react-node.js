@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { addApi } from '../../data/addApi'
 import { UILogin } from './UILogin'
 import { Link } from 'react-router-dom'
-import { dateString } from '../../constants'
+import { dateString } from '../../generic'
 
 export const Register = () => {
 

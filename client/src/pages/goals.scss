@@ -28,8 +28,6 @@
     flex-wrap: wrap;
     padding: 30px;
 
-
-
     .line {
         flex-basis: 100%;
         margin-top: 30px;
@@ -80,41 +78,3 @@
     }
 }
 
-.filter-goals {
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-    margin-top: 6em;
-
-    label {
-        margin-right: 10px;
-        margin-left: 40px;
-    }
-
-
-    .combobox {
-        width: 23%;
-    }
-
-    input {
-        color: var(--primary-color)
-    }
-
-    .filter-01 {
-        display: flex;
-        align-items: center;
-
-        .filter-search {
-            position: relative;
-            input{
-                width: 500px;
-            }
-            img {
-                position: absolute;
-                right: 2%;
-                top: 20%;
-            }
-        }
-    }
-
-}

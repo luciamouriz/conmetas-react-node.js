@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
-import { pathShortGoal } from '../constants';
+import { pathShortGoal } from '../generic';
 const socket = io('http://localhost:5000');
 
 

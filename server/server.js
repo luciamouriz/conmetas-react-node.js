@@ -7,7 +7,7 @@ const http = require('http').createServer(app);
 //Añadimos CORS para que el cliente pueda conectarse y hacer peticiones a nuestro servidor
 const io = require('socket.io')(http, {
   cors: {
-    origin: "http://127.0.0.1:5173",
+    origin: "http://localhost:5173",
     methods: ["GET", "POST", "DELETE", "PATCH"]
   }
 });

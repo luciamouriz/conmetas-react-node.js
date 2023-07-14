@@ -1,7 +1,7 @@
 import React from 'react'
 import { Card } from './Card'
 import { CardList } from './CardList'
-import { week } from "../../../constants";
+import { week } from "../../../generic";
 import { ButtonSeeMore } from '../../buttons/see-more/ButtonSeeMore';
 
 export const CardGoals = ({ day, month, year, classname, data }) => {

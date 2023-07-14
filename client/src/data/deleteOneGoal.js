@@ -1,5 +1,5 @@
 import axios from "../axios";
-import { pathLongGoal, pathShortGoal } from "../constants";
+import { pathLongGoal, pathShortGoal } from "../generic";
 
 export const deleteOneGoal = (id, name, shortGoals) => {
 

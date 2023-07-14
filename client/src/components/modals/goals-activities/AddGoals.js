@@ -1,6 +1,6 @@
 
 import axios from "../../../axios";
-import { pathActivities } from "../../../constants";
+import { pathActivities } from "../../../generic";
 import { addApi } from "../../../data/addApi"
 
 export const addGoals = (dataGoal, dataActivity, url) => {
