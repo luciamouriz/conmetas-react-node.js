@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CardRectangle } from "./cards/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
 import { CardDay } from "./cards/CardDay";
@@ -14,8 +14,29 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
     const dataShortGoals = getShortGoals();
     const dataActivities = getActivities();
     const [valueFilter, setValueFilter] = useState([])
+    const [showDiv, setShowDiv] = useState(false);
     let days = [];
 
+    useEffect(() => {
+
+        const handleScroll = () => {
+            // Verifica si el scroll está más abajo de cierta posición (por ejemplo, 300px desde la parte superior)
+            if (window.scrollY > 2000) {
+                setShowDiv(true);
+            } else {
+                setShowDiv(false);
+            }
+        };
+
+        // Agrega un listener para el evento de scroll cuando el componente se monta
+        window.addEventListener('scroll', handleScroll);
+
+        // Limpia el listener cuando el componente se desmonta
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+
+    }, []);
 
     //Buscar dia de la semana del dia 1 del mes:
     let firstDayMonth = new Date(selectYear, selectMonth, "1") //buscar primer día del mes
@@ -130,6 +151,9 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
                 }
                 )}
             </div>
+            {showDiv && <div className="up-arrow">
+                <a href="#up">&#x2b9d;</a>
+            </div>}
         </React.Fragment>
     )
 }

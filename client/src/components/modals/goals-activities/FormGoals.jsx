@@ -11,7 +11,7 @@ import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
 import { deleteApi } from '../../../data/deleteApi';
-import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
+import { pathActivities, pathLongGoal, pathShortGoal, user_id } from '../../../generic';
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
@@ -81,7 +81,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             const dataLongGoal = {
                 "description": inputDesc
             };
-
+            console.log(dataActivity)
             editGoals(dataLongGoal, dataActivity, pathLongGoal, idGoal.id)
 
         } else {
@@ -92,7 +92,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "end_time": inputHour2,
                 "ref_long_goals": selectCombo
             };
-
             editGoals(dataShortGoal, dataActivity, pathShortGoal, idGoal.id)
         }
 
@@ -109,7 +108,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         });
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
-        const userId = localStorage.getItem('user_id');
+       
 
         if (longGoal == true) {
 
@@ -117,7 +116,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "description": inputDesc,
                 "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
                 "color": randomcolor,
-                "ref_user": userId
+                "ref_user": user_id
             };
 
             addGoals(dataLongGoal, dataActivity, pathLongGoal)
@@ -131,10 +130,10 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "end_time": inputHour2,
                 "radio": inputRadio,
                 "ref_long_goals": selectCombo,
-                "ref_user": userId
+                "ref_user": user_id
 
             };
-
+            
             addGoals(dataShortGoal, dataActivity, pathShortGoal)
         }
 

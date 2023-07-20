@@ -45,10 +45,13 @@ export const FormActivities = ({ index, editActivity }) => {
         <label>Descripción <span>*</span></label>
         <textarea onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description}></textarea>
       </div>
+      {editActivity && <div className="current-file">
+        <label>Archivo actual</label>
+        <p>{activityData.filename}</p>
+      </div>}
       <div>
-        <label>Adjuntar <span>*</span></label>
-        <input type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" onChange={(e) => handleInputChange('filename', e.target.files[0])} />
-        {/*         <img src={clip}/> */}
+      {editActivity ? <label>Reemplazar</label> : <label>Adjuntar <span>*</span></label>}
+        <input type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" className="input" onChange={(e) => handleInputChange('filename', e.target.files[0])} />
         <p className="text-attach">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
       </div>
       <div>

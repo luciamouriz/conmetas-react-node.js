@@ -25,5 +25,23 @@
     left: 0%;
     bottom: 0%;
     z-index: 30;
-    background-color:rgba(167, 75, 229, 0.131)
+    background-color: rgba(167, 75, 229, 0.131)
+}
+
+.up-arrow {
+    position: fixed;
+    top: 85%;
+    left: 93%;
+    text-align: center;
+    width: 80px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    cursor: pointer;
+        
+        a {
+            font-size: 50px;
+            color: var(--white-color);
+        }
+    
+
 }

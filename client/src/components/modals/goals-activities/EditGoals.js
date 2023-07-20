@@ -21,7 +21,6 @@ export const editGoals = (dataGoal, dataActivity, url, idGoal) => {
                     //Obtenemos el filename al añadir un archivo en uploads.file e inmediatamente el servidor nos devuelve ese filename para poder añadirlo
                     activity.filename = response.data.filename;
                     activity.date = res.data.date;
-                    console.log(activity)
                     addApi(activity, pathActivities)
                 });
             }

@@ -12,7 +12,7 @@ export const ButtonEdit = ({ day, month, year, idGoal, activeOnMouseLeave}) => {
     /* Cerramos Modal*/
     const handleClickClose = () => {
         setshowComponent(false);
-        activeOnMouseLeave() //Cerramos botones editar y eliminar
+      /*   activeOnMouseLeave() //Cerramos botones editar y eliminar */
     }
 
     /*Abrimos Modal*/

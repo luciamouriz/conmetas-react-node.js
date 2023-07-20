@@ -1,4 +1,4 @@
-import { downloadDocument, months, urlDownload, user_id, yearToday } from "../../../generic"
+import { downloadDocument, months,  user_id, yearToday } from "../../../generic"
 import download from "../../../assets/download.svg"
 import link from "../../../assets/link.svg"
 
