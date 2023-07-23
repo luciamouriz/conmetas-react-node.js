@@ -1,3 +1,4 @@
+import { getApi } from "./data/getApi";
 
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const week = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
@@ -8,12 +9,14 @@ export const monthTodayN = Number(today.getMonth()) + 1;
 export const yearToday = today.getFullYear();
 export const dateString = today.toISOString().substr(0, 10);
 export const urls = ["/", "/register", "/password"]
-export const urlDownload = "http://localhost:5000/file/download/filename/"
+export const urlDownload = "http://localhost:5000/file/download/"
+export const urlView = "http://localhost:5000/file/view/"
 export const pathLongGoal = "long-goals";
 export const pathLongGoalUser = "long-goals/user";
 export const pathShortGoal = "short-goals";
 export const pathShortGoalUser = "short-goals/user";
 export const pathActivities = "activities";
+export const pathActivitiesRef_Goal = "activities/ref_goal";
 export const pathUsers = "users";
 export const pathUsersUser = "users/user";
 export const pathUserLinks = "user-links";
@@ -25,12 +28,10 @@ export const validateDate = (dateData) => {
     return `${day} ${months[monthZero-1]} ${year}`
 }
 
-export const downloadDocument = (filename) => {
-    const downloadUrl = `${urlDownload}${filename}`;
-
+export const downloadDocument = async (id) => {
+    const downloadUrl = `${urlDownload}${id}`;
     // Crear un enlace temporal y simular un clic para iniciar la descarga
     const link = document.createElement('a');
     link.href = downloadUrl;
-    link.download = filename; // Nombre + Foramto del archivo que se descargará
     link.click();
 }

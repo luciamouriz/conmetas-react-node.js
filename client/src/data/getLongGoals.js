@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
-import { pathLongGoal } from '../generic';
+import { pathLongGoal, user_id } from '../generic';
 const socket = io('http://localhost:5000');
 
 export const getLongGoals = () => {
     const [goals, setGoals] = useState([]);
-    const user_id = localStorage.getItem('user_id');
     
     /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 
     se actualize directamente en pantalla*/

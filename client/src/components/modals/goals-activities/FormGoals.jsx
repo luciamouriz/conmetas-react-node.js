@@ -13,6 +13,7 @@ import { getApi } from '../../../data/getApi';
 import { deleteApi } from '../../../data/deleteApi';
 import { pathActivities, pathLongGoal, pathShortGoal, user_id } from '../../../generic';
 
+
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     const [inputHour1, setInputHour1] = useState('');
@@ -108,7 +109,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         });
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
-       
+
 
         if (longGoal == true) {
 
@@ -133,7 +134,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 "ref_user": user_id
 
             };
-            
+
             addGoals(dataShortGoal, dataActivity, pathShortGoal)
         }
 
@@ -175,6 +176,10 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             })
         });
 
+
+        
+
+       
     }, [edit && idGoal.id]);
 
 

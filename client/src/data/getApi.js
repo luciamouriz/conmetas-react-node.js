@@ -1,6 +1,6 @@
 import axios from "../axios";
 
-export const getApi = (id, name) => {
+export const getApi = (id, url) => {
 
-    return axios.get(`${name}/${id}`);
+    return axios.get(`${url}/${id}`);
 }

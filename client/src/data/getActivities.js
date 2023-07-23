@@ -22,6 +22,12 @@ export const getActivities = () => {
             }) */
 
         });
+
+        socket.on('activitiesPost', res => {
+            setActivities(activity => [...activity, res]);
+        });
+
+        
         /* 
                 socket.on('longGoalPost', res => {
                     console.log("POST LONG")
@@ -48,6 +54,10 @@ export const getActivities = () => {
                     socket.off('shortGoalPatch');
         
                 } */
+                return () => {
+                    socket.off('activitiesPost');
+        
+                } 
 
     }, []);
 

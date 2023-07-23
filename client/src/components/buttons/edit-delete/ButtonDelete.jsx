@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ModalDelete } from "../../modals/modal-delete/ModalDelete";
 import ReactDOM from 'react-dom';
 import { deleteOneGoal } from "../../../data/deleteOneGoal";
-import { pathLongGoal } from "../../../generic";
+import { pathActivities, pathLongGoal } from "../../../generic";
 
 export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
 
@@ -16,6 +16,7 @@ export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
             setShowModal(true)
         } else {
             deleteOneGoal(idGoal.id, idGoal.url)
+
         }
     }
 

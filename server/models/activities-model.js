@@ -12,12 +12,12 @@ const activitiessSchema = mongoose.Schema({
         type: String,
         required: true
     },
-    filename: {
-        type: String,
-        required: true
-    },
     link: {
         type: String
+    },
+    ref_file: {
+        type: String,
+        required: true
     },
     ref_goal: {
         type: String

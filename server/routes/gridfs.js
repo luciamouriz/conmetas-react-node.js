@@ -22,7 +22,7 @@ const file = mongoose.model('file', fileSchema);
 
 
 // Configuración de Multer con GridFS
-const storage = new GridFsStorage({
+/* const storage = new GridFsStorage({
   url: uri,
   options: { useUnifiedTopology: true },
   file: (req, file) => {
@@ -45,7 +45,19 @@ const storage = new GridFsStorage({
       });
     });
   },
+}); */
+const storage = new GridFsStorage({
+  url: uri,
+  options: { useNewUrlParser: true, useUnifiedTopology: true },
+  file: (req, file) => {
+    // Definir cómo se guardan los archivos en GridFS
+    return {
+      filename: file.originalname, // Usa el nombre original del archivo como nombre en GridFS
+      bucketName: 'uploads',
+    };
+  },
 });
+
 
 const upload = multer({ storage });
 
@@ -53,9 +65,9 @@ function setupRoutes(io, gfs) {
 
   // Ruta para subir archivos
   router.post('/upload', upload.single('file'), (req, res) => {
-    const filename = req.file.filename;
+    /*   const filename = req.file.filename; */
     const id = req.file.id;
-    res.json({ filename, id });
+    res.json({ id });
 
   });
 
@@ -69,7 +81,7 @@ function setupRoutes(io, gfs) {
         return res.json({ exists: false });
       }
 
-      return res.json({ exists: true });
+      return res.json(files);
 
     } catch (err) {
       console.error(err);
@@ -81,6 +93,10 @@ function setupRoutes(io, gfs) {
     const id = req.params.id;
     try {
       const files = await file.findOne({ _id: id }).exec();
+
+      if (!files || files.length === 0) {
+        return res.json({ exists: false });
+      }
 
       gfs.delete(new mongoose.Types.ObjectId(id), (err) => {
         if (err) {
@@ -104,13 +120,44 @@ function setupRoutes(io, gfs) {
 
   });
 
-  router.get('/download/:id', (req, res) => {
+  //Visualizar imagenes
+  router.get('/view/:id', (req, res) => {
     const id = req.params.id;
     const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
     readstream.pipe(res);
+
   })
 
-  // Ruta para descargar archivos
+  //Descargar archivos
+  router.get('/download/:id', async (req, res) => {
+    const id = req.params.id;
+    /* const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
+    readstream.pipe(res); */
+    try {
+      const archivo = await file.findOne({ _id: id }).exec();
+
+      if (!archivo) {
+        return res.status(404).send('Archivo no encontrado');
+      }
+
+      // Establecer el tipo de contenido de la respuesta
+      res.contentType(archivo.contentType);
+
+      // Establecer el encabezado Content-Disposition para indicar la descarga del archivo
+      res.setHeader('Content-Disposition', `attachment; filename="${archivo.filename}"`);
+
+      // Obtener el flujo del archivo desde GridFS y enviarlo como respuesta
+      const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(archivo._id));
+      readstream.pipe(res);
+
+    } catch (err) {
+      console.error(err);
+      res.status(500).send('Error interno del servidor');
+    }
+  });22
+
+
+  /* // Ruta para descargar archivos
   router.get('/download/filename/:filename', async (req, res) => {
 
     //Busqueda del filename que es el archivo nombre + extension.
@@ -139,7 +186,7 @@ function setupRoutes(io, gfs) {
       console.error(err);
       res.status(500).send('Error interno del servidor');
     }
-  });
+  });  */
 
 
 }

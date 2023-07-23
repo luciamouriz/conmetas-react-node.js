@@ -4,7 +4,7 @@ import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { SecondaryButton } from '../components/buttons/SecondaryButton';
 import { getApi } from '../data/getApi';
-import { pathUserLinks, pathUsers, urlDownload, user_id } from '../generic';
+import { pathUserLinks, pathUsers, urlDownload, urlView, user_id } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
@@ -34,7 +34,7 @@ export const Profile = () => {
   const [validation, setValidation] = useState('');
   const [confirmation, setConfirmation] = useState(false);
   const [refImg, setRefImg] = useState('');
-  
+
   const inputRef = useRef(null);
 
 
@@ -44,7 +44,7 @@ export const Profile = () => {
 
     //Obtenemos datos del usuario
     getApi(user_id, pathUsers).then((response) => {
-      response.data.ref_img == "" ? setSelectedImage(userPhoto) : setSelectedImage(`${urlDownload}${response.data.ref_img}`)
+      response.data.ref_img === "" ? setSelectedImage(userPhoto) : setSelectedImage(`${urlView}${response.data.ref_img}`)
       setRefImg(response.data.ref_img)
       setDataPassword(response.data.password)
       setInputUser(response.data.user)
@@ -133,34 +133,33 @@ export const Profile = () => {
         email: inputEmail
       }
 
-      getApi(refImg, "file/upload").then((response) => {
 
-        if (response.data.exists == true && selectedFile) {
-          deleteApi("file/upload", refImg)
-          axios.post('file/upload', formData).then((response) => {
-            dataUser.ref_img = response.data.id
-            updateApi(dataUser, pathUsers, user_id).then((res) => {
-              updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-              window.location.reload();
-              setConfirmation(true)
-            })
-          });
-
-
-        } else {
-
+      if (selectedFile || refImg === "") {
+        deleteApi("file/upload", refImg)
+        axios.post('file/upload', formData).then((response) => {
+          dataUser.ref_img = response.data.id
           updateApi(dataUser, pathUsers, user_id).then((res) => {
             updateApi(dataLinks, pathUserLinks, res.data.ref_links)
             window.location.reload();
             setConfirmation(true)
           })
-
-        }
-
+        });
 
 
+      } else {
 
-      })
+        updateApi(dataUser, pathUsers, user_id).then((res) => {
+          updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+          window.location.reload();
+          setConfirmation(true)
+        })
+
+      }
+
+
+
+
+      /*  }) */
     }
   }
 
@@ -182,13 +181,12 @@ export const Profile = () => {
         <div className='photo'>
           {selectedImage && (<img src={selectedImage} alt="Selected" />)}
           <PrimaryButton name={"Subir"} handleClick={handleUp} />
-          <input ref={inputRef} type="file" onChange={(event) => {
+          <input ref={inputRef} accept=".jpg,.jpeg,.png" type="file" onChange={(event) => {
             setSelectedFile(event.target.files[0])
             setSelectedImage(URL.createObjectURL(event.target.files[0]));
           }} />
           {/*  <p>Tamaño de la imagen 100x100. jpg,png</p> */}
         </div>
-
         <div className='profile-01'>
           <label>Nombre</label>
           <Input value={inputName} onChange={(e) => setInputName(e.target.value)} />

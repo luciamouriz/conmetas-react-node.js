@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import finalGoal from "../../../assets/final-goal.svg";
 import download from "../../../assets/download.svg";
 import link from "../../../assets/link.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
@@ -62,13 +61,13 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
 
                                 {miniCalendar ?
                                     <div className={`activity`}>
-                                        {activityTrue && activityTrue.filename && <img src={download} alt={"Descarga"} />}
+                                        {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
                                         {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />}
                                     </div> :
                                     filteredActivitiesLong.map((activity) => (
                                         goal2._id === activity.ref_goal &&
                                         <div className='activity'>
-                                            <button onClick={(e) => downloadDocument(activity.filename)}>
+                                            <button onClick={(e) => downloadDocument(activity.ref_file)}>
                                                 <img src={download} alt={"Descarga"} />
                                             </button>
                                             {activity.link && <a href={activity.link} target="_blank">
@@ -97,13 +96,13 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
                                         <span>{miniCalendar && goal1.description.length > 15 ? goal1.description.substring(0, 15) + "..." : goal1.description}</span>
                                         {miniCalendar ?
                                             <div className={`activity`}>
-                                                {activityTrue && activityTrue.filename && <img src={download} alt={"Descarga"} />}
+                                                {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
                                                 {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />}
                                             </div> :
                                             filteredActivitiesShort.map((activity) => (
                                                 goal1._id === activity.ref_goal &&
                                                 <div className='activity'>
-                                                    <button onClick={(e) => downloadDocument(activity.filename)}>
+                                                    <button onClick={(e) => downloadDocument(activity.ref_file)}>
                                                         <img src={download} alt={"Descarga"} />
                                                     </button>
                                                     {activity.link && <a href={activity.link} target="_blank">
