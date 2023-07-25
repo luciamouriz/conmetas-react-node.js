@@ -4,7 +4,7 @@
     justify-content: center;
     align-items: end;
     margin-right: 56px;
-    gap: 10px;
+    gap: 5px;
 
     .primary-button {
         margin: 30px 9em 50px 0;
@@ -30,10 +30,10 @@
 
     .validation {
         text-align: center;
-        margin-top: 20px;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 500;
         color: red;
+        margin:14px;
     }
 
 
@@ -56,7 +56,7 @@
             .current-file {
                 display: flex;
                 align-items: center;
-                
+
                 p {
                     margin: 0;
                     width: 354px;
@@ -122,6 +122,7 @@
         font-family: var(--font-montserrat);
         font-size: 16px;
         color: var(--primary-color);
+        margin-top: 10px;
         cursor: pointer;
 
         p {
@@ -136,6 +137,13 @@
     }
 
 
+    .inputs-long-goals {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-top: 10px;
+    }
 
     .inputs-short-goals {
         align-self: flex-end;
@@ -154,7 +162,7 @@
         }
     }
 
-    .buttons-back-accept {
+    /* .buttons-back-accept {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         width: 90%;
@@ -171,5 +179,5 @@
         .button-back {
             justify-self: start;
         }
-    }
+    } */
 }

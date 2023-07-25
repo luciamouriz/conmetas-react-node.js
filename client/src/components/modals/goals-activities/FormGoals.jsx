@@ -23,12 +23,13 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [selectCombo, setSelectCombo] = useState('');
     const [checked, setChecked] = useState(true);
     const [validation, setValidation] = useState('');
+    const [validationActivity, setValidationActivity] = useState('');
     const { day, month, year } = useContext(MyContext);
     const [dataActivity, setDataActivity] = useState([]);
     const [openActivities, setOpenActivities] = useState([]);
     const [activityData, setActivityData] = useState([]);
     const parent = useRef(null)
-
+    const openActivity = useRef(null)
 
     const handleRemoveActivities = (index) => {
         //Eliminar actividades dentro de la ventana (x)
@@ -36,6 +37,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         deleteApi("activities", updatedActivities[index]._id)
         updatedActivities[index] = false;
         setOpenActivities(updatedActivities);
+        setValidationActivity("");
     }
 
     const handleAddActivities = () => {
@@ -43,6 +45,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         setOpenActivities([...openActivities, true]);
         //Para que se agrande el modal al añadir una actividad
         parent.current.parentNode.classList.add("height")
+
     };
 
 
@@ -61,6 +64,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         if (checked === true) {
             setInputDesc("");
             setValidation("");
+            setValidationActivity("");
             setChecked(false);
             setOpenActivities([]);
             //Si es editar no cambiara el tamaño de la ventana modal
@@ -69,36 +73,135 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         } else {
             setInputDesc("");
             setValidation("");
+            setValidationActivity("");
             setChecked(true);
             setOpenActivities([]);
             !edit && parent.current.parentNode.classList.remove("height")
         }
     }
 
+    const labelValidation = () => {
+        if (inputRadio == "c") {
+            /**
+             * Validamos los campos de las actividades, como cuando editamos el objetivo con sus actividades ya obtenemos datos, tambien
+             * a la vez podemos añadir mas actividades , aqui se controla tanto los campos nuevos como los que ya estaban
+             * En este caso cuando editamos el obligatorio es titulo y cuando añadimos los obligatorios son file y title
+             */
+            const validateActivities = dataActivity.some((activity) => {
+                if (activity) {
+                    if (activity.id) {
+                        if (activity.title === '' || activity.title === undefined) {
+                            setValidationActivity("* Titulo es obligatorio");
+                            return true; // Salimos de la iteración interna
+                        }
+                    } else if (activity.title === '' || activity.title === undefined || activity.file === '' || activity.file === undefined) {
+                        console.log(activity)
+                        setValidationActivity("* Campos obligatorios vaciosaa");
+                        return true; // Salimos de la iteración interna
+                    }
+
+                } else {
+
+                    setValidationActivity("* Campos obligatorios vacios");
+                    return true;
+
+                }
+
+                return false; 
+            });
+
+            if (inputDesc === "" || selectCombo === "") {
+                setValidation("* Campos obligatorios vacios");
+                return false;
+            }
+            if (inputHour1 === "" && inputHour2 !== "") {
+                setValidation("Hora no valida: Añade las dos o la primera")
+                return false;
+            }
+
+            if (validateActivities) {
+                return false;
+            }
+
+            setValidationActivity("");
+            setValidation("");
+            return true;
+        } else {
+            /**
+             * Validamos los campos de las actividades, como cuando editamos el objetivo con sus actividades ya obtenemos datos, tambien
+             * a la vez podemos añadir mas actividades , aqui se controla tanto los campos nuevos como los que ya estaban
+             * En este caso cuando editamos el obligatorio es titulo y cuando añadimos los obligatorios son file y title
+             */
+            const validateActivities = dataActivity.some((activity) => {
+
+                if (activity) {
+                    if (activity.id) {
+                        if (activity.title === '' || activity.title === undefined) {
+                            setValidationActivity("* Titulo es obligatorio");
+                            return true; // Salimos de la iteración interna
+                        }
+                    } else if (activity.title === '' || activity.title === undefined || activity.file === '' || activity.file === undefined) {
+                        console.log(activity)
+                        setValidationActivity("* Campos obligatorios vacios");
+                        return true; // Salimos de la iteración interna
+                    }
+
+                } else {
+
+                    setValidationActivity("* Campos obligatorios vacios");
+                    return true;
+
+                }
+
+                return false; 
+            });
+
+            if (inputDesc === "") {
+                setValidation("* Descripción vacia");
+                return false;
+            }
+
+            if (validateActivities) {
+                return false;
+            }
+
+            setValidationActivity("");
+            setValidation("");
+            return true;
+
+        }
+    }
+
+
     const handleEditGoal = (longGoal) => {
 
-        if (longGoal == true) {
+        if (labelValidation()) {
+            if (longGoal == true) {
 
-            const dataLongGoal = {
-                "description": inputDesc
-            };
-            console.log(dataActivity)
-            editGoals(dataLongGoal, dataActivity, pathLongGoal, idGoal.id)
+                const dataLongGoal = {
+                    "description": inputDesc
+                };
 
-        } else {
+                editGoals(dataLongGoal, dataActivity, pathLongGoal, idGoal.id)
 
-            const dataShortGoal = {
-                "description": inputDesc,
-                "start_time": inputHour1,
-                "end_time": inputHour2,
-                "ref_long_goals": selectCombo
-            };
-            editGoals(dataShortGoal, dataActivity, pathShortGoal, idGoal.id)
+            } else {
+
+                const dataShortGoal = {
+                    "description": inputDesc,
+                    "start_time": inputHour1,
+                    "end_time": inputHour2,
+                    "ref_long_goals": selectCombo
+                };
+
+                editGoals(dataShortGoal, dataActivity, pathShortGoal, idGoal.id)
+            }
+
+            closeAccept()//Cerrar ventana al editar
         }
 
-        closeAccept()
-
     }
+
+
 
 
     const handleAddGoal = (longGoal) => {
@@ -110,42 +213,45 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
 
+        if (labelValidation()) {
+            if (longGoal == true) {
 
-        if (longGoal == true) {
+                const dataLongGoal = {
+                    "description": inputDesc,
+                    "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+                    "color": randomcolor,
+                    "ref_user": user_id
+                };
 
-            const dataLongGoal = {
-                "description": inputDesc,
-                "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-                "color": randomcolor,
-                "ref_user": user_id
-            };
+                addGoals(dataLongGoal, dataActivity, pathLongGoal)
 
-            addGoals(dataLongGoal, dataActivity, pathLongGoal)
+            } else {
 
-        } else {
+                const dataShortGoal = {
+                    "description": inputDesc,
+                    "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
+                    "start_time": inputHour1,
+                    "end_time": inputHour2,
+                    "radio": inputRadio,
+                    "ref_long_goals": selectCombo,
+                    "ref_user": user_id
 
-            const dataShortGoal = {
-                "description": inputDesc,
-                "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
-                "start_time": inputHour1,
-                "end_time": inputHour2,
-                "radio": inputRadio,
-                "ref_long_goals": selectCombo,
-                "ref_user": user_id
+                };
 
-            };
+                addGoals(dataShortGoal, dataActivity, pathShortGoal)
+            }
 
-            addGoals(dataShortGoal, dataActivity, pathShortGoal)
+            closeAccept()//Cerrar ventana al añadir
         }
-
-        closeAccept()
     }
 
 
 
 
-    useEffect(() => {//si edit es true
+    useEffect(() => {
+        //si editamos el objetivo obtendremos otro tamaño de height 
         edit && parent.current.parentNode.classList.add("height")
+
         //Obtenemos campos desde base de datos de las metas, tanto short como Long
         edit && idGoal && getApi(idGoal.id, idGoal.url).then(response => {
             setInputDesc(response.data.description)
@@ -177,9 +283,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         });
 
 
-        
 
-       
     }, [edit && idGoal.id]);
 
 
@@ -204,9 +308,9 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="inputs-short-goals">
                         <div className="inputs-time-goals">
                             <label>Hora &nbsp;</label>
-                            <InputTime onChange={(e) => setInputHour2(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
+                            <InputTime onChange={(e) => setInputHour1(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                             <span> a </span>
-                            <InputTime onChange={(e) => setInputHour1(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
+                            <InputTime onChange={(e) => setInputHour2(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
                         <div>
                             <label>Descripción <span>*</span></label>
@@ -220,7 +324,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
-                            <div className="add-activity">
+                            <div ref={openActivity} className={`add-activity ${isOpen === true && isOpen}`}>
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
@@ -229,23 +333,27 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             </div>
                         ))}
                     </ActivityContext.Provider>
+                    <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Objetivo"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Objetivo"} />}
+
                 </React.Fragment>
+
                 :
                 <React.Fragment>
-                    <div>Objetivo Final</div>
-                    <div>
-                        <label>Descripción <span>*</span></label>
-                        <Input onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
-                        <div className="validation">{validation}</div>
+                    <div className="inputs-long-goals">
+                        <h4>Objetivo Final</h4>
+                        <div>
+                            <label>Descripción <span>*</span></label>
+                            <Input onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                            <div className="validation">{validation}</div>
+                        </div>
                     </div>
-
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
-                            <div className="add-activity">
+                            <div ref={openActivity} className={`add-activity ${isOpen === true && isOpen}`}>
                                 <div className="line"></div>
                                 <div key={index}>
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
@@ -254,11 +362,14 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             </div>
                         ))}
                     </ActivityContext.Provider>
+                    <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className="button-add-activity" onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Objetivo"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />}
+
                 </React.Fragment>}
+
         </div>
 
     )

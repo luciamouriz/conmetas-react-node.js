@@ -39,7 +39,7 @@ module.exports = function (io) {
         activitiessSchema
             .findByIdAndUpdate(id, { title, description, link, ref_file })
             .then((data) => {
-                io.emit('activitiesPatch', { id: id, data: { description: description, title: title, link: link, ref_file: ref_file } }); 
+                io.emit('activitiesPatch', { id: id, data: { description: description, title: title, link: link, ref_file: ref_file } });
                 console.log("Actividad con id " + id + " ha sido actualizada.");
                 res.json(data)
             })
@@ -51,24 +51,13 @@ module.exports = function (io) {
         activitiessSchema
             .findByIdAndDelete(id)
             .then(() => {
-                /*   io.emit('longGoalDelete', id) */
-               /*  console.log("Actividad con id " + id + " ha sido eliminada."); */
+                io.emit('activitiesDelete', id)
+                console.log("Actividad con id " + id + " ha sido eliminada.");
                 res.json({ message: 'Successfully deletedDDD.' })
             })
             .catch((error) => res.json({ message: error }));
     });
 
-    router.delete('/activities/ref_goal/:id', (req, res) => {
-        const { id } = req.params;
-        activitiessSchema
-            .findOneAndDelete({ ref_goal: id })
-            .then(() => {
-                /*   io.emit('longGoalDelete', id) */
-                console.log("Actividad con id " + id + " ha sido eliminada.");
-                res.json({ message: 'Successfully deletedDDD.' })
-            })
-            .catch((error) => res.json({ message: error }))
-    });
 
     return router
 }

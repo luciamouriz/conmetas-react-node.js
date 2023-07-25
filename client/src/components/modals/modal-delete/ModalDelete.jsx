@@ -4,8 +4,9 @@ import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
 import { deleteOneGoal } from '../../../data/deleteOneGoal';
 import warning from "../../../assets/warning.png"
-import { pathActivities, pathActivitiesRef_Goal, pathShortGoal } from '../../../generic';
+import { pathActivities, pathActivitiesRef_Goal, pathShortGoal, pathUpload } from '../../../generic';
 import { deleteApi } from '../../../data/deleteApi';
+import { getApi } from '../../../data/getApi';
 
 
 export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
@@ -23,7 +24,15 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
 
     const handleDelete = () => {
         deleteOneGoal(idGoal.id, idGoal.url, relatedShortGoals)
-        deleteApi(pathActivitiesRef_Goal, idGoal.id)
+        getApi(idGoal.id, pathActivities).then((response) => {
+            console.log(response.data)
+            response.data.map((activity) => {
+                console.log(activity)
+                deleteApi(pathActivities, activity._id)
+                deleteApi(pathUpload, activity.ref_file)
+            })
+
+        })
         close();//Cerramos modal despues de dar aceptar y borrar
         activeOnMouseLeave() //activamos el mouseleave para quitar los botones
     }

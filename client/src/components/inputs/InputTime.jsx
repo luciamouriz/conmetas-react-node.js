@@ -6,10 +6,7 @@ export const InputTime = ({ onChange, hour, value }) => {
     const inputRef = useRef(null)
 
 
-    const handleChange = event => {
-        onChange(inputRef.current.value)
-    }
-
+   
     const handleClick = event => {
 
         if (hour.hour1 === undefined && hour.hour2 != undefined) {
@@ -21,7 +18,7 @@ export const InputTime = ({ onChange, hour, value }) => {
     
     return (
 
-        <input ref={inputRef} className="input-time" value={value} type="time" onChange={handleChange} onClick={handleClick}/>
+        <input ref={inputRef} className="input-time" value={value} type="time" onChange={onChange} onClick={handleClick}/>
 
     )
 }

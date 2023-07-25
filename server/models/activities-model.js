@@ -9,8 +9,7 @@ const activitiessSchema = mongoose.Schema({
         required: true
     },
     description: {
-        type: String,
-        required: true
+        type: String
     },
     link: {
         type: String

@@ -9,9 +9,9 @@ const socket = io('http://localhost:5000');
 export const getActivities = () => {
     const [activities, setActivities] = useState([]);
     const user_id = localStorage.getItem('user_id');
- /*    const dataLongGoals = getLongGoals()
-    const dataShortGoals = getShortGoals() */
-   /*  const goals = dataLongGoals.concat(dataShortGoals) */
+    /*    const dataLongGoals = getLongGoals()
+       const dataShortGoals = getShortGoals() */
+    /*  const goals = dataLongGoals.concat(dataShortGoals) */
 
     useEffect(() => {
 
@@ -27,37 +27,33 @@ export const getActivities = () => {
             setActivities(activity => [...activity, res]);
         });
 
-        
-        /* 
-                socket.on('longGoalPost', res => {
-                    console.log("POST LONG")
-                    setActivities(goals => [...goals, res]);
-                });
-        
-                socket.on('longGoalPatch', updatedGoal => {
-                    setActivities(goals => goals.map(goal => {
-                        if (goal._id === updatedGoal.id) {
-                            return { ...goal, description: updatedGoal.data.description };
-                        } else {
-                            return goal;
-                        }
-                    }));
-                });
-        
-                socket.on('longGoalDelete', id => {
-                    setActivities(goals => goals.filter(goal => goal._id !== id));
-                });
-        
-                return () => {
-                    socket.off('shortGoalDelete');
-                    socket.off('shortGoalPost');
-                    socket.off('shortGoalPatch');
-        
-                } */
-                return () => {
-                    socket.off('activitiesPost');
-        
-                } 
+
+        socket.on('activitiesPatch', updatedGoal => {
+            setActivities(activity => activity.map(goal => {
+                if (goal._id === updatedGoal.id) {
+                    return {
+                        ...goal,
+                        title: updatedGoal.data.title,
+                        description: updatedGoal.data.description,
+                        ref_file: updatedGoal.data.ref_file,
+                        link: updatedGoal.data.link
+                    };
+                } else {
+                    return goal;
+                }
+            }));
+        });
+
+        socket.on('activitiesDelete', id => {
+            setActivities(goals => goals.filter(goal => goal._id !== id));
+        });
+
+        return () => {
+            socket.off('activitiesPost');
+            socket.off('activitiesPatch');
+            socket.off('activitiesDelete');
+
+        }
 
     }, []);
 

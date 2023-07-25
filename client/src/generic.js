@@ -20,6 +20,7 @@ export const pathActivitiesRef_Goal = "activities/ref_goal";
 export const pathUsers = "users";
 export const pathUsersUser = "users/user";
 export const pathUserLinks = "user-links";
+export const pathUpload = "file/upload";
 export const user_id = localStorage.getItem('user_id');
 
 export const validateDate = (dateData) => {

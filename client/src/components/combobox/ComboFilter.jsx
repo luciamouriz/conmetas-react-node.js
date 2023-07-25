@@ -15,9 +15,10 @@ export const ComboFilter = ({ handleChange }) => {
       backgroundRepeat: 'no-repeat',
       backgroundPosition: '96%',
     }}>
-      <option value={0}>Todos los días</option>
-      <option value={1}>Días activos</option>
-      <option value={2}>Días inactivos</option>
+      <option value={0}>Días activos</option>
+      <option value={1}>Días inactivos</option>
+      <option value={2}>Todos los días</option>
+      
     </select>
   )
 }

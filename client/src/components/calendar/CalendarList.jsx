@@ -123,7 +123,7 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
                         //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
                         //O si el mes es menor que el actual (hoy)
                         if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
-                            if (valueFilter == 0 || valueFilter == 2) {
+                            if (valueFilter == 2 || valueFilter == 1) {
                                 return (
                                     <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} dayweek={dayWeek(day.day)} classname={"disabled"} />
                                 )
@@ -132,13 +132,13 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
 
                             //Dia Actual
                             if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
-                                if (valueFilter == 0 || valueFilter == 1) {
+                                if (valueFilter == 2 || valueFilter == 0) {
                                     return (
                                         <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} dayweek={dayWeek(day.day)} classname={"activated"} />
                                     )
                                 }
                             } else {
-                                if (valueFilter == 0 || valueFilter == 1) {
+                                if (valueFilter == 2 || valueFilter == 0) {
                                     return (
                                         <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} dayweek={dayWeek(day.day)} />
                                     )
