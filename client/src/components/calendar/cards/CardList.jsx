@@ -56,7 +56,7 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
                             <div className='activities'>
                                 <p className='goal-final'>
                                     <span>Objetivo Final -</span>
-                                    <p>{miniCalendar && goal2.description.length > 11 ? goal2.description.substring(0, 11) + "..." : goal2.description}</p>
+                                    <p>{miniCalendar ? goal2.description.substring(0, 11) + "..." : goal2.description}</p>
                                 </p>
 
                                 {miniCalendar ?
@@ -93,7 +93,7 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
                                     {goal1.start_time != "" && goal1.end_time != "" ?
                                         `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                                     <div className='activities'>
-                                        <span>{miniCalendar && goal1.description.length > 15 ? goal1.description.substring(0, 15) + "..." : goal1.description}</span>
+                                        <span>{miniCalendar ? goal1.description.substring(0, 15) + "..." : goal1.description}</span>
                                         {miniCalendar ?
                                             <div className={`activity`}>
                                                 {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}

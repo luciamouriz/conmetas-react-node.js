@@ -13,7 +13,7 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
     const dataLongGoals = getLongGoals();
     const dataShortGoals = getShortGoals();
     const dataActivities = getActivities();
-    const [valueFilter, setValueFilter] = useState([])
+    const [valueFilter, setValueFilter] = useState(0)
     const [showDiv, setShowDiv] = useState(false);
     let days = [];
 
@@ -35,6 +35,7 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
         return () => {
             window.removeEventListener('scroll', handleScroll);
         };
+
 
     }, []);
 
@@ -79,11 +80,11 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
             <div className="calendar-wrapper" id={"wrapper"}>
                 {days.map((day) => {
                     //Dias que corresponden al mes. Mes del array con mes seleccionado
-                    if (day.month == selectMonth) {
+                    if (day.month === selectMonth) {
                         //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
                         //O si el mes es menor que el actual (hoy) 
 
-                        if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
+                        if (day.day < dayToday && selectMonth === monthToday && selectYear === yearToday || selectMonth < monthToday && selectYear === yearToday) {
                             return (
                                 <CardDay day={day.day} month={selectMonth} year={selectYear} classname={"disabled"} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
                             )
@@ -110,24 +111,29 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
                 }
                 )}
             </div>
-            {selectMonth >= monthToday &&
-                <ComboFilter handleChange={handleChange} />}
-
+            {selectMonth === monthToday && selectYear === yearToday && <ComboFilter handleChange={handleChange} />}
             {/*     Calendario completo, una vista completa de tus objetivos.
             Si el dia es mayor que el dia de hoy y el mes que hemos seleccionado es igual al mes que corresponde los dias que vamos a añadir
             tendremos nuestro calendario apartir del dia de hoy, si no un calendario de los dias de los meses completo */}
             <div className="calendar-rectangle">
                 {days.map((day) => {
                     //Dias que corresponden al mes. Mes del array con mes seleccionado
-                    if (day.month == selectMonth) {
-                        //Si el dia del array es menor que el dia de hoy se pintara en OFF, es decir seran OFF los dias anteriores al de hoy
+                    if (day.month === selectMonth) {
+                        //Los meses atras del mes de actual se pintaran en gris
+                        if (selectMonth < monthToday && selectYear === yearToday) {
+                            return (
+                                <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} dayweek={dayWeek(day.day)} classname={"disabled"} />
+                            )
+                        }
+                        //Si el dia del array es menor que el dia de hoy se pintara en gris, es decir seran OFF los dias anteriores al de hoy
                         //O si el mes es menor que el actual (hoy)
-                        if (day.day < dayToday && selectMonth === monthToday || selectMonth < monthToday && selectYear === yearToday) {
+                        if (day.day < dayToday && selectMonth === monthToday && selectYear === yearToday) {
                             if (valueFilter == 2 || valueFilter == 1) {
                                 return (
                                     <CardRectangle day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} dayweek={dayWeek(day.day)} classname={"disabled"} />
                                 )
                             }
+
                         } else {
 
                             //Dia Actual

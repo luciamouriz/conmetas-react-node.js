@@ -48,6 +48,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     };
 
+    
 
     const handleAddActivitiesData = (data, index) => {
         //Nos devuelve las actividades con sus propiedades. 
@@ -324,9 +325,9 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
-                            <div ref={openActivity} className={`add-activity ${isOpen === true && isOpen}`}>
+                            <div className="add-activity">
                                 <div className="line"></div>
-                                <div key={index}>
+                                <div key={index} className="box-remove-activity">
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
                                     <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>
@@ -353,9 +354,9 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
-                            <div ref={openActivity} className={`add-activity ${isOpen === true && isOpen}`}>
+                            <div className="add-activity">
                                 <div className="line"></div>
-                                <div key={index}>
+                                <div key={index} className="box-remove-activity">
                                     <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
                                     <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>

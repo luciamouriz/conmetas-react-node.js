@@ -1,5 +1,3 @@
-import { getApi } from "./data/getApi";
-
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const week = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 export const today = new Date()
@@ -26,7 +24,7 @@ export const user_id = localStorage.getItem('user_id');
 export const validateDate = (dateData) => {
     const [year, month, day] = dateData.split('-');
     const monthZero = parseInt(month, 10);
-    return `${day} ${months[monthZero-1]} ${year}`
+    return `${day} ${months[monthZero - 1]} ${year}`
 }
 
 export const downloadDocument = async (id) => {
@@ -35,4 +33,12 @@ export const downloadDocument = async (id) => {
     const link = document.createElement('a');
     link.href = downloadUrl;
     link.click();
+}
+
+export const yearsDate = () => {
+    const years = []
+    for (let i = 0; i < 8; i++) {
+        years[i] = 2023 + i
+    }
+    return years;
 }
