@@ -1,6 +1,5 @@
 .button-config,
 .button-sign-off {
-    width: 100%;
     display: flex;
     padding: 4px 4px;
     font-family: var(--font-montserrat);
@@ -11,6 +10,5 @@
     &:hover {
         background-color: var(--primary-color);
         color: var(--white-color);
-
     }
 }

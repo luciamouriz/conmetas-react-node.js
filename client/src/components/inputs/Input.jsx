@@ -1,23 +1,32 @@
 
 import PropTypes from 'prop-types';
-export const Input = ({ onChange, value, classname, type, placeholder }) => {
+export const Input = ({ onChange, value, classname, type, placeholder, maxlength}) => {
 
-  
+
     /* const handleChange = event => {
         onChange(event.target.value)
     } */
 
     return (
-        <input className={classname === undefined ? "input" : classname} placeholder={placeholder} accept="image/*" value={value} type={type === undefined ? "text" : type} onChange={onChange} />
+        <input
+            className={classname === undefined ? "input" : classname}
+            placeholder={placeholder}
+            accept="image/*"
+            value={value}
+            type={type === undefined ? "text" : type}
+            onChange={onChange}
+            maxLength={maxlength}
+           /*  readOnly={text.length >= maxLength} */
+        />
 
     )
 
-    
+
 }
 
 Input.propTypes = {
-    onChange: PropTypes.func, 
-    value: PropTypes.string, 
-    classname: PropTypes.string, 
-    type:  PropTypes.string
-  };
+    onChange: PropTypes.func,
+    value: PropTypes.string,
+    classname: PropTypes.string,
+    type: PropTypes.string
+};

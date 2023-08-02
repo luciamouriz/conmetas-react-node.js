@@ -1,6 +1,8 @@
 const express = require("express")
+const bcrypt = require('bcryptjs');
 const router = express.Router();
 const userSchema = require("../models/user-model")
+
 
 module.exports = function (io) {
 
@@ -36,6 +38,14 @@ module.exports = function (io) {
         const { user } = req.params;
         userSchema
             .find({ user: user })
+            .then((data) => res.json(data))
+            .catch((error) => res.json({ message: error }))
+    });
+
+    router.get('/users/email/:email', (req, res) => {
+        const { email } = req.params;
+        userSchema
+            .find({ email: email })
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });

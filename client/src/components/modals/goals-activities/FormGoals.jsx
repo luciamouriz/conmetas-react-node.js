@@ -29,7 +29,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [openActivities, setOpenActivities] = useState([]);
     const [activityData, setActivityData] = useState([]);
     const parent = useRef(null)
-    const openActivity = useRef(null)
 
     const handleRemoveActivities = (index) => {
         //Eliminar actividades dentro de la ventana (x)
@@ -315,7 +314,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                         </div>
                         <div>
                             <label>Descripción <span>*</span></label>
-                            <Input onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                            <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                         </div>
                         <div>
                             <label>Depende de <span>*</span></label>
@@ -348,7 +347,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                         <h4>Objetivo Final</h4>
                         <div>
                             <label>Descripción <span>*</span></label>
-                            <Input onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                            <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                             <div className="validation">{validation}</div>
                         </div>
                     </div>

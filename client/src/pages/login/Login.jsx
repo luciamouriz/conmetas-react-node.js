@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getApi } from '../../data/getApi'
 import { useEffect, useState } from 'react'
 import { UILogin } from './UILogin'
-import { pathUsersUser } from '../../generic'
+import { pathUserEmail, pathUsers, pathUsersUser } from '../../generic'
 
 export const Login = () => {
 
@@ -39,7 +39,7 @@ export const Login = () => {
         inputUser && getApi(inputUser, pathUsersUser).then((response) => {
             const user = response.data[0].user;
             const password = response.data[0].password;
-
+            
             if (user && password == inputPassword) {
                 localStorage.setItem('user_id', response.data[0]._id);
                 localStorage.setItem('user_name', user);
@@ -49,8 +49,24 @@ export const Login = () => {
             }
 
         }).catch(error => {
-            //Si no existe ese usuario
-            setValidation("> El usuario o contraseña son incorrectos")
+            inputUser && getApi(inputUser, pathUserEmail).then((response) => {
+                const email = response.data[0].email;
+                const password = response.data[0].password;
+
+                if (email && password == inputPassword) {
+                    localStorage.setItem('user_id', response.data[0]._id);
+                    localStorage.setItem('user_name', response.data[0].user);
+                    navigate("/calendar");
+                } else {
+                    setValidation("Contraseña incorrecta")
+                }
+
+            }).catch(error2 => {
+                //Si no existe ese usuario
+                setValidation("> El usuario o contraseña son incorrectos")
+
+            });
+
         });
 
     }

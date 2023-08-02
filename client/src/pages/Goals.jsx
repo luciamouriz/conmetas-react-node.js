@@ -123,7 +123,7 @@ export const Goals = () => {
 
     return (
         <main>
-            <p className='title'><img src={triangle} /> Objetivos Completados</p>
+            <p className='title'><img src={triangle} /> Objetivos completados actualmente</p>
             <div className="percentages-goals">
                 <Circle strokeDashoffset={strokeDashoffsetYear} percentage={percentageYear} text={"AÑO"} />
                 <Circle strokeDashoffset={strokeDashoffsetMonth} percentage={percentageMonth} text={"MES"} />

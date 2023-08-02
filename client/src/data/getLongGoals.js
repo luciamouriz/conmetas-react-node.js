@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
-import { pathLongGoal, user_id } from '../generic';
+import { pathLongGoal } from '../generic';
 const socket = io('http://localhost:5000');
 
 export const getLongGoals = () => {
@@ -13,11 +13,9 @@ export const getLongGoals = () => {
         axios.get(pathLongGoal)
             .then(response => {/* setGoals(response.data) */
                 const filteredGoals = response.data.filter((goal) => {
-                    return goal.ref_user === user_id;
+                    return goal.ref_user === localStorage.getItem('user_id');
                 });
-
                 setGoals(filteredGoals)
-
             });
 
         socket.on('longGoalPost', res => {

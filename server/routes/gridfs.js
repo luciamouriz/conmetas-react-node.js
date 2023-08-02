@@ -133,6 +133,7 @@ function setupRoutes(io, gfs) {
     const id = req.params.id;
     /* const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
     readstream.pipe(res); */
+  
     try {
       const archivo = await file.findOne({ _id: id }).exec();
 
@@ -154,7 +155,7 @@ function setupRoutes(io, gfs) {
       console.error(err);
       res.status(500).send('Error interno del servidor');
     }
-  });22
+  });
 
 
   /* // Ruta para descargar archivos

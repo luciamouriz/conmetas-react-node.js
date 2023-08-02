@@ -16,7 +16,7 @@ export const getShortGoals = () => {
         axios.get(pathShortGoal)
             .then(response => {/* setGoals(response.data) */
                 const filteredGoals = response.data.filter((goal) => {
-                    return goal.ref_user === user_id;
+                    return goal.ref_user === localStorage.getItem('user_id');
                 });
 
                 setGoals(filteredGoals)

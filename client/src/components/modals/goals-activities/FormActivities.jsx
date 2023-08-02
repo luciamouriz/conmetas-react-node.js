@@ -49,11 +49,11 @@ export const FormActivities = ({ index, editActivity }) => {
     <div className="form-activities">
       <div>
         <label>Titulo <span>*</span></label>
-        <Input onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
+        <Input maxlength={80} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
       </div>
       <div>
         <label>Descripción</label>
-        <textarea onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description}></textarea>
+        <textarea maxlength={200} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description}></textarea>
       </div>
       {editActivity && <div className="current-file">
         <label>Archivo actual</label>

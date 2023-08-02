@@ -17,9 +17,11 @@ export const pathActivities = "activities";
 export const pathActivitiesRef_Goal = "activities/ref_goal";
 export const pathUsers = "users";
 export const pathUsersUser = "users/user";
+export const pathUserEmail = "users/email";
 export const pathUserLinks = "user-links";
 export const pathUpload = "file/upload";
 export const user_id = localStorage.getItem('user_id');
+export const user_name = localStorage.getItem('user_name');
 
 export const validateDate = (dateData) => {
     const [year, month, day] = dateData.split('-');

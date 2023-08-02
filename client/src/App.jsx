@@ -1,5 +1,5 @@
 
-import { Profiler, useState } from "react";
+import { useState } from "react";
 import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
 import { Routes, Route, useLocation } from 'react-router-dom'
@@ -27,7 +27,6 @@ export default function App() {
 
     }
 
-
     return (
 
         /* 
@@ -40,7 +39,7 @@ export default function App() {
             !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}>
 
 
-            <Header />
+            <Header/>
             {!urls.includes(location.pathname) &&
                 <Aside close={closeAside} />}
             <Routes>

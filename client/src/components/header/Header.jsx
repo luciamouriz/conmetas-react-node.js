@@ -11,21 +11,21 @@ import { getApi } from "../../data/getApi"
 
 export const Header = () => {
 
-    const user_name = localStorage.getItem('user_name');
     const location = useLocation();
     const [showButtons, setShowButtons] = useState(false)
     const [image, setImage] = useState('');
-    const user_id = localStorage.getItem('user_id');
 
 
     useEffect(() => {
         //Obtenemos datos del usuario
-        getApi(user_id, pathUsers).then((response) => {
-          setImage(`${urlDownload}${response.data.ref_img}`)
-        
+        //Añadimos el localStorage.getItem() porque cuando nos logeamos no se actualiza desde generic y asi pasa cuando queremos mostrar cosas en pantalla 
+        !urls.includes(location.pathname) && getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+            setImage(`${urlDownload}${response.data.ref_img}`)
         })
-    
-      }, []);
+ 
+    }, [localStorage.getItem('user_id')]);
+
+
     const handleClick = () => {
         setShowButtons(true)
     }
@@ -40,9 +40,9 @@ export const Header = () => {
                     </button>
                     <button onClick={handleClick} className="user-header">
                         <img src={image} />
-                        <p>{user_name}</p>
+                        <p>{localStorage.getItem('user_name')}</p>
                     </button>
-                    {showButtons && <div className="buttons-profile" onMouseLeave={() => setShowButtons(false)} >
+                    {showButtons && <div className="buttons-profile" /* onMouseLeave={() => setShowButtons(false)} */ >
                         <ButtonConfig />
                         <ButtonSignOff />
                     </div>}
