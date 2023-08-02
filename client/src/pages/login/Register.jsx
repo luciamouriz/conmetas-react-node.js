@@ -6,6 +6,7 @@ import { addApi } from '../../data/addApi'
 import { UILogin } from './UILogin'
 import { Link } from 'react-router-dom'
 import { dateString, pathUsers } from '../../generic'
+import { validateEmail, validatePassword } from '../../validations'
 
 export const Register = () => {
 
@@ -15,6 +16,28 @@ export const Register = () => {
     const [inputName, setInputName] = useState('');
     const [inputSurname, setInputSurname] = useState('');
     const [inputPassword, setInputPassword] = useState('');
+    const [inputRPassword, setInputRPassword] = useState('');
+    const [validate, setValidate] = useState('');
+
+
+
+    const validateInput = () => {
+        if (!validateEmail(inputEmail)) {
+            setValidate("Email inválido")
+            return false
+        } else if (inputName === '') {
+            setValidate("Falta un nombre")
+            return false
+        } else if (!validatePassword(inputPassword)) {
+            setValidate("La contraseña debe tener al menos 8 caracteres, una letra mayúscula y al menos un número")
+            return false
+        } else if (inputPassword !== inputRPassword) {
+            setValidate("Las contraseñas no son las mismas")
+        }
+
+        return true
+    }
+
 
 
     const handleAcceptClick = (e) => {
@@ -28,23 +51,28 @@ export const Register = () => {
             "password": inputPassword,
             "date": dateString
         };
-        
-        addApi(data, pathUsers);
+
+        validateInput() &&
+            addApi(data, pathUsers).catch((err) => {
+                err.response.data.message === "errUser" && setValidate("Usuario no disponible")
+                err.response.data.message === "errEmail" && setValidate("Email no disponible")
+            })
+
     }
 
 
     return (
         <UILogin title="Crear una cuenta">
             <div className='user-register'>
-                <label>Usuario</label>
+                <label>Usuario <span>*</span></label>
                 <Input onChange={(e) => setInputUser(e.target.value)} />
             </div>
             <div className='email-register'>
-                <label>Email</label>
+                <label>Email <span>*</span></label>
                 <Input onChange={(e) => setInputEmail(e.target.value)} />
             </div>
             <div className='name-register'>
-                <label>Nombre</label>
+                <label>Nombre <span>*</span></label>
                 <Input onChange={(e) => setInputName(e.target.value)} />
             </div>
             <div className='surnames-register'>
@@ -52,17 +80,18 @@ export const Register = () => {
                 <Input onChange={(e) => setInputSurname(e.target.value)} />
             </div>
             <div className='password-register'>
-                <label>Contraseña</label>
+                <label>Contraseña <span>*</span></label>
                 <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
             </div>
             <div className='rpassword-register'>
-                <label>Repite Contraseña</label>
-                <Input type={"password"} />
+                <label>Repite Contraseña <span>*</span></label>
+                <Input type={"password"} onChange={(e) => setInputRPassword(e.target.value)}/>
             </div>
             <div className='privacy-register'>
                 <input type="checkbox" id="privacy" className='checkbox' />
                 <label htmlFor='privacy'>Acepto la  Política de Privacidad  y los   <br /> Términos de Servicio</label>
             </div>
+            <div className='validate'>{validate}</div>
             <div className='buttons-login'>
                 <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                 <Link to="/">

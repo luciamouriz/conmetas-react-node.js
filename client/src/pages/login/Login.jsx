@@ -40,14 +40,17 @@ export const Login = () => {
         const data = {
 
             "user": inputUser,
+            "email": inputUser,
             "password": inputPassword
         };
 
+        //recibimos del servidor el id y el usuario, tambien comprueba que la contraseña sea correcta
         addApi(data, pathLogin).then((response) => {
-            const userID = response.data.id
+            const userID = response.data.id;
+            const userUser = response.data.user;
             if (userID) {
                 localStorage.setItem('user_id', userID);
-                localStorage.setItem('user_name', inputUser);
+                localStorage.setItem('user_name', userUser);
                 navigate("/calendar");
             }
 
@@ -55,38 +58,7 @@ export const Login = () => {
         }).catch(error => {
             setValidation('Credenciales inválidas. Por favor, verifica tu usuario y contraseña.');
         });
-        /* inputUser && getApi(inputUser, pathUsersUser).then((response) => {
-            const user = response.data[0].user;
-            const password = response.data[0].password;
-            
-            if (user && password == inputPassword) {
-                localStorage.setItem('user_id', response.data[0]._id);
-                localStorage.setItem('user_name', user);
-                navigate("/calendar");
-            } else {
-                setValidation("Contraseña incorrecta")
-            }
-
-        }).catch(error => {
-            inputUser && getApi(inputUser, pathUserEmail).then((response) => {
-                const email = response.data[0].email;
-                const password = response.data[0].password;
-
-                if (email && password == inputPassword) {
-                    localStorage.setItem('user_id', response.data[0]._id);
-                    localStorage.setItem('user_name', response.data[0].user);
-                    navigate("/calendar");
-                } else {
-                    setValidation("Contraseña incorrecta")
-                }
-
-            }).catch(error2 => {
-                //Si no existe ese usuario
-                setValidation("> El usuario o contraseña son incorrectos")
-
-            });
-
-        }); */
+    
 
     }
 

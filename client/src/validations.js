@@ -14,12 +14,12 @@ export const validatePassword = (newPassword) => {
     const hasUppercase = /[A-Z]/.test(newPassword);
 
     if (!hasMinimumLength) {
-      setValidationError("La contraseña debe tener al menos 8 caracteres.");
+      return false;
     } else if (!hasNumber) {
-      setValidationError("La contraseña debe contener al menos un número.");
+       return false;
     } else if (!hasUppercase) {
-      setValidationError("La contraseña debe contener al menos una letra mayúscula.");
+      return false;
     } else {
-      setValidationError("");
+      return true;
     }
   };
