@@ -16,6 +16,7 @@ export const pathShortGoalUser = "short-goals/user";
 export const pathActivities = "activities";
 export const pathActivitiesRef_Goal = "activities/ref_goal";
 export const pathUsers = "users";
+export const pathLogin = "login";
 export const pathUsersUser = "users/user";
 export const pathUserEmail = "users/email";
 export const pathUserLinks = "user-links";

@@ -5,7 +5,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getApi } from '../../data/getApi'
 import { useEffect, useState } from 'react'
 import { UILogin } from './UILogin'
-import { pathUserEmail, pathUsers, pathUsersUser } from '../../generic'
+import { pathLogin, pathUserEmail, pathUsers, pathUsersUser } from '../../generic'
+import { addApi } from '../../data/addApi'
 
 export const Login = () => {
 
@@ -36,7 +37,25 @@ export const Login = () => {
 
     const handleAcceptClick = (e) => {
         e.preventDefault()
-        inputUser && getApi(inputUser, pathUsersUser).then((response) => {
+        const data = {
+
+            "user": inputUser,
+            "password": inputPassword
+        };
+
+        addApi(data, pathLogin).then((response) => {
+            const userID = response.data.id
+            if (userID) {
+                localStorage.setItem('user_id', userID);
+                localStorage.setItem('user_name', inputUser);
+                navigate("/calendar");
+            }
+
+
+        }).catch(error => {
+            setValidation('Credenciales inválidas. Por favor, verifica tu usuario y contraseña.');
+        });
+        /* inputUser && getApi(inputUser, pathUsersUser).then((response) => {
             const user = response.data[0].user;
             const password = response.data[0].password;
             
@@ -67,7 +86,7 @@ export const Login = () => {
 
             });
 
-        });
+        }); */
 
     }
 

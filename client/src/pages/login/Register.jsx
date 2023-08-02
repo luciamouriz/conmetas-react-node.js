@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { addApi } from '../../data/addApi'
 import { UILogin } from './UILogin'
 import { Link } from 'react-router-dom'
-import { dateString } from '../../generic'
+import { dateString, pathUsers } from '../../generic'
 
 export const Register = () => {
 
@@ -17,27 +17,8 @@ export const Register = () => {
     const [inputPassword, setInputPassword] = useState('');
 
 
-    const handleEmail = (value) => {
-        setInputEmail(value);
-    }
-
-    const handleUser = (value) => {
-        setInputUser(value);
-    }
-
-    const handleName = (value) => {
-        setInputName(value);
-    }
-
-    const handleSurname = (value) => {
-        setInputSurname(value);
-    }
-
-    const handlePassword = (value) => {
-        setInputPassword(value);
-    }
-
-    const handleAcceptClick = () => {
+    const handleAcceptClick = (e) => {
+        e.preventDefault()
         const data = {
 
             "user": inputUser,
@@ -45,10 +26,10 @@ export const Register = () => {
             "name": inputName,
             "surname": inputSurname,
             "password": inputPassword,
-            "date" : dateString
+            "date": dateString
         };
-
-        addApi(data, "users");
+        
+        addApi(data, pathUsers);
     }
 
 
@@ -56,23 +37,23 @@ export const Register = () => {
         <UILogin title="Crear una cuenta">
             <div className='user-register'>
                 <label>Usuario</label>
-                <Input type={"text"} onChange={handleUser} />
+                <Input onChange={(e) => setInputUser(e.target.value)} />
             </div>
             <div className='email-register'>
                 <label>Email</label>
-                <Input type={"text"} onChange={handleEmail} />
+                <Input onChange={(e) => setInputEmail(e.target.value)} />
             </div>
             <div className='name-register'>
                 <label>Nombre</label>
-                <Input type={"text"} onChange={handleName} />
+                <Input onChange={(e) => setInputName(e.target.value)} />
             </div>
             <div className='surnames-register'>
                 <label>Apellidos</label>
-                <Input type={"text"} onChange={handleSurname} />
+                <Input onChange={(e) => setInputSurname(e.target.value)} />
             </div>
             <div className='password-register'>
                 <label>Contraseña</label>
-                <Input type={"password"} onChange={handlePassword} />
+                <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
             </div>
             <div className='rpassword-register'>
                 <label>Repite Contraseña</label>
@@ -80,7 +61,7 @@ export const Register = () => {
             </div>
             <div className='privacy-register'>
                 <input type="checkbox" id="privacy" className='checkbox' />
-                <label htmlFor='privacy'>Acepto la  Política de Privacidad  y los   <br/> Términos de Servicio</label>
+                <label htmlFor='privacy'>Acepto la  Política de Privacidad  y los   <br /> Términos de Servicio</label>
             </div>
             <div className='buttons-login'>
                 <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />

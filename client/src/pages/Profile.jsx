@@ -44,7 +44,7 @@ export const Profile = () => {
 
     //Obtenemos datos del usuario
     getApi(user_id, pathUsers).then((response) => {
-      response.data.ref_img === "" ? setSelectedImage(userPhoto) : setSelectedImage(`${urlView}${response.data.ref_img}`)
+      response.data.ref_img ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
       setRefImg(response.data.ref_img)
       setDataPassword(response.data.password)
       setInputUser(response.data.user)

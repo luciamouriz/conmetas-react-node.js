@@ -19,9 +19,10 @@ export const Header = () => {
     useEffect(() => {
         //Obtenemos datos del usuario
         //Añadimos el localStorage.getItem() porque cuando nos logeamos no se actualiza desde generic y asi pasa cuando queremos mostrar cosas en pantalla 
-        !urls.includes(location.pathname) && getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-            setImage(`${urlDownload}${response.data.ref_img}`)
+         getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+          response.data.ref_img ? setImage(`${urlDownload}${response.data.ref_img}`) :  setImage(userPhoto)
         })
+        
  
     }, [localStorage.getItem('user_id')]);
 

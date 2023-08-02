@@ -220,7 +220,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     "description": inputDesc,
                     "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
                     "color": randomcolor,
-                    "ref_user": user_id
+                    "ref_user": localStorage.getItem('user_id')
                 };
 
                 addGoals(dataLongGoal, dataActivity, pathLongGoal)
@@ -234,7 +234,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     "end_time": inputHour2,
                     "radio": inputRadio,
                     "ref_long_goals": selectCombo,
-                    "ref_user": user_id
+                    "ref_user": localStorage.getItem('user_id')
 
                 };
 
