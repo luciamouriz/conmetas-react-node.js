@@ -12,6 +12,8 @@ import { Calendar } from "./pages/Calendar";
 import { Profile } from "./pages/Profile";
 import { Goals } from "./pages/Goals";
 import { Activities } from "./pages/Activities";
+import { Legal } from "./pages/Legal";
+import { Footer } from "./components/footer/Footer";
 
 export default function App() {
 
@@ -51,6 +53,7 @@ export default function App() {
                 <Route path="/goals" element={<Goals />} />
                 <Route path="/myday" element={<MyDay />} />
                 <Route path="/activities" element={<Activities />} />
+                <Route path="/politica-privacidad" element={<Legal/>} />
             </Routes>
         </div>
 

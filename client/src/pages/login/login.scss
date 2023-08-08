@@ -8,8 +8,10 @@
         flex-direction: column;
         align-items: center;
         gap: 20px;
-        justify-self: start;
         margin-top: 7em;
+        width: 367px;
+
+      
 
         .password-login,
         .email-login,
@@ -23,14 +25,9 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
-            align-self: flex-start;
 
         }
 
-
-        label {
-            align-self: flex-start;
-        }
 
         p {
             margin-top: 20px;
@@ -40,7 +37,6 @@
             display: flex;
             gap: 40px;
             margin-top: 10px;
-
             .secondary-button {
                 width: 207px;
             }
@@ -50,7 +46,6 @@
             display: flex;
             gap: 10px;
             margin-top: 10px;
-            align-self: flex-start;
 
             .primary-button {
                 width: 15em;
@@ -107,7 +102,9 @@
                 background-color: var(--primary-color);
             }
 
+
         }
+
     }
 
     .cube {

@@ -1,0 +1,15 @@
+.footer-legal {
+    display: flex;
+    gap: 15px;
+    margin-top: 15em;
+    font-size: 13px;
+   
+    a {
+        text-decoration: none;
+        color: var(--black-color)
+    }
+}
+
+.footer-copy {
+    font-size: 13px;
+}
