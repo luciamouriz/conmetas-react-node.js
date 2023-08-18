@@ -21,6 +21,9 @@ const activitiessSchema = mongoose.Schema({
     ref_goal: {
         type: String
     },
+    ref_user: {
+        type: String
+    }
 
 });
 

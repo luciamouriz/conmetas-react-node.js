@@ -9,6 +9,8 @@ import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
 import { validateEmail } from '../validations';
+import { Footer } from '../components/footer/Footer';
+import { Link } from 'react-router-dom';
 
 export const Profile = () => {
 
@@ -31,7 +33,7 @@ export const Profile = () => {
   const [inputCodePen, setInputCodePen] = useState('');
   const [selectedImage, setSelectedImage] = useState('');
   const [selectedFile, setSelectedFile] = useState('');
-  const [validation, setValidation] = useState('');
+  const [validate, setValidate] = useState('');
   const [confirmation, setConfirmation] = useState(false);
   const [refImg, setRefImg] = useState('');
 
@@ -69,34 +71,34 @@ export const Profile = () => {
 
   }, []);
 
-  const userValidation = () => {
+  const userValidate = () => {
     let res;
     const hasMinimumLength = inputPassword.length >= 8;
     const hasNumber = /[0-9]/.test(inputPassword);
     const hasUppercase = /[A-Z]/.test(inputPassword);
 
     if (validateEmail(inputEmail) === false) {
-      setValidation("Por favor, ingresa un email válido.");
+      setValidate("Por favor, ingresa un email válido.");
       res = false;
     } else
       if (inputCurrentPassword != "" || inputPassword != "" || inputRepeatPassword != "") {
         if (dataPassword !== inputCurrentPassword) {
-          setValidation("La contraseña no es la que usted tiene actualmente.")
+          setValidate("La contraseña no es la que usted tiene actualmente.")
           res = false;
         } else if (!hasMinimumLength) {
-          setValidation("La contraseña nueva debe tener al menos 8 caracteres.");
+          setValidate("La contraseña nueva debe tener al menos 8 caracteres.");
           res = false;
         } else if (!hasNumber) {
-          setValidation("La contraseña nueva debe contener al menos un número.");
+          setValidate("La contraseña nueva debe contener al menos un número.");
           res = false;
         } else if (!hasUppercase) {
-          setValidation("La contraseña nueva debe contener al menos una letra mayúscula.");
+          setValidate("La contraseña nueva debe contener al menos una letra mayúscula.");
           res = false;
         } else if (inputPassword != inputRepeatPassword) {
-          setValidation("La contraseña nueva y repetir contraseña deben ser iguales.");
+          setValidate("La contraseña nueva y repetir contraseña deben ser iguales.");
           res = false;
         } else {
-          setValidation("")
+          setValidate("")
           res = true;
         }
 
@@ -110,7 +112,7 @@ export const Profile = () => {
 
   const handleSave = () => {
 
-    if (userValidation()) {
+    if (userValidate()) {
       const formData = new FormData();
       formData.append('file', selectedFile);
 
@@ -172,12 +174,15 @@ export const Profile = () => {
 
   return (
     <main>
-      <p className='user'>
+      {/* <p className='user'>
         <span>Mi Usuario</span><br />
         {inputUser}
-      </p>
+      </p> */}
+
       <p className='success'>{confirmation && "Guardado"}</p>
+
       <div className='profile'>
+        <h2>Usuario/{inputUser}</h2>
         <div className='photo'>
           {selectedImage && (<img src={selectedImage} alt="Selected" />)}
           <PrimaryButton name={"Subir"} handleClick={handleUp} />
@@ -205,40 +210,52 @@ export const Profile = () => {
         </div>
 
       </div>
-      <div className='validation'>{validation}</div>
-      <div className='rrss'>
-        <fieldset>
-          <legend>Enlaces de interes</legend>
-          <div className='rrss-01'>
-            <label>Facebook</label>
-            <Input value={inputFacebook} onChange={(e) => setInputFacebook(e.target.value)} />
-            <label>Instagram</label>
-            <Input value={inputInstagram} onChange={(e) => setInputInstagram(e.target.value)} />
-            <label>Linkedin</label>
-            <Input value={inputLinkedin} onChange={(e) => setInputLinkedin(e.target.value)} />
-          </div>
-          <div className='rrss-02'>
-            <label>Twitter</label>
-            <Input value={inputTwitter} onChange={(e) => setInputTwitter(e.target.value)} />
-            <label>Pinterest</label>
-            <Input value={inputPinterest} onChange={(e) => setInputPinterest(e.target.value)} />
-            <label>Youtube</label>
-            <Input value={inputYoutube} onChange={(e) => setInputYoutube(e.target.value)} />
-          </div>
-          <div className='rrss-03'>
-            <label>Github</label>
-            <Input value={inputGithub} onChange={(e) => setInputGithub(e.target.value)} />
-            <label>CodePen</label>
-            <Input value={inputCodePen} onChange={(e) => setInputCodePen(e.target.value)} />
-            <label>Notion</label>
-            <Input value={inputNotion} onChange={(e) => setInputNotion(e.target.value)} />
-          </div>
-        </fieldset>
+      <div className='validate'>{validate}</div>
+
+      <div className='links'>
+        <h2>Enlaces</h2>
+        <div className='links-01'>
+          <label>Facebook</label>
+          <Input value={inputFacebook} onChange={(e) => setInputFacebook(e.target.value)} />
+          <label>Instagram</label>
+          <Input value={inputInstagram} onChange={(e) => setInputInstagram(e.target.value)} />
+          <label>Linkedin</label>
+          <Input value={inputLinkedin} onChange={(e) => setInputLinkedin(e.target.value)} />
+        </div>
+        <div className='links-02'>
+          <label>Twitter</label>
+          <Input value={inputTwitter} onChange={(e) => setInputTwitter(e.target.value)} />
+          <label>Pinterest</label>
+          <Input value={inputPinterest} onChange={(e) => setInputPinterest(e.target.value)} />
+          <label>Youtube</label>
+          <Input value={inputYoutube} onChange={(e) => setInputYoutube(e.target.value)} />
+        </div>
+        <div className='links-03'>
+          <label>Github</label>
+          <Input value={inputGithub} onChange={(e) => setInputGithub(e.target.value)} />
+          <label>CodePen</label>
+          <Input value={inputCodePen} onChange={(e) => setInputCodePen(e.target.value)} />
+          <label>Notion</label>
+          <Input value={inputNotion} onChange={(e) => setInputNotion(e.target.value)} />
+        </div>
       </div>
-      <div className='buttons'>
-        <PrimaryButton name={"Guardar"} handleClick={handleSave} />
-        <SecondaryButton name={"Salir"} />
+
+      <div className='about'>
+        <h2>Acerca de</h2>
+        <Link to="/politica-privacidad">Politica de privacidad</Link>
+        <Link to="/aviso-legal">Aviso Legal</Link>
+        <Link to="/cookies">Politica de cookies</Link>
       </div>
+
+      <div className='button-delete'>
+        <h2>Eliminar cuenta</h2>
+        <button>Eliminar cuenta</button>
+      </div>
+      <div className='button-save'>
+        <hr/>
+        <PrimaryButton name={"Guardar configuración"} handleClick={handleSave} />
+      </div>
+
     </main>
   )
 }

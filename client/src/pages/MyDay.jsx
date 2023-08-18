@@ -25,12 +25,12 @@ export const MyDay = () => {
 
   for (let i = 1; i <= itemCount; i++) {
     if (day === dayToday) {
-      listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals }} />]
+      listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
     } else {
       if (day > ultimoDiaMes.getDate()) {
         listGoals = [...listGoals, <Card classname={'days-myday-disabled'} />]
       } else {
-        listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals }} />]
+        listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
 
       }
     }
@@ -75,16 +75,12 @@ export const MyDay = () => {
       </div>
       <div className='recent-activities'>
         <p className='title-goals'><img src={triangle} /> Ultimas actividades añadidas </p>
-        {sortedDates.map((activity, index) => (
-          index <= 3 && <CardActivities dataActivity={activity} dataGoal={filteredShortGoals.concat(filteredLongGoals)} />
-        ))}
-
+        <CardActivities dataActivities={sortedDates} dataShortGoals={filteredShortGoals} dataLongGoals={filteredLongGoals} />
       </div>
       <div className='recent-panel'>
         <h2 className='title-goals'><img src={triangle} /> Panel Motivacional
           <p>Añade fotografías que te motiven para llegar a tu meta final</p></h2>
         <Panel />
-
       </div>
 
       <div className='recent-activities'>

@@ -72,6 +72,13 @@ function setupRoutes(io, gfs) {
   });
 
 
+  // Ruta para subir archivos
+  router.post('/upload-panel', upload.single('file'), (req, res) => {
+    const id = req.file.id;
+    res.json({ id });
+
+  });
+  
   router.get('/upload/:id', async (req, res) => {
     const id = req.params.id;
     try {
@@ -113,12 +120,6 @@ function setupRoutes(io, gfs) {
     }
   })
 
-  // Ruta para subir archivos
-  router.post('/upload-panel', upload.single('file'), (req, res) => {
-    const id = req.file.id;
-    res.json({ id });
-
-  });
 
   //Visualizar imagenes
   router.get('/view/:id', (req, res) => {

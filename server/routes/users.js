@@ -66,6 +66,7 @@ module.exports = function (io) {
                 surname,
                 date,
                 password: hashedPassword,
+              
             });
 
             // Guarda el usuario en la base de datos
@@ -127,9 +128,9 @@ module.exports = function (io) {
 
     router.patch('/users/:id', (req, res) => {
         const { id } = req.params;
-        const { user, name, surname, email, ref_img } = userSchema(req.body);
+        const { user, name, surname, email, ref_img, ref_panel } = userSchema(req.body);
         userSchema
-            .findByIdAndUpdate(id, { user, name, surname, email, ref_img })
+            .findByIdAndUpdate(id, { user, name, surname, email, ref_img, ref_panel })
             .then((data) => {
                 /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
                 console.log("Usuario id " + id + " ha sido actualizada.");

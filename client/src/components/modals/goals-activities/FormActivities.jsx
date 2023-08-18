@@ -7,14 +7,14 @@ export const ActivityContext = React.createContext();
 export const FormActivities = ({ index, editActivity }) => {
 
   const [filename, setFilename] = useState('');
-  
+
   //Mediante Provider pasaremos la funcion handleAddActivitiesData desde AddGoals
   //Por ello crearemos un useContext aqui
   const { handleAddActivitiesData } = useContext(ActivityContext);
 
 
   //Creamos un metodo aparte para obtener el nombre del archivo
-  const getFilename = async() => {
+  const getFilename = async () => {
     const response = await getApi(editActivity.ref_file, "file/upload")
     setFilename(response.data.filename);
   }
@@ -34,7 +34,8 @@ export const FormActivities = ({ index, editActivity }) => {
   const handleInputChange = (name, value) => {
     setActivityData((prevData) => ({
       ...prevData,
-      [name]: value
+      [name]: value,
+      ref_user: localStorage.getItem('user_id')
     }));
   };
 

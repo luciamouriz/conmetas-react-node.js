@@ -4,6 +4,7 @@ import link from "../../../assets/link.svg"
 
 export const CardActivities = ({ dataActivities, dataShortGoals, dataLongGoals }) => {
 
+    console.log(dataActivities)
     //Filtrado de los objetivos
 
     const filteredShortGoals = dataShortGoals.filter((goal) => {
@@ -31,7 +32,6 @@ export const CardActivities = ({ dataActivities, dataShortGoals, dataLongGoals }
         <div className="all-activities">
             {filteredActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
                 const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
-
                 //Añadir color de los objetivos largos a los cortos
                 let color;
                 dataLongGoals.map((goal2) => {

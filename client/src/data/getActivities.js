@@ -9,14 +9,16 @@ export const getActivities = () => {
 
     useEffect(() => {
 
-        axios.get(pathActivities).then(response => {
-            setActivities(response.data)
+        axios.get(pathActivities).then(response => {/* setGoals(response.data) */
+            const filtered = response.data.filter((goal) => {
+                return goal.ref_user === localStorage.getItem('user_id');
+            });
+            setActivities(filtered)
         });
 
         socket.on('activitiesPost', res => {
             setActivities(activity => [...activity, res]);
         });
-
 
         socket.on('activitiesPatch', updatedGoal => {
             setActivities(activity => activity.map(goal => {

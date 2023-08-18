@@ -1,12 +1,4 @@
-.user{
-    font-size: 30px;
-    margin-left: 2em;
-    span{
-        font-size: 15px;
-    }
-}
-
-.success{
+.success {
     position: absolute;
     left: 50%;
     right: 50%;
@@ -14,22 +6,31 @@
     text-align: center;
     background-color: var(--color-success);
     width: 20%;
-    
+
 }
+
+
 .profile {
-    display: flex;
-    gap: 10em;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
+    grid-row: 2;
     align-items: center;
-    margin-bottom: 4em;
-    flex-wrap: wrap;
+    justify-content: center;
+    margin: 4em 0;
+
+    h2 {
+        grid-row: 1;
+        font-weight: 400;
+        margin-bottom: 25px;
+    }
 
     input {
         width: 20em;
+        grid-row: 2;
     }
 
     input[type="password"] {
-        width: 10em;
+        width: 9em;
     }
 
     label {
@@ -39,8 +40,11 @@
     .photo {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: start;
         text-align: center;
+        margin-right: 70px;
+        grid-row: 2;
+
 
         p {
             width: 50%;
@@ -66,6 +70,7 @@
         display: flex;
         flex-direction: column;
         gap: 5px;
+        grid-row: 2;
 
 
     }
@@ -74,63 +79,114 @@
         display: flex;
         flex-direction: column;
         gap: 5px;
+        grid-row: 2;
     }
 
 
 
 }
-  
-.validation{
+
+.validate {
     text-align: center;
     margin-bottom: 4em;
-    color:var(--color-error);
+    color: var(--color-error);
     font-weight: 500;
- }
+}
 
-.rrss {
-    display: flex;
+.links {
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
+    grid-template-rows: 2;
+    align-items: center;
     justify-content: center;
+    border-radius: 3px;
 
+    h2 {
+        grid-row: 1;
+        font-weight: 400;
+        margin-bottom: 25px;
+    }
 
-    fieldset {
-        width: 40%;
-        padding: 3em;
-        border-radius: 3px;
+    input {
+        width: 20em;
+        grid-row: 2;
+    }
+
+    .links-01,
+    .links-02,
+    .links-03,
+    .links-04 {
         display: flex;
-        flex-direction: row;
-        gap: 5em;
+        flex-direction: column;
+        gap: 5px;
+        grid-row: 2;
 
-        legend {
-            font-size: 20px;
-            font-weight: 500;
-            color: var(--primary-color)
+        label {
+            margin-top: 1em;
         }
+    }
 
-        .rrss-01,
-        .rrss-02,
-        .rrss-03,
-        .rrss-04 {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
+}
 
-            label {
-                margin-top: 1em;
-            }
-        }
+.about {
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
+    align-items: center;
+    justify-content: center;
+    margin-top: 4em;
 
+    a {
+        text-decoration: none;
+        color: var(--black-color);
+        grid-column: 1;
+        margin-bottom: 20px;
+    }
 
-
-
+    h2 {
+        font-weight: 400;
+        margin-bottom: 25px;
     }
 }
 
-
-.buttons {
-    display: flex;
-    gap: 60px;
-    margin-top: 5em;
-    margin-bottom: 5em;
-    justify-content: center;
+.button-delete {
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
     align-items: center;
+    justify-content: center;
+    margin-top: 4em;
+
+    button {
+        grid-column: 1;
+        width: 188px;
+        height: 47px;
+        font-weight: 400;
+        font-size: 17px;
+        line-height: 21px;
+        text-align: center;
+        color: red;
+        border-radius: 3px;
+        border: 1px solid red;
+        cursor: pointer;
+    }
+
+    h2 {
+        font-weight: 400;
+        margin-bottom: 25px;
+    }
+}
+
+.button-save {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin: 7em 13em;
+
+    hr {
+        width: 100%;
+        color:var(--primary-color)
+    }
+
+    .primary-button {
+        width: 300px;
+    }
 }

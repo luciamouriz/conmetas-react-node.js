@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-
+    margin: 7em 0;
     img {
         position: absolute;
         top: 1%;
@@ -42,7 +42,6 @@
 }
 
 .recent-panel {
-    margin-top: 5em;
     padding: 30px;
 
     h2 {
@@ -67,6 +66,14 @@
 
     .myday-activity {
         grid-row: 2;
+    }
+
+    //Card-Activities
+    .all-activities {
+        margin: 2em 0;
+        display: flex;
+        gap: 30px;
+
     }
 
 }
