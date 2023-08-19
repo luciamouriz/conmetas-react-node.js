@@ -7,6 +7,7 @@ const crypto = require("crypto")
 const path = require('path');
 const mongoose = require('mongoose');
 const conn = require("../db/conn");
+const sharp = require('sharp');
 
 // Definir el esquema y modelo para la colección "uploads.files"
 const fileSchema = new mongoose.Schema({
@@ -74,11 +75,35 @@ function setupRoutes(io, gfs) {
 
   // Ruta para subir archivos
   router.post('/upload-panel', upload.single('file'), (req, res) => {
-    const id = req.file.id;
-    res.json({ id });
+    const originalBuffer = req.file.buffer;
 
+  // Redimensionar la imagen a baja resolución usando 'sharp'
+  sharp(originalBuffer)
+    .resize(200, 200)
+    .toBuffer((err, resizedBuffer) => {
+      if (err) {
+        console.error('Error resizing image:', err);
+        return res.status(500).json({ error: 'Error resizing image' });
+      }
+
+      const writeStream = gfs.createWriteStream({
+        filename: req.file.originalname,
+        metadata: {
+          resolution: 'low',
+        },
+      });
+
+      writeStream.on('close', file => {
+        res.json({ id: file._id });
+      });
+
+      // Escribir la imagen redimensionada en GridFS
+      writeStream.write(resizedBuffer);
+      writeStream.end();
+    });
+    
   });
-  
+
   router.get('/upload/:id', async (req, res) => {
     const id = req.params.id;
     try {
@@ -134,7 +159,7 @@ function setupRoutes(io, gfs) {
     const id = req.params.id;
     /* const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
     readstream.pipe(res); */
-  
+
     try {
       const archivo = await file.findOne({ _id: id }).exec();
 
