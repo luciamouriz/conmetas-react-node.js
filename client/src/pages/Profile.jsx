@@ -1,16 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react'
 import userPhoto from "../assets/user.svg"
+import facebook from "../assets/facebook.svg"
+import instagram from "../assets/instagram.svg"
+import linkedin from "../assets/linkedin.svg"
+import youtube from "../assets/youtube.svg"
+import codepen from "../assets/codepen.svg"
+import github from "../assets/github.svg"
+import twitter from "../assets/twitter.svg"
+import notion from "../assets/notion.svg"
+import pinterest from "../assets/pinterest.svg"
 import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
-import { SecondaryButton } from '../components/buttons/SecondaryButton';
 import { getApi } from '../data/getApi';
 import { pathUserLinks, pathUsers, urlView, user_id } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
 import { validateEmail } from '../validations';
-import { Footer } from '../components/footer/Footer';
 import { Link } from 'react-router-dom';
+import { addApi } from '../data/addApi'
 
 export const Profile = () => {
 
@@ -36,7 +44,7 @@ export const Profile = () => {
   const [validate, setValidate] = useState('');
   const [confirmation, setConfirmation] = useState(false);
   const [refImg, setRefImg] = useState('');
-
+  const [showModalDeleteUser, setShowModalDeleteUser] = useState(false);
   const inputRef = useRef(null);
 
 
@@ -53,21 +61,20 @@ export const Profile = () => {
       setInputSurname(response.data.surname)
       setInputName(response.data.name)
       setInputEmail(response.data.email)
-
-      //Obtenemos enlaces del usuario
-      getApi(response.data.ref_links, pathUserLinks).then((res) => {
-        setInputFacebook(res.data.facebook)
-        setInputInstagram(res.data.instagram)
-        setInputLinkedin(res.data.linkedin)
-        setInputPinterest(res.data.pinterest)
-        setInputNotion(res.data.notion)
-        setInputGithub(res.data.github)
-        setInputYoutube(res.data.youtube)
-        setInputTwitter(res.data.twitter)
-        setInputCodePen(res.data.codepen)
-      })
     })
 
+    //Obtenemos enlaces del usuario
+    getApi(user_id, pathUserLinks).then((response) => {
+      setInputFacebook(response.data[0].facebook)
+      setInputInstagram(response.data[0].instagram)
+      setInputLinkedin(response.data[0].linkedin)
+      setInputPinterest(response.data[0].pinterest)
+      setInputNotion(response.data[0].notion)
+      setInputGithub(response.data[0].github)
+      setInputYoutube(response.data[0].youtube)
+      setInputTwitter(response.data[0].twitter)
+      setInputCodePen(response.data[0].codepen)
+    })
 
   }, []);
 
@@ -110,6 +117,16 @@ export const Profile = () => {
     return res;
   }
 
+
+
+  const handleDeleteUser = () => {
+    deleteApi(pathUsers, localStorage.getItem("user_id"))
+    setValidate("Cuenta borrada con exito")
+    localStorage.clear();
+    location.href = "/";
+  }
+
+
   const handleSave = () => {
 
     if (userValidate()) {
@@ -125,7 +142,8 @@ export const Profile = () => {
         youtube: inputYoutube,
         github: inputGithub,
         codepen: inputCodePen,
-        notion: inputNotion
+        notion: inputNotion,
+        ref_user: localStorage.getItem("user_id")
       }
 
       const dataUser = {
@@ -135,30 +153,44 @@ export const Profile = () => {
         email: inputEmail
       }
 
-
-      if (selectedFile || refImg === "") {
-        deleteApi("file/upload", refImg)
-        axios.post('file/upload', formData).then((response) => {
-          dataUser.ref_img = response.data.id
-          updateApi(dataUser, pathUsers, user_id).then((res) => {
-            updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-            window.location.reload();
-            setConfirmation(true)
+      getApi(localStorage.getItem('user_id'), "users").then((res) => {
+        if (res.data.ref_links === "") {
+          addApi(dataLinks, pathUserLinks).then((reslinks) => {
+            updateApi({ ref_links: reslinks.data._id }, "users", localStorage.getItem('user_id'))
           })
-        });
+        } else {
+          if (selectedFile || refImg === "") {
+            deleteApi("file/upload", refImg)
+            axios.post('file/upload', formData).then((response) => {
+              dataUser.ref_img = response.data.id
+              updateApi(dataUser, pathUsers, user_id).then((res) => {
+                const dataLinks = {
+                  facebook: inputFacebook,
+                  instagram: inputInstagram,
+                  linkedin: inputLinkedin,
+                  twitter: inputTwitter,
+                  pinterest: inputPinterest,
+                  youtube: inputYoutube,
+                  github: inputGithub,
+                  codepen: inputCodePen,
+                  notion: inputNotion
+                }
+                updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+                window.location.reload();
+                setConfirmation(true)
+              })
+            })
 
+          } else {
+            updateApi(dataUser, pathUsers, user_id).then((res) => {
+              updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+              window.location.reload();
+              setConfirmation(true)
+            })
 
-      } else {
-
-        updateApi(dataUser, pathUsers, user_id).then((res) => {
-          updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-          window.location.reload();
-          setConfirmation(true)
-        })
-
-      }
-
-
+          }
+        }
+      })
 
 
       /*  }) */
@@ -178,7 +210,14 @@ export const Profile = () => {
         <span>Mi Usuario</span><br />
         {inputUser}
       </p> */}
-
+      {showModalDeleteUser && <div className='modal-delete-user'>
+        <h4>Eliminar Cuenta</h4>
+        <p>¿Estas seguro de eliminar tu cuenta? Se eliminara permanentemente</p>
+        <div className='buttons'>
+          <button onClick={handleDeleteUser}>Aceptar</button>
+          <button onClick={(e) => setShowModalDeleteUser(false)}>Cancelar</button>
+        </div>
+      </div>}
       <p className='success'>{confirmation && "Guardado"}</p>
 
       <div className='profile'>
@@ -215,27 +254,27 @@ export const Profile = () => {
       <div className='links'>
         <h2>Enlaces</h2>
         <div className='links-01'>
-          <label>Facebook</label>
+          <label><img src={facebook} /> Facebook</label>
           <Input value={inputFacebook} onChange={(e) => setInputFacebook(e.target.value)} />
-          <label>Instagram</label>
+          <label><img src={instagram} /> Instagram</label>
           <Input value={inputInstagram} onChange={(e) => setInputInstagram(e.target.value)} />
-          <label>Linkedin</label>
+          <label><img src={linkedin} /> Linkedin</label>
           <Input value={inputLinkedin} onChange={(e) => setInputLinkedin(e.target.value)} />
         </div>
         <div className='links-02'>
-          <label>Twitter</label>
+          <label><img src={twitter} /> Twitter</label>
           <Input value={inputTwitter} onChange={(e) => setInputTwitter(e.target.value)} />
-          <label>Pinterest</label>
+          <label><img src={pinterest} /> Pinterest</label>
           <Input value={inputPinterest} onChange={(e) => setInputPinterest(e.target.value)} />
-          <label>Youtube</label>
+          <label><img src={youtube} /> Youtube</label>
           <Input value={inputYoutube} onChange={(e) => setInputYoutube(e.target.value)} />
         </div>
         <div className='links-03'>
-          <label>Github</label>
+          <label><img src={github} /> Github</label>
           <Input value={inputGithub} onChange={(e) => setInputGithub(e.target.value)} />
-          <label>CodePen</label>
+          <label><img src={codepen} /> CodePen</label>
           <Input value={inputCodePen} onChange={(e) => setInputCodePen(e.target.value)} />
-          <label>Notion</label>
+          <label><img src={notion} /> Notion</label>
           <Input value={inputNotion} onChange={(e) => setInputNotion(e.target.value)} />
         </div>
       </div>
@@ -249,10 +288,10 @@ export const Profile = () => {
 
       <div className='button-delete'>
         <h2>Eliminar cuenta</h2>
-        <button>Eliminar cuenta</button>
+        <button onClick={(e) => setShowModalDeleteUser(true)}>Eliminar cuenta</button>
       </div>
       <div className='button-save'>
-        <hr/>
+        <hr />
         <PrimaryButton name={"Guardar configuración"} handleClick={handleSave} />
       </div>
 

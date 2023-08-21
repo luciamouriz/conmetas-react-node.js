@@ -28,7 +28,7 @@ module.exports = function (io) {
     router.get('/user-links/:id', (req, res) => {
         const { id } = req.params;
         userLinksSchema
-            .findById(id)
+            .find({ ref_user: id })
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });
@@ -45,6 +45,6 @@ module.exports = function (io) {
             })
             .catch((error) => res.json({ message: error }));
     });
-    
+
     return router
 }

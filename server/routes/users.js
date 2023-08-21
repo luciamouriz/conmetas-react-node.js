@@ -128,9 +128,9 @@ module.exports = function (io) {
 
     router.patch('/users/:id', (req, res) => {
         const { id } = req.params;
-        const { user, name, surname, email, ref_img, ref_panel } = userSchema(req.body);
+        const { user, name, surname, email, ref_img, ref_panel, ref_links } = userSchema(req.body);
         userSchema
-            .findByIdAndUpdate(id, { user, name, surname, email, ref_img, ref_panel })
+            .findByIdAndUpdate(id, { user, name, surname, email, ref_img, ref_panel, ref_links })
             .then((data) => {
                 /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
                 console.log("Usuario id " + id + " ha sido actualizada.");

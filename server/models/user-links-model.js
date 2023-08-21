@@ -26,7 +26,10 @@ const userLinksSchema = mongoose.Schema({
     },
     notion: {
         type: String
-    }
+    },
+    ref_user:{
+        type: String
+    },
 
 });
 

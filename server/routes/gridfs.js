@@ -3,12 +3,10 @@ const uri = process.env.ATLAS_URI;
 const { GridFsStorage } = require('multer-gridfs-storage');
 const express = require("express")
 const router = express.Router();
-const crypto = require("crypto")
-const path = require('path');
 const mongoose = require('mongoose');
 const conn = require("../db/conn");
+const { Image } = require('image-js');
 const sharp = require('sharp');
-
 // Definir el esquema y modelo para la colección "uploads.files"
 const fileSchema = new mongoose.Schema({
   title: String,
@@ -19,34 +17,10 @@ const fileSchema = new mongoose.Schema({
   metadata: Object
 }, { collection: 'uploads.files' });
 
+
+
 const file = mongoose.model('file', fileSchema);
 
-
-// Configuración de Multer con GridFS
-/* const storage = new GridFsStorage({
-  url: uri,
-  options: { useUnifiedTopology: true },
-  file: (req, file) => {
-    // this function runs every time a new file is created
-    return new Promise((resolve, reject) => {
-      // use the crypto package to generate some random hex bytes
-      crypto.randomBytes(16, (err, buf) => {
-        if (err) {
-          return reject(err);
-        }
-        // turn the random bytes into a string and add the file extention at the end of it (.png or .jpg)
-        // this way our file names will not collide if someone uploads the same file twice
-        const filename = buf.toString('hex') + path.extname(file.originalname);
-        const fileInfo = {
-          filename: filename,
-          bucketName: 'uploads',
-        };
-        // resolve these properties so they will be added to the new file document
-        resolve(fileInfo);
-      });
-    });
-  },
-}); */
 const storage = new GridFsStorage({
   url: uri,
   options: { useNewUrlParser: true, useUnifiedTopology: true },
@@ -74,34 +48,10 @@ function setupRoutes(io, gfs) {
 
 
   // Ruta para subir archivos
-  router.post('/upload-panel', upload.single('file'), (req, res) => {
-    const originalBuffer = req.file.buffer;
+  router.post('/upload-panel', upload.single('file'), async (req, res) => {
+    const id = req.file.id;
+    res.json({ id });
 
-  // Redimensionar la imagen a baja resolución usando 'sharp'
-  sharp(originalBuffer)
-    .resize(200, 200)
-    .toBuffer((err, resizedBuffer) => {
-      if (err) {
-        console.error('Error resizing image:', err);
-        return res.status(500).json({ error: 'Error resizing image' });
-      }
-
-      const writeStream = gfs.createWriteStream({
-        filename: req.file.originalname,
-        metadata: {
-          resolution: 'low',
-        },
-      });
-
-      writeStream.on('close', file => {
-        res.json({ id: file._id });
-      });
-
-      // Escribir la imagen redimensionada en GridFS
-      writeStream.write(resizedBuffer);
-      writeStream.end();
-    });
-    
   });
 
   router.get('/upload/:id', async (req, res) => {
@@ -147,10 +97,29 @@ function setupRoutes(io, gfs) {
 
 
   //Visualizar imagenes
-  router.get('/view/:id', (req, res) => {
+  router.get('/view/:id', async (req, res) => {
     const id = req.params.id;
-    const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
-    readstream.pipe(res);
+    try {
+      const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
+      const imageData = await new Promise((resolve, reject) => {
+        const chunks = [];
+        readstream.on('data', chunk => chunks.push(chunk));
+        readstream.on('end', () => resolve(Buffer.concat(chunks)));
+        readstream.on('error', error => reject(error));
+      });
+
+      // Apply compression to the image data
+      const compressedImageData = await sharp(imageData)
+        .resize({ width: 600 })
+        .jpeg({ quality: 10 })
+        .toBuffer();
+
+      res.setHeader('Content-Type', 'image/jpeg');
+      res.send(compressedImageData);
+    } catch (error) {
+      console.error('Error fetching and compressing image:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
 
   })
 

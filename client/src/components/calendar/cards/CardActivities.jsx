@@ -4,7 +4,7 @@ import link from "../../../assets/link.svg"
 
 export const CardActivities = ({ dataActivities, dataShortGoals, dataLongGoals }) => {
 
-    console.log(dataActivities)
+
     //Filtrado de los objetivos
 
     const filteredShortGoals = dataShortGoals.filter((goal) => {

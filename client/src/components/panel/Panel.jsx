@@ -16,9 +16,9 @@ export const Panel = () => {
         //Obtenemos PANEL
         getApi(localStorage.getItem('user_id'), "users").then((response) => {
             //Obtenemos Fotos del Panel
-            getApi(response.data.ref_panel, "panel-pics").then((resPanel) => {
+            response.data.ref_panel && getApi(response.data.ref_panel, "panel-pics").then((resPanel) => {
                 //recorremos array de fotos y le asignamos la URL
-                const imageUrls = resPanel.data.ref_pics.map((pics) => `${urlView}${pics}`);
+                const imageUrls = resPanel.data.ref_pics.map((pics) => pics !== null && pics != "" ? `${urlView}${pics}` : "");
                 setImages(imageUrls);
 
             })
@@ -42,23 +42,18 @@ export const Panel = () => {
         formData.append('file', file);
 
         getApi(localStorage.getItem('user_id'), "users").then((res) => {
+            axios.post('file/upload-panel', formData).then((response) => {
+                if (res.data.ref_panel === "") {
+                    addApi({ ref_pics: response.data.id, position: event.target.id }, "panel-pics").then((resPanel) => {
+                        updateApi({ ref_panel: resPanel.data._id }, "users", localStorage.getItem('user_id'))
+                    })
 
-            try {
-                const response = deleteApi("panel-pics", `${res.data.ref_panel}/${event.target.id}`)
-                return response.data
-            } catch (error) {
-                axios.post('file/upload-panel', formData).then((response) => {
-                    if (res.data.ref_panel === "") {
-                        addApi({ ref_pics: response.data.id, position: event.target.id }, "panel-pics").then((resPanel) => {
-                            console.log(resPanel.data._id)
-                            updateApi({ ref_panel: resPanel.data._id }, "users", localStorage.getItem('user_id'))
-                        })
-
-                    } else {
-                        updateApi({ ref_pics: response.data.id, position: event.target.id }, "panel-pics", res.data.ref_panel)
-                    }
-                });
-            }
+                } else {
+                    console.log("eliminar y actualizar")
+                    deleteApi("panel-pics", `${res.data.ref_panel}/${event.target.id}`)
+                    updateApi({ ref_pics: response.data.id, position: event.target.id }, "panel-pics", res.data.ref_panel)
+                }
+            });
 
         })
 
@@ -74,7 +69,7 @@ export const Panel = () => {
 
     return (
         <div className='panel'>
-            {images.map((image, index) => (
+            {Array(8).fill().map((image, index) => (
                 <div key={index} className={`box-0${index}`}>
                     <div className='title'>
                         <Input onChange={(e) => setInputTitle(e.target.value)} classname={"input-title"} />

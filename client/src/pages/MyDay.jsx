@@ -1,20 +1,33 @@
 import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
-import { months, dayToday, monthToday, yearToday } from "../generic";
+import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';
 import { getActivities } from '../data/getActivities';
 import { CardActivities } from '../components/calendar/cards/CardActivities';
 import { Panel } from '../components/panel/Panel';
+import { useEffect, useState } from 'react';
+import { getApi } from '../data/getApi';
+import platformIcons from '../platformIcons';
 
 export const MyDay = () => {
 
   const dataShortGoals = getShortGoals();
   const dataLongGoals = getLongGoals();
   const dataActivities = getActivities();
-  /* const [selectedImage, setSelectedImage] = useState('') */
+  const [imageLinks, setImageLinks] = useState([])
+
+  useEffect(() => {
+
+    getApi(localStorage.getItem("user_id"), pathUserLinks).then((response) => {
+      const newData = response.data.filter((d) => d);
+      setImageLinks(newData[0]);
+    })
+
+
+  }, []);
 
 
   const itemCount = 6;
@@ -79,12 +92,23 @@ export const MyDay = () => {
       </div>
       <div className='recent-panel'>
         <h2 className='title-goals'><img src={triangle} /> Panel Motivacional
-          <p>Añade fotografías que te motiven para llegar a tu meta final</p></h2>
+          <p>Añade fotografías que te motiven para llegar a tu meta final</p>
+        </h2>
         <Panel />
       </div>
-
       <div className='recent-activities'>
         <p className='title-goals'><img src={triangle} /> Enlaces de interes </p>
+        <div className='img-links'>
+          {/* Recorremos el objeto de imagenes [clave, valor] que esta en el archivo platformIcons.js, 
+          despues asignamos la clave en imageLinks porque van a coincidir en nombre, por eso es 
+          IMPORTANTE, añadir el nombre igual en la imagen y en bse de datos, asi se hara automaticamente si queremos añadir mas redes*/}
+          {Object.entries(platformIcons).map(([platform, icon]) => (
+            <a href={`${imageLinks[platform]}`} target="_blank">
+              <img key={platform} src={icon} alt={platform} />
+            </a>
+          ))}
+
+        </div>
       </div>
     </main>
   )

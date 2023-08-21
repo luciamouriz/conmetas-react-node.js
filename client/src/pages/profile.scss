@@ -123,6 +123,13 @@
 
         label {
             margin-top: 1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            img {
+                max-width: 10%;
+            }
         }
     }
 
@@ -183,10 +190,33 @@
 
     hr {
         width: 100%;
-        color:var(--primary-color)
+        color: var(--primary-color)
     }
 
     .primary-button {
         width: 300px;
+    }
+}
+
+.modal-delete-user {
+    position: fixed;
+    left: 40%;
+    width: 496px;
+    top: 50%;
+    background-color: var(--white-color);
+
+    h4 {
+        background-color: var(--color-error);
+        padding: 20px;
+        color: var(--white-color)
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+
+        button {
+            font-size: 16px;
+        }
     }
 }

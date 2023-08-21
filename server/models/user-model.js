@@ -29,7 +29,7 @@ const userSchema = mongoose.Schema({
     ref_panel:{
         type: String
     },
-    ref_rrss:{
+    ref_links:{
         type: String
     }
 
