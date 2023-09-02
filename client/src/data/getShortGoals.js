@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
-import { pathShortGoal } from '../generic';
-const socket = io('http://localhost:5000');
-
+import { URL, pathShortGoal } from '../generic';
+const socket = io(`${URL}`);
 
 export const getShortGoals = () => {
 

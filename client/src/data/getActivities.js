@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import axios from "../axios";
 import { io } from 'socket.io-client';
-import { pathActivities } from '../generic';
-const socket = io('http://localhost:5000');
+import { URL, pathActivities } from '../generic';
+const socket = io(`${URL}`);
+
 
 export const getActivities = () => {
     const [activities, setActivities] = useState([]);
