@@ -1,3 +1,6 @@
+export const URL="http://localhost:5000";
+/* export const URL="http://www.conmetas.es"; */
+
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const week = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 export const today = new Date()
@@ -7,8 +10,8 @@ export const monthTodayN = Number(today.getMonth()) + 1;
 export const yearToday = today.getFullYear();
 export const dateString = today.toISOString().substr(0, 10);
 export const urls = ["/", "/register", "/password", "/legal"]
-export const urlDownload = "http://localhost:5000/file/download/"
-export const urlView = "http://localhost:5000/file/view/"
+export const urlDownload = `${URL}/api/file/download/`
+export const urlView = `${URL}/api/file/view/`
 export const pathLongGoal = "long-goals";
 export const pathLongGoalUser = "long-goals/user";
 export const pathShortGoal = "short-goals";

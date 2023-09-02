@@ -26,7 +26,6 @@ export const MyDay = () => {
       setImageLinks(newData[0]);
     })
 
-
   }, []);
 
 

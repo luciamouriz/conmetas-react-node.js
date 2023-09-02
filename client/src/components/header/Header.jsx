@@ -33,7 +33,7 @@ export const Header = () => {
 
     return (
         <header>
-            <Link to='/'><img src={logo} /></Link>
+            <Link to='/'><img className="logo" src={logo} /></Link>
             {!urls.includes(location.pathname) &&
                 <div className="buttons-header">
                     <button>

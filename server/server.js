@@ -8,6 +8,7 @@ const http = require('http').createServer(app);
 const io = require('socket.io')(http, {
   cors: {
     origin: "http://localhost:5173",
+   /*  origin: "http://www.conmetas.es/", */
     methods: ["GET", "POST", "DELETE", "PATCH"]
   }
 });
@@ -31,13 +32,13 @@ app.get('/', (req, res) => {
 // Parsear el body de las peticiones POST
 app.use(cors());
 app.use(express.json())
-app.use('/', routeGoals)
-app.use('/', routesActivities)
-app.use('/', routesRRSS)
-app.use('/', routesPanel)
-app.use('/', routesPics)
-app.use('/', routesUsers)
-app.use('/file', routeGridfs)
+app.use('/api/', routeGoals)
+app.use('/api/', routesActivities)
+app.use('/api/', routesRRSS)
+app.use('/api/', routesPanel)
+app.use('/api/', routesPics)
+app.use('/api/', routesUsers)
+app.use('/api/file', routeGridfs)
 
 
 io.on('connection', (socket) => {

@@ -55,3 +55,39 @@ main {
         }
     }
 }
+
+/* Estilos para dispositivos móviles pequeños en modo apaisado (Landscape) */
+@media screen and (min-width: 576px) and (max-width: 767px) {}
+
+/* Estilos para dispositivos móviles pequeños */
+@media screen and (max-width: 575px) {
+
+    /* Ajusta los estilos para dispositivos móviles pequeños aquí */
+    body {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .logo {
+        width: 60%;
+    }
+
+}
+
+/* Estilos para tabletas y dispositivos móviles medianos */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    /* Agrega tus estilos específicos para esta resolución aquí */
+
+}
+
+/* Estilos para tabletas grandes y escritorio (Small) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    /* Agrega tus estilos específicos para esta resolución aquí */
+
+
+}
+
+/* Estilos para pantallas de escritorio (Large) */
+@media screen and (min-width: 1200px) {
+    /* Agrega tus estilos específicos para esta resolución aquí */
+}
