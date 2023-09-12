@@ -1,29 +1,26 @@
 .combobox {
-
-    width: 354px;
-    height: 37px;
+    width: 100%;
+    height: 27px;
     background-color: var(--gray-bg-textfield);
     border: 1px solid var(--gray-br-textfield);
     border-radius: 3px;
     color: var(--primary-color);
     box-shadow: 0 0 0 0 transparent;
     box-sizing: initial;
-    font-size: 16px;
-    padding-left: 12px;
-
+    font-family: var(--font-montserrat);
+    
     &:focus {
-        outline: 3px solid var(--secondary-color);
+        outline: 1px solid var(--secondary-color);
     }
 
 
 }
 
 .combobox-error {
-    outline: 3px solid red;
+    outline: 1px solid red;
 }
 
 
-.filter {
+.calendar-filter {
     margin-top: 60px;
-    margin-left: 15em;
 }

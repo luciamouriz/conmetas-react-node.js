@@ -4,7 +4,7 @@ import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link, useNavigate } from 'react-router-dom'
 import { getApi } from '../../data/getApi'
 import { useEffect, useState } from 'react'
-import { UILogin } from './UILogin'
+import { FormLogin } from './FormLogin'
 import { pathLogin, pathUserEmail, pathUsers, pathUsersUser } from '../../generic'
 import { addApi } from '../../data/addApi'
 
@@ -58,29 +58,31 @@ export const Login = () => {
         }).catch(error => {
             setValidation('Credenciales inválidas. Por favor, verifica tu usuario y contraseña.');
         });
-    
+
 
     }
 
 
     return (
-        <UILogin title="Inicio de sesión">
-            <div className='email-login'>
-                <label>Email/Usuario</label>
-                <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />
+        <FormLogin>
+            <div className='login-wrapper'>
+                <div className='email-login'>
+                    <label>Email/Usuario</label>
+                    <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />
+                </div>
+                <div className='password-login'>
+                    <label>Contraseña</label>
+                    <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
+                </div>
+                <div className='error-login'>{validation}</div>
+                <div className='buttons-login'>
+                    <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
+                    <Link to="/register">
+                        <SecondaryButton name={"Registrate"} />
+                    </Link>
+                </div>
+                <p className='recover-password'>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
             </div>
-            <div className='password-login'>
-                <label>Contraseña</label>
-                <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
-            </div>
-            <div className='error-login'>{validation}</div>
-            <div className='buttons-login'>
-                <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
-                <Link to="/register">
-                    <SecondaryButton name={"Registrate"} />
-                </Link>
-            </div>
-            <p>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
-        </UILogin>
+        </FormLogin>
     )
 }

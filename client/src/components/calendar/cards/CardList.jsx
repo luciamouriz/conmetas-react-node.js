@@ -4,7 +4,7 @@ import link from "../../../assets/link.svg";
 import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
 import { dayToday, downloadDocument, monthToday, urlDownload } from "../../../generic";
 
-export const CardList = (day, month, year, data, activeButton, miniCalendar) => {
+export const CardList = (day, month, year, data, activeButton, miniCalendar, calendarMobile) => {
     /**
      * Logica de todas las tarjetas de los dias del calendario
      */
@@ -41,7 +41,7 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
 
 
     return (
-        <div className='data' /* onMouseLeave={activeOnMouseLeave} */>
+        <div className={calendarMobile ? "mobile-data" : "data"} /* onMouseLeave={activeOnMouseLeave} */>
             {showButtonEdit && activeButton && <ButtonsEditDelete day={day} month={month} year={year} idGoal={showIdGoal} activeOnMouseLeave={activeOnMouseLeave} />}
             {data.dataLongGoals.map((goal2) => {
                 const activityTrue = filteredActivitiesLong.find((activity) => goal2._id === activity.ref_goal);
@@ -51,7 +51,8 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
 
                 return (
 
-                    year + "-" + numMonth + "-" + numDay === goal2.date ?
+                    year + "-" + numMonth + "-" + numDay === goal2.date &&
+                        calendarMobile ? <a href={`#${day}`} className="mobile-dot" style={{ backgroundColor: styleGoals(goal2) }}></a> : year + "-" + numMonth + "-" + numDay === goal2.date ?
                         <div onClick={handleShowButtonEditDelete} className='long-goals' id={goal2._id} style={{ backgroundColor: styleGoals(goal2) }}>
                             <div className='activities'>
                                 <p className='goal-final'>
@@ -73,7 +74,7 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
                                             {activity.link && <a href={activity.link} target="_blank">
                                                 <img src={link} alt={"Enlace"} />
                                             </a>}
-                                            <div>{activity.title}</div>
+                                            <p>{activity.title}</p>
                                         </div>
                                     ))
 
@@ -87,35 +88,36 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar) => 
                             const activityTrue = filteredActivitiesShort.find((activity) => goal1._id === activity.ref_goal);
 
                             return (
-                                year + "-" + numMonth + "-" + numDay === goal1.date &&
-                                goal2._id === goal1.ref_long_goals &&
-                                <div onClick={handleShowButtonEditDelete} className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
-                                    {goal1.start_time != "" && goal1.end_time != "" ?
-                                        `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
-                                    <div className='activities'>
-                                        <span>{miniCalendar ? goal1.description.substring(0, 15) + "..." : goal1.description}</span>
-                                        {miniCalendar ?
-                                            <div className={`activity`}>
-                                                {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
-                                                {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />}
-                                            </div> :
-                                            filteredActivitiesShort.map((activity) => (
-                                                goal1._id === activity.ref_goal &&
-                                                <div className='activity'>
-                                                    <button onClick={(e) => downloadDocument(activity.ref_file)}>
-                                                        <img src={download} alt={"Descarga"} />
-                                                    </button>
-                                                    {activity.link && <a href={activity.link} target="_blank">
-                                                        <img src={link} alt={"Enlace"} />
-                                                    </a>}
-                                                    <div>{activity.title}</div>
-                                                </div>
-                                            ))
+                                year + "-" + numMonth + "-" + numDay === goal1.date && goal2._id === goal1.ref_long_goals && calendarMobile
+                                    ? <a href={`#${day}`} className="mobile-dot" style={{ backgroundColor: styleGoals(goal2) }}></a> :
+                                    year + "-" + numMonth + "-" + numDay === goal1.date && goal2._id === goal1.ref_long_goals &&
+                                    <div onClick={handleShowButtonEditDelete} className="short-goals" id={goal1._id} style={{ backgroundColor: styleGoals(goal2) }}>
+                                        {goal1.start_time != "" && goal1.end_time != "" ?
+                                            `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
+                                        <div className='activities'>
+                                            <span>{miniCalendar ? goal1.description.substring(0, 15) + "..." : goal1.description}</span>
+                                            {miniCalendar ?
+                                                <div className={`activity`}>
+                                                    {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
+                                                    {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />}
+                                                </div> :
+                                                filteredActivitiesShort.map((activity) => (
+                                                    goal1._id === activity.ref_goal &&
+                                                    <div className='activity'>
+                                                        <button onClick={(e) => downloadDocument(activity.ref_file)}>
+                                                            <img src={download} alt={"Descarga"} />
+                                                        </button>
+                                                        {activity.link && <a href={activity.link} target="_blank">
+                                                            <img src={link} alt={"Enlace"} />
+                                                        </a>}
+                                                        <p>{activity.title}</p>
+                                                    </div>
+                                                ))
 
-                                        }
+                                            }
 
+                                        </div>
                                     </div>
-                                </div>
 
 
                             )

@@ -1,40 +1,52 @@
 @use "../../../styles/config.scss" as conf;
 
+.mobile-day {
+    a {
+        color: var(--black-color)
+    }
+}
 
 .card-day {
     position: relative;
     width: 100%;
     height: 210px;
     background: var(--white-color);
-    border: 0.5px solid #9D9D9D;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.14);
-    border-radius: 5px;
-
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius-medium);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-
+    border: var(--border-box);
+    
     .data {
         position: relative;
         width: 100%;
-        height: 100px;
+        height: 70px;
         display: flex;
         flex-direction: column;
         justify-content: start;
         margin-left: 10px;
         margin-right: 10px;
         margin-top: -4px;
-        font-size: 14px;
         text-align: start;
         gap: 7px;
         overflow: hidden;
-
+        
+        
         .long-goals {
             display: flex;
             flex-direction: column;
             padding: 10px;
             gap: 30px;
             border: transparent solid 3px;
+            border-radius: var(--border-radius-small);
+            .goal-final {
+                font-size: 0.8rem;
+
+                p {
+                    font-size: 0.8rem;
+                }
+            }
 
             img {
                 width: 20%;
@@ -51,6 +63,7 @@
                 display: flex;
                 justify-content: space-between;
                 flex-wrap: nowrap;
+                border-radius: var(--border-radius-small);
                 .activity {
                     img {
                         width: 20px;
@@ -65,9 +78,11 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding: 4px 10px 4px 10px;
+            padding: 3px 8px 3px 10px;
             border: transparent solid 3px;
-
+            font-size: 0.8rem;
+            border-radius: var(--border-radius-small);
+            
             span {
                 font-weight: 500;
             }
@@ -79,6 +94,7 @@
                 display: flex;
                 justify-content: space-between;
                 flex-wrap: nowrap;
+                border-radius: var(--border-radius-small);
                 .activity {
                     img {
                         width: 20px;
@@ -92,8 +108,11 @@
     }
 
     .num-day {
-        font-size: 27px;
+        font-size: 1.4rem;
         margin: 15px;
+        a {
+            color: var(--black-color)
+        }
     }
 
 
@@ -104,13 +123,14 @@
 //Card activa, es decir el dia de hoy
 .card-day.active {
     background-color: var(--primary-color-light);
-    border: 3px solid var(--primary-color);
+    border: 1px solid var(--primary-color);
+  
 }
 
 //Card desactivadas, ya han pasado esos dias
 .card-day.disabled {
     background: var(--gray-light);
-    border: 0.5px solid #9D9D9D;
+    border: var(--border-box);
 
     .num-day {
         color: var(--gray-dark);
@@ -141,13 +161,13 @@
     width: 100%;
     height: 210px;
     background: var(--primary-color-light);
-    border: 0.5px solid #9D9D9D;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.14);
-    border-radius: 5px;
+    box-shadow: var(--shadow);
+    border: var(--border-box);
+    border-radius: var(--border-radius-medium);
 
     .num-day {
-        font-size: 27px;
         margin: 15px;
+        font-size: 1.4rem;
         color: var(--gray-dark);
     }
 }
@@ -157,17 +177,16 @@
 .card-rectangle {
     position: relative;
     margin-top: 20px;
-    width: 1147px;
-    min-height: 118px;
+    width: 100%;
+    min-height: 70%;
     max-height: 100%;
-    border-radius: 5px;
-    border: 0.5px solid #9D9D9D;
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--shadow);
     display: flex;
     justify-content: space-between;
     align-items: start;
 
     .data {
-
         display: flex;
         width: 80%;
         display: flex;
@@ -175,16 +194,17 @@
         justify-content: start;
         margin-top: 20px;
         margin-bottom: 20px;
-        font-size: 14px;
         text-align: start;
         gap: 7px;
 
         .long-goals {
             display: flex;
             flex-direction: column;
-            padding: 10px 10px 10px 10px;
+            padding: 4px;
             gap: 30px;
             border: transparent solid 3px;
+            margin-left: 5px;
+            border-radius: var(--border-radius-small);
 
             img {
                 width: 4%;
@@ -192,6 +212,10 @@
 
             span {
                 font-weight: 500;
+            }
+
+            p {
+                font-size: 0.8rem;
             }
 
             cursor: pointer;
@@ -204,7 +228,8 @@
                 align-items: center;
                 gap: 10px;
                 margin-bottom: 10px;
-
+                font-size: 0.8rem;
+                border-radius: var(--border-radius-small);
                 img {
                     width: 3%;
                 }
@@ -214,21 +239,20 @@
                 display: flex;
                 flex-direction: column;
                 gap: 10px;
-
+                
                 .activity {
                     display: flex;
                     align-items: center;
                     gap: 10px;
-                    border: solid 1px var(--primary-color);
                     background-color: var(--white-color);
-
+                    border-radius: var(--border-radius-small);
 
                     button {
                         cursor: pointer;
                         padding: 6px 4px;
 
                         img {
-                            width: 75%;
+                            width: 55%;
                         }
 
                         &:hover {
@@ -267,9 +291,11 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding: 4px 10px 4px 10px;
+            padding: 4px;
             border: transparent solid 3px;
-
+            font-size: 0.8rem;
+            margin-left: 5px;
+            border-radius: var(--border-radius-small);
             span {
                 font-weight: 500;
             }
@@ -282,21 +308,23 @@
                 flex-direction: column;
                 gap: 10px;
 
-
                 .activity {
                     display: flex;
                     align-items: center;
                     gap: 10px;
                     border: solid 1px var(--primary-color);
                     background-color: var(--white-color);
-
+                    border-radius: var(--border-radius-small);
+                    p {
+                        font-size: 0.2rem;
+                    }
 
                     button {
                         cursor: pointer;
                         padding: 6px 4px;
 
                         img {
-                            width: 75%;
+                            width: 65%;
                         }
 
                         &:hover {
@@ -313,7 +341,7 @@
                         padding: 7.9px 5px;
 
                         img {
-                            width: 85%;
+                            width: 65%;
                         }
 
                         &:hover {
@@ -332,39 +360,38 @@
         }
     }
 
-    .day {
-        width: 8%;
-        min-height: 112px;
-        border-right: 0.5px solid #9D9D9D;
-        border-bottom: 0.5px solid #9D9D9D;
+    .card-rectangle-day {
+        width: 100px;
+        min-height: 100px;
         border-radius: 0 0 4px 0;
         background-color: var(--secondary-color-light);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 10px;
 
-        .num-day {
-            font-size: 30px;
+        .card-rectangle-week {
+            font-size: 0.7rem;
         }
+
     }
 }
 
 .card-rectangle.activated {
     background-color: var(--primary-color-light);
-    border: 3px solid var(--primary-color);
+    border: 1px solid var(--primary-color);
 }
 
 .card-rectangle.disabled {
     background-color: var(--gray-light);
+    border: var(--border-box);
 
     .data {
         .long-goals {
             cursor: default;
 
             &:hover {
-                border: 3px transparent solid;
+                border: 1px transparent solid;
             }
         }
 
@@ -372,7 +399,7 @@
             cursor: default;
 
             &:hover {
-                border: 3px transparent solid;
+                border: 1px transparent solid;
             }
         }
     }

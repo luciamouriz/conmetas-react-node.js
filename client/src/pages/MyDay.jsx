@@ -1,16 +1,19 @@
 import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import spring from "../assets/flowers.svg";
-import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks } from "../generic";
+import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks, user_id } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';
 import { getActivities } from '../data/getActivities';
-import { CardActivities } from '../components/calendar/cards/CardActivities';
+import { CardActivity } from '../components/calendar/cards/CardActivity';
 import { Panel } from '../components/panel/Panel';
 import { useEffect, useState } from 'react';
 import { getApi } from '../data/getApi';
 import platformIcons from '../platformIcons';
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 export const MyDay = () => {
 
@@ -37,12 +40,12 @@ export const MyDay = () => {
 
   for (let i = 1; i <= itemCount; i++) {
     if (day === dayToday) {
-      listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
+      listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'myday-days active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
     } else {
       if (day > ultimoDiaMes.getDate()) {
-        listGoals = [...listGoals, <Card classname={'days-myday-disabled'} />]
+        listGoals = [...listGoals, <Card classname={'myday-days-disabled'} />]
       } else {
-        listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'days-myday'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
+        listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'myday-days'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
 
       }
     }
@@ -71,32 +74,91 @@ export const MyDay = () => {
       return activity.ref_goal == goal._id
     })
   })
+  //Filtrado de los objetivos
+
+  const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
+    return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+  });
+
+  const filteredLongGoalsActivities = dataLongGoals.filter((goal) => {
+    return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+  });
+
+  const goalsMix = filteredShortGoalsActivities.concat(filteredLongGoalsActivities)
+
+  const filteredActivitiesActivities = dataActivities.filter((activity) => {
+    return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+  });
+
+  let settings = {
+    dots: false,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 1.2,
+    slidesToScroll: 1,
+    accessibility: true,
+    draggable: true,
+    touchMove: true,
+    swipeToSlide: true,
+  };
+
+  let settings2 = {
+    dots: false,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 1.7,
+    slidesToScroll: 1,
+    accessibility: true,
+    draggable: true,
+    touchMove: true,
+    swipeToSlide: true,
+  };
 
 
 
   return (
     <main>
-      <div className='date-today'>
-        <p className='today'>HOY ES</p>
-        <p className='date'>{dayToday} {months[monthToday]} {yearToday}</p><img src={spring} />
+      <div className='myday-date-today'>
+        <h2 className='today'>HOY ES</h2>
+        <h1>{dayToday} {months[monthToday]} {yearToday}</h1>
         <p className='phrase'>Céntrate hacia donde quieres ir, no en lo que temes</p>
       </div>
-      <div className='recent-goals'>
-        <p className='title-goals'><img src={triangle} />  Proximos Objetivos </p>
-        {listGoals}
+      <div className='myday-grid-blue'>
+        <h3 className='title'><img src={triangle} className='icon-triangle' />  Proximos Objetivos </h3>
+        <Slider {...settings2}>
+          {listGoals.map((day) => (
+            <>{day}</>
+          ))}
+        </Slider>
       </div>
-      <div className='recent-activities'>
-        <p className='title-goals'><img src={triangle} /> Ultimas actividades añadidas </p>
-        <CardActivities dataActivities={sortedDates} dataShortGoals={filteredShortGoals} dataLongGoals={filteredLongGoals} />
+      <div className='myday-activity'>
+        <h3 className='title'><img src={triangle} className='icon-triangle' /> Ultimas actividades añadidas </h3>
+        <Slider {...settings}>
+          {/** Primera coincidencia de 1 actividad por meta para que salgan todas las actividades de esa meta
+            * Entonces al encontrar la primera se devuelve y asi, solo 1 por 1.*/ }
+          {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
+            const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
+            //Añadir color de los objetivos largos a los cortos
+            let color;
+            dataLongGoals.map((goal2) => {
+              if (goal2._id === goal.ref_long_goals) {
+                color = goal2.color
+              } else {
+                color = goal.color
+              }
+            })
+            return (<CardActivity goal={goal} activity={activity} color={color} />)
+          })}
+        </Slider>
       </div>
-      <div className='recent-panel'>
-        <h2 className='title-goals'><img src={triangle} /> Panel Motivacional
+      <div className='myday-panel'>
+        <h3 className='title'><img src={triangle} className='icon-triangle' /> Panel Motivacional
           <p>Añade fotografías que te motiven para llegar a tu meta final</p>
-        </h2>
+        </h3>
         <Panel />
       </div>
-      <div className='recent-activities'>
-        <p className='title-goals'><img src={triangle} /> Enlaces de interes </p>
+      <div className='myday-links'>
+        <h3 className='title'><img src={triangle} className='icon-triangle' /> Enlaces de interes </h3>
         <div className='img-links'>
           {/* Recorremos el objeto de imagenes [clave, valor] que esta en el archivo platformIcons.js, 
           despues asignamos la clave en imageLinks porque van a coincidir en nombre, por eso es 
@@ -109,6 +171,7 @@ export const MyDay = () => {
 
         </div>
       </div>
+
     </main>
   )
 }

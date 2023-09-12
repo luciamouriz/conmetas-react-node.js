@@ -1,80 +1,76 @@
 .percentages-goals {
     display: flex;
-    flex-flow: row nowrap;
     align-items: center;
     justify-content: center;
-    margin-top: 4em;
-}
-
-.goals-title {
-    display: flex;
-    justify-content: space-between;
-    margin: 8em 32em 1em 2em;
-
-    span {
-        font-weight: 300;
-        font-size: 20px;
-        color: var(--primary-color);
-    }
-
-    .short-goals {
-        display: flex;
-        gap: 20px;
-    }
-}
-
-.all-goals {
-    display: flex;
     flex-wrap: wrap;
+    gap: 30px;
+}
+
+
+
+.goals-bg-blue {
     padding: 30px;
+    margin-top: 50px;
+    background-color: var(--secondary-color-light);
 
-    .line {
-        flex-basis: 100%;
-        margin-top: 30px;
-    }
+    .goals-title {
+        display: flex;
+        margin-top: 70px;
+        margin-bottom: 30px;
+        gap: 100px;
+        align-items: flex-start;
 
-    .line-goals {
-        width: 3%;
-        height: 0.1px;
-        align-self: center;
-    }
-
-    .goals-long-goals {
-        outline: 6px solid var(--primary-color-transparent)
-    }
-
-    .goals-long-goals,
-    .goals-short-goals {
-        width: 15%;
-        text-align: center;
-        margin: 20px 0 20px 0;
-
-
-        .date {
-            border: 0.5px solid #939393;
-            padding: 19px;
-            font-size: 20px;
+        span {
+            font-weight: 300;
+            color: var(--primary-color);
         }
 
-        .description {
-            border: 0.5px solid #939393;
-            border-top: 0;
-            padding: 20px;
-            font-weight: 500;
+    }
+
+    .all-goals {
+        display: flex;
+        flex-wrap: wrap;
+
+        .line {
+            flex-basis: 100%;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            opacity: 0.3;
         }
 
-        .date-short {
-            border: 0.5px solid #939393;
-            padding: 19px;
-            font-size: 20px;
+        .line-goals {
+            width: 50px;
+            height: 0.1px;
+            align-self: center;
+            flex-wrap: nowrap;
         }
 
-        .description-short {
-            border: 0.5px solid #939393;
-            border-bottom: 0;
-            padding: 20px;
-            font-weight: 500;
+        .goals-long-goals {
+            outline: 3px solid var(--primary-color-transparent)
+        }
+
+        .goals-long-goals,
+        .goals-short-goals {
+            min-width: 150px;
+            text-align: center;
+            margin: 10px 0;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius-medium);
+
+            .date,
+            .date-short {
+                padding: 16px 3px;
+                font-size: 0.8rem;
+            }
+
+            .description,
+            .description-short {
+                padding: 18px;
+                font-weight: 500;
+                font-size: 0.8rem;
+            }
+
+
         }
     }
 }
-

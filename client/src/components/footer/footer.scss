@@ -1,15 +1,25 @@
-.footer-legal {
-    display: flex;
-    gap: 15px;
-    margin-top: 15em;
-    font-size: 13px;
-   
-    a {
-        text-decoration: none;
-        color: var(--black-color)
-    }
-}
+footer {
+    background-color: var(--primary-color);
+    padding: 20px;
+    margin-top: 10rem;
+    color: var(--white-color);
+    min-height: 330px;
 
-.footer-copy {
-    font-size: 13px;
+    .footer-legal {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-bottom: 40px;
+        margin-top: 30px;
+        justify-content: center;
+
+        a {
+            text-decoration: none;
+            color: var(--white-color);
+        }
+    }
+
+    .footer-copy {
+        text-align: center;
+    }
 }

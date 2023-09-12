@@ -1,4 +1,4 @@
-import { CardActivities } from "../components/calendar/cards/CardActivities"
+import { CardActivity } from "../components/calendar/cards/CardActivity"
 import { getActivities } from "../data/getActivities"
 import { getLongGoals } from "../data/getLongGoals"
 import { getShortGoals } from "../data/getShortGoals"
@@ -50,7 +50,7 @@ export const Activities = () => {
         if (comboboxLongGoals !== "0" && comboboxLongGoals !== "") {
             setFilterAllShortGoals(filteredShortGoals)
             setFilterAllLongGoals(filteredLongGoals)
-            
+
         } else {
             setFilterAllShortGoals(dataShortGoals)
             setFilterAllLongGoals(dataLongGoals)
@@ -61,30 +61,59 @@ export const Activities = () => {
     }, [comboboxShortGoals, comboboxLongGoals, inputDate, inputSearch, dataLongGoals, dataShortGoals])
 
 
+    const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
+        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+    });
+
+    const filteredLongGoalsActivities = dataLongGoals.filter((goal) => {
+        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+    });
+
+    const goalsMix = filteredShortGoalsActivities.concat(filteredLongGoalsActivities)
+
+    const filteredActivitiesActivities = dataActivities.filter((activity) => {
+        return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+    });
 
     return (
         <main>
-            <p className='title'><img src={triangle} /> Todas las actividades</p>
-            <div className="filter">
-                <div className="filter-search">
-                    <label>Buscar</label>
-                    <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
-                    <img src={imgSearch} />
+            <div className="page-activities">
+                <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas las actividades</h3>
+                <div className="filter-flex">
+                    <div className="filter-search">
+                        <label>Buscar</label>
+                        <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
+                        <img src={imgSearch} />
+                    </div>
+                    <div>
+                        <label>Fecha</label>
+                        <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
+                    </div>
+                    <div>
+                        <label>Objetivo a largo plazo</label>
+                        <Combobox name={"Seleccionar Obj a largo plazo"} data={selectFilteredLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
+                    </div>
+                    <div>
+                        <label>Objetivo a corto plazo</label>
+                        <Combobox name={"Seleccionar Obj a corto plazo"} data={selectFilteredShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                    </div>
                 </div>
-                <div>
-                    <label>Fecha</label>
-                    <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
-                </div>
-                <div>
-                    <label>Objetivo a largo plazo</label>
-                    <Combobox name={"Seleccionar Obj a largo plazo"} data={selectFilteredLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
-                </div>
-                <div>
-                    <label>Objetivo a corto plazo</label>
-                    <Combobox name={"Seleccionar Obj a corto plazo"} data={selectFilteredShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                <div className="all-activities">
+                    {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
+                        const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
+                        //Añadir color de los objetivos largos a los cortos
+                        let color;
+                        dataLongGoals.map((goal2) => {
+                            if (goal2._id === goal.ref_long_goals) {
+                                color = goal2.color
+                            } else {
+                                color = goal.color
+                            }
+                        })
+                        return (<CardActivity goal={goal} activity={activity} color={color} />)
+                    })}
                 </div>
             </div>
-            <CardActivities dataActivities={dataActivities} dataShortGoals={filterAllShortGoals} dataLongGoals={filterAllLongGoals} />
         </main>
     )
 }

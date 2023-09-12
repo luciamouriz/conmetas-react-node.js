@@ -1,90 +1,89 @@
 @use "../styles/config.scss" as conf;
 
 
-.uidate-wrapper {
+.calendar {
     position: relative;
-    padding: 30px;
+    padding: 0 20px;
 
-    .week-calendar {
+    .name-week {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
         text-align: center;
         text-transform: uppercase;
         margin-bottom: 30px;
-        font-weight: 500;
     }
 
 
-
-    .title-calendar {
-        font-size: 20px;
+    .title-h3 {
         font-family: var(--font-montserratAlter);
+        padding: 10px;
 
         button {
-            font-size: 25px;
+            font-size: 1rem;
             text-transform: uppercase;
             background-color: var(--primary-color);
             color: var(--white-color);
+            font-family: var(--font-montserrat);
             font-style: normal;
             padding: 10px;
-            border-radius: 5px;
+            border-radius: var(--border-radius-small);
             margin-left: 10px;
-            margin-bottom: 50px;
+            margin-bottom: 30px;
             border: 1px solid;
             cursor: pointer;
 
-            @include conf.hover-button;
+            /* @include conf.hover-button; */
+            &:active {
+                background-color: var(--white-color);
+                color: var(--primary-color);
+            }
         }
     }
 
 
-    .modal-date {
+    .modal-mini-calendar {
         position: absolute;
-        top: 100px;
+        top: 80px;
         left: 10%;
         background-color: var(--white-color);
         box-shadow: var(--shadow);
-        padding: 30px;
         display: flex;
         flex-direction: column;
         gap: 20px;
+        padding: 10px;
         z-index: 300;
 
+        p {
+            font-size: 0.8rem;
+        }
 
         .button-close {
             align-self: flex-end;
-            font-size: 20px;
-            margin-right: 6px;
             font-weight: 500;
-            border: 1px solid var(--primary-color);
-            padding: 1px 6px 1px 6px;
-            border-radius: 3px;
+            font-size: 1.3rem;
+            padding: 1px 4px;
             color: var(--primary-color);
             cursor: pointer;
             @include conf.hover-button;
         }
 
-        .buttons-months {
+        .buttons {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 10px;
 
-            .active{
+            .active {
                 background-color: var(--primary-color-light);
-                border: var(--primary-color) 1px solid;
                 color: var(--primary-color);
             }
 
             button {
-                padding: 15px 5px;
+                padding: 8px 3px;
                 background-color: var(--primary-color);
                 color: var(--white-color);
-                font-size: 16px;
-                border-radius: 3px;
-                border: 1px solid;
+                border-radius: var(--border-radius-small);
                 text-transform: uppercase;
                 cursor: pointer;
-
                 @include conf.hover-button;
             }
 

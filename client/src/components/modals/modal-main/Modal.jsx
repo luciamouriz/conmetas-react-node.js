@@ -19,14 +19,14 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
     return (
         <>
             {show &&
-                ReactDOM.createPortal(<div className="bg-block-main">
+                ReactDOM.createPortal(<div className="main-bg-block">
                     <div className="modal-wrapper">
-                        <div className='modal-header'>
+                        <div className='header'>
                             {editOrCreate === "CREATE" ?
                                 <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div> :
                                 <div className="icon-edit"><img src={iconedit} alt="Add" /><p>Editar</p></div>}
                             <p>{day} {months[month]} {year}</p>
-                            <button className="close-modal-add" onClick={close}>X</button>
+                            <button className="button-close" onClick={close}>✕</button>
                         </div>
                         {children}
                     </div>

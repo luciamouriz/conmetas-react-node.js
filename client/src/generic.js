@@ -3,6 +3,7 @@ export const URL="http://localhost:5000";
 
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const week = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
+export const weekMobile = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vier', 'Sáb']
 export const today = new Date()
 export const dayToday = today.getDate();
 export const monthToday = today.getMonth();
@@ -43,7 +44,7 @@ export const downloadDocument = async (id) => {
 
 export const yearsDate = () => {
     const years = []
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
         years[i] = 2023 + i
     }
     return years;

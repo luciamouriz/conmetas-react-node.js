@@ -1,7 +1,7 @@
 @use "../../../styles/config.scss" as conf;
 
-.modal-wrapper.height{
-    height: 920px;
+.modal-wrapper.height {
+    height: 80%;
 }
 
 .modal-wrapper {
@@ -9,14 +9,14 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 596px;
-    height: 558px;
+    width: 90%;
+    height: 500px;
     z-index: 300;
     background-color: var(--white-color);
     box-shadow: var(--shadow);
     overflow-y: auto;
-    
-    .modal-header {
+
+    .header {
         background-color: var(--primary-color);
         display: flex;
         flex-direction: row;
@@ -29,41 +29,38 @@
         p {
             justify-content: center;
             font-family: var(--font-montserratAlter);
-            font-size: 20px;
             color: var(--white-color);
         }
 
-        .close-modal-add {
-            margin-right: 6px;
+        .button-close {
             font-weight: 700;
-            border: 1px solid white;
-            padding: 1px 6px 1px 6px;
-            border-radius: 3px;
-            background-color: var(--white-color);
-            color: var(--primary-color);
+            font-size: 1.2rem;
+            padding: 2px 6px;
+            color: var(--white-color);
             @include conf.hover-button;
         }
 
-        .icon-add, .icon-edit {
+        .icon-add,
+        .icon-edit {
             display: flex;
-            gap: 20px;
+            gap: 10px;
+            font-size: 1.5rem;
         }
 
         button {
             color: var(--white-color);
-            font-size: 20px;
             margin-left: 10%;
             cursor: pointer;
         }
     }
 }
 
-.bg-block-main {
+.main-bg-block {
     position: absolute;
     width: 100%;
     top: -1.3%;
     left: 0%;
     bottom: 0%;
     z-index: 30;
-    background-color:rgba(167, 75, 229, 0.131)
+    background-color: rgba(167, 75, 229, 0.131)
 }

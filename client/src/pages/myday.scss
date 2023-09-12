@@ -1,52 +1,37 @@
-.date-today {
+.myday-date-today {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    position: relative;
-    margin: 7em 0;
-    img {
+    margin: 3em 0;
+    /*  img {
         position: absolute;
         top: 1%;
         left: 59%;
-    }
+    } */
 
     .today {
         color: var(--secondary-color);
         font-weight: 500;
-        font-size: 35px;
-        margin-right: 11em;
-    }
-
-    .date {
-        text-transform: uppercase;
-        font-weight: 400;
-        font-size: 50px;
-        line-height: 61px;
+        margin-right: 10rem;
     }
 
     .phrase {
-        margin-top: 30px;
+        margin-top: 2rem;
         font-style: italic;
         font-weight: 300;
-        font-size: 22px;
+        text-align: center;
     }
 }
 
-.title-goals {
-    font-weight: 400;
-    font-size: 28px;
-    font-family: var(--font-montserratAlter);
-    margin-bottom: 30px;
-    grid-column: 1/5;
-}
 
-.recent-panel {
-    padding: 30px;
 
-    h2 {
+.myday-panel {
+    padding: 20px;
+
+    h3 {
         p {
-            font-size: 15px;
+            font-size: 0.8rem;
             margin-top: 10px;
             color: var(--gray-dark);
         }
@@ -54,75 +39,57 @@
 
 }
 
+.myday-links {
+    padding: 20px;
+
+    .img-links {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+
+        img {
+            width: 3rem;
+        }
 
 
-.img-links{
-    display: flex;
-    gap:20px;
+    }
 }
 
 
-.recent-activities {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: 2fr;
-    margin-top: 5em;
-    padding: 30px;
-
-    .myday-activity {
-        grid-row: 2;
-    }
-
-    //Card-Activities
-    .all-activities {
-        margin: 2em 0;
-        display: flex;
-        gap: 30px;
-
-    }
-
+.slick-track {
+    width: 100% !important;
 }
 
-.recent-goals {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: 2fr;
-    padding: 30px;
-    margin-top: 5em;
+
+.myday-activity {
+    padding: 20px;
+    margin-top: 22px;
+
+    .slick-list {
+        height: 380px;
+    }
+}
+
+.myday-grid-blue {
+    padding: 13px 20px;
+    padding-bottom: 40px;
     background-color: var(--secondary-color-light);
 
-
-    .days-myday-disabled {
-        width: 250px;
-        height: 250px;
+    .myday-days-disabled {
+        width: 90%;
+        height: 170px;
+        display: flex;
         justify-content: start;
         align-items: center;
-        grid-row: 2;
-        font-size: 17px;
         background-color: var(--gray-light);
     }
 
-
-    .days-myday {
-        width: 250px;
-        height: 250px;
+    .myday-days {
+        width: 194px;
+        height: 170px;
+        display: flex;
         justify-content: start;
         align-items: center;
-        grid-row: 2;
-        font-size: 17px;
-
-        .week {
-            font-size: 20px;
-        }
-
-        p,
-        span {
-            font-size: 16px;
-        }
-
-        .num-day {
-            font-size: 35px;
-        }
 
         .data {
             .long-goals {

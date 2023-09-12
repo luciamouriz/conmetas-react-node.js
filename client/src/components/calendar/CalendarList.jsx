@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CardRectangle } from "./cards/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
 import { CardDay } from "./cards/CardDay";
-import { dayToday, monthToday, yearToday, week } from "../../generic";
+import { dayToday, monthToday, yearToday, week, weekMobile } from "../../generic";
 import { getLongGoals } from "../../data/getLongGoals";
 import { getShortGoals } from "../../data/getShortGoals";
 import { getActivities } from "../../data/getActivities";
 
-export const CalendarList = ({ selectMonth, selectYear }) => {
+export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
 
 
     const dataLongGoals = getLongGoals();
@@ -16,6 +16,7 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
     const [valueFilter, setValueFilter] = useState(0)
     const [showDiv, setShowDiv] = useState(false);
     let days = [];
+    
 
     useEffect(() => {
 
@@ -66,18 +67,18 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
 
     const dayWeek = (day) => {
         const dayW = new Date(selectYear, selectMonth, day);
-        return week[dayW.getDay()];
+        return calendarMobile ? weekMobile[dayW.getDay()] : week[dayW.getDay()];
     }
 
 
     const handleChange = event => {
         setValueFilter(event.currentTarget.value)
     }
-
+  
 
     return (
         <React.Fragment>
-            <div className="calendar-wrapper" id={"wrapper"}>
+            <div className={calendarMobile ? "calendar-mobile" : "calendar-mini"} id={"wrapper"}>
                 {days.map((day) => {
                     //Dias que corresponden al mes. Mes del array con mes seleccionado
                     if (day.month === selectMonth) {
@@ -86,26 +87,32 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
 
                         if (day.day < dayToday && selectMonth === monthToday && selectYear === yearToday || selectMonth < monthToday && selectYear === yearToday) {
                             return (
-                                <CardDay day={day.day} month={selectMonth} year={selectYear} classname={"disabled"} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
+
+                                <CardDay calendarMobile={calendarMobile} day={day.day} month={selectMonth} year={selectYear} classname={"disabled"} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
                             )
                         } else {
                             //Dia Actual
                             if (day.day === dayToday && selectMonth === monthToday && selectYear === yearToday) {
                                 return (
-                                    <CardDay day={day.day} month={selectMonth} year={selectYear} classname={"active"} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
+                                    <CardDay calendarMobile={calendarMobile} day={day.day} month={selectMonth} year={selectYear} classname={"active"} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
                                 )
                             } else {
                                 return (
-                                    <CardDay day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
+                                    <CardDay calendarMobile={calendarMobile} day={day.day} month={selectMonth} year={selectYear} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />
                                 )
                             }
                         }
 
                     } else {
-                        //OFF los dias que no entran en el mes
-                        return (<div className="card-day-off">
-                            <div className="num-day">{day.day}</div>
-                        </div>)
+
+                        if (calendarMobile) {
+                            return (<div className="mobile-day-off">{day.day}</div>)
+                        } else {
+                            //OFF los dias que no entran en el mes
+                            return (<div className="card-day-off">
+                                <div className="num-day">{day.day}</div>
+                            </div>)
+                        }
                     }
 
                 }
@@ -157,7 +164,7 @@ export const CalendarList = ({ selectMonth, selectYear }) => {
                 }
                 )}
             </div>
-            {showDiv && <div className="up-arrow">
+            {showDiv && <div className="calendar-arrow">
                 <a href="#up">&#x2b9d;</a>
             </div>}
         </React.Fragment>

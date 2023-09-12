@@ -1,13 +1,12 @@
-.percentage-circle {
+.circle {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    width: 25%;
+    align-items: center;
 
     .circle-svg {
         margin-bottom: 30px;
-        max-width: 50%;
+        width: 50%;
 
         .circle-bg {
             fill: none;
@@ -15,7 +14,7 @@
             stroke-width: 3;
         }
 
-        .circle {
+        .circle-percentage {
             fill: none;
             stroke-width: 2.5;
             stroke-linecap: round;
@@ -24,26 +23,26 @@
         }
 
         .percentage {
-            font-size: 0.4em;
             font-weight: 500;
             text-anchor: middle;
+            font-size: 0.4rem;
         }
 
         .percentage-goals {
-            font-size: 2.2px;
             text-anchor: middle;
             fill: var(--gray-dark);
+            font-size: 0.2rem;
         }
 
 
     }
-
-    .title-percentage {
-        font-size: 20px;
-        font-weight: 500;
-    }
-
 }
+
+.title-percentage {
+    font-weight: 500;
+}
+
+
 
 @keyframes progress {
     0% {

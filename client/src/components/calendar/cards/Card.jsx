@@ -4,7 +4,7 @@ export const Card = ({ day, classname, children }) => {
     return (
 
         <div className={`card-day ${classname}`}>
-            <div className="num-day">{day}</div>
+            <p className="num-day"><a href={`#${day}`}>{day}</a></p>
             {children}
         </div>
 

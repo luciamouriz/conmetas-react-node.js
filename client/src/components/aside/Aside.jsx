@@ -6,55 +6,30 @@ import project from "../../assets/projects.svg";
 import React, { useState } from "react";
 import { NavLink } from 'react-router-dom'
 
-export const Aside = ({ close }) => {
+export const Aside = () => {
 
-    const [visible, setVisible] = useState(true);
-    const [classColor, setClassColor] = useState();
-
-
-    const handleClick = () => {
-        close(); //Actualizamos en App.jsx el contenedor-Grid principal
-        /*Cambiamos la clase del boton que cierra y abre el aside*/
-        if (classColor == "close") {
-            setVisible(true)
-            setClassColor("")
-        } else {
-            setVisible(false)
-            setClassColor("close");
-        }
-    }
-
-    /**/
     return (
         <React.Fragment>
-            <button onClick={handleClick} className="button-close-aside">
-                <span className={`${classColor}`}></span>
-                <span className={`${classColor}`}></span>
-                <span className={`${classColor}`}></span>
-            </button>
-
-            <aside style={{ display: visible ? "flex" : "none" }}>
+            <aside /* style={{ display: visible ? "flex" : "none" }} */>
                 <div className="menu">
-                    <NavLink to="/myday" className="link">
+                    <NavLink to="/myday" className="menu-link">
                         <img src={sun} />
                         <p>MI DIA</p>
                     </NavLink>
-                    <NavLink to="/calendar" className="link">
+                    <NavLink to="/calendar" className="menu-link">
                         <img src={goals} />
                         <p>CALENDARIO</p>
                     </NavLink>
-                    <NavLink to="/goals" className="link">
+                    <NavLink to="/goals" className="menu-link">
                         <img src={project} />
                         <p>OBJETIVOS</p>
                     </NavLink>
-                    <NavLink to="/activities" className="link">
+                    <NavLink to="/activities" className="menu-link">
                         <img src={tasks} />
                         <p>ACTIVIDADES</p>
                     </NavLink>
-                    
                 </div>
             </aside>
-
         </React.Fragment>
 
     )

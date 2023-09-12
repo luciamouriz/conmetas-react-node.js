@@ -7,7 +7,7 @@ export const ComboFilter = ({ handleChange }) => {
 
 
   return (
-    <select onChange={handleChange} className='combobox filter' style={{
+    <select onChange={handleChange} className='combobox calendar-filter' style={{
       WebkitAppearance: 'none',
       MozAppearance: 'none',
       appearance: 'none',

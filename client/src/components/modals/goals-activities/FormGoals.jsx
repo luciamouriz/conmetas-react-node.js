@@ -47,7 +47,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     };
 
-    
+
 
     const handleAddActivitiesData = (data, index) => {
         //Nos devuelve las actividades con sus propiedades. 
@@ -107,7 +107,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
                 }
 
-                return false; 
+                return false;
             });
 
             if (inputDesc === "" || selectCombo === "") {
@@ -153,7 +153,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
                 }
 
-                return false; 
+                return false;
             });
 
             if (inputDesc === "") {
@@ -292,45 +292,41 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         <div ref={parent} className="form-goals">
             {edit && idGoal.url == pathLongGoal ?
                 <div className="radios">
-                    <Radio value={"l"} label={'Objetivo a largo plazo'} checked={true} />
-                    <Radio value={"c"} label={'Objetivo a corto plazo'} checked={false} />
+                    <Radio value={"l"} label={'Meta a largo plazo'} checked={true} />
+                    <Radio value={"c"} label={'Meta a corto plazo'} checked={false} />
                 </div> : edit && idGoal.url == pathShortGoal ?
                     <div className="radios">
-                        <Radio value={"l"} label={'Objetivo a largo plazo'} checked={false} />
-                        <Radio value={"c"} label={'Objetivo a corto plazo'} checked={true} />
+                        <Radio value={"l"} label={'Meta a largo plazo'} checked={false} />
+                        <Radio value={"c"} label={'Meta a corto plazo'} checked={true} />
                     </div> :
                     <div className="radios">
-                        <Radio value={"l"} label={'Objetivo a largo plazo'} onChange={handleRadioChange} checked={checked} />
-                        <Radio value={"c"} label={'Objetivo a corto plazo'} onChange={handleRadioChange} />
+                        <Radio value={"l"} label={'Meta a largo plazo'} onChange={handleRadioChange} checked={checked} />
+                        <Radio value={"c"} label={'Meta a corto plazo'} onChange={handleRadioChange} />
                     </div>}
             {inputRadio == "c" || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
+                        <label>Hora &nbsp;</label>
                         <div className="inputs-time-goals">
-                            <label>Hora &nbsp;</label>
                             <InputTime onChange={(e) => setInputHour1(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                             <span> a </span>
                             <InputTime onChange={(e) => setInputHour2(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
-                        <div>
-                            <label>Descripción <span>*</span></label>
-                            <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
-                        </div>
-                        <div>
-                            <label>Depende de <span>*</span></label>
-                            <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
-                            <div className="validation">{validation}</div>
-                        </div>
+                        <label>Descripción <span>*</span></label>
+                        <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <label>Depende de <span>*</span></label>
+                        <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
+                        <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
-                            <div className="add-activity">
+                            <>
                                 <div className="line"></div>
-                                <div key={index} className="box-remove-activity">
-                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
+                                <div key={index} className="box-activity">
+                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>✕</button>
                                     <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>
-                            </div>
+                            </>
                         ))}
                     </ActivityContext.Provider>
                     <div className="validation">{validationActivity}</div>
@@ -345,21 +341,19 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 <React.Fragment>
                     <div className="inputs-long-goals">
                         <h4>Objetivo Final</h4>
-                        <div>
-                            <label>Descripción <span>*</span></label>
-                            <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
-                            <div className="validation">{validation}</div>
-                        </div>
+                        <label>Descripción <span>*</span></label>
+                        <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
-                            <div className="add-activity">
+                            <>
                                 <div className="line"></div>
-                                <div key={index} className="box-remove-activity">
-                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>x</button>
+                                <div key={index} className="box-activity">
+                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>✕</button>
                                     <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>
-                            </div>
+                            </>
                         ))}
                     </ActivityContext.Provider>
                     <div className="validation">{validationActivity}</div>

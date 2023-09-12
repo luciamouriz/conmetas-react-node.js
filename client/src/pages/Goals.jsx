@@ -123,21 +123,20 @@ export const Goals = () => {
 
     return (
         <main>
-            <p className='title'><img src={triangle} /> Objetivos completados actualmente</p>
+            <h3 className='title title-02'><img className="icon-triangle" src={triangle} /> Metas completadas actualmente</h3>
             <div className="percentages-goals">
                 <Circle strokeDashoffset={strokeDashoffsetYear} percentage={percentageYear} text={"AÑO"} />
                 <Circle strokeDashoffset={strokeDashoffsetMonth} percentage={percentageMonth} text={"MES"} />
                 <Circle strokeDashoffset={strokeDashoffsetWeek} percentage={percentageWeek} text={"SEMANA"} />
             </div>
-            <div className='container-bg'>
-                <img src={triangle} />
-                <span className="title-bg"> Todos tus Objetivos</span>
-                <div className="filter">
+            <div className='goals-bg-blue'>
+                <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas tus Metas</h3>
+                <div className="filter-flex">
                     <div className="filter-search">
                         <label>Buscar</label>
                         <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
-                        <img src={imgSearch} />
                     </div>
+                    <img src={imgSearch} />
                     <div>
                         <label>Fecha</label>
                         <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
@@ -152,9 +151,9 @@ export const Goals = () => {
                     </div>
                 </div>
                 <div className="goals-title">
-                    <span>Objetivo a largo plazo</span>
-                    <span className="short-goals">Objetivos a corto plazo dependientes
-                        <img src={arrowGoals} />
+                    <span>Metas a largo plazo</span>
+                    <span className="short-goals">Metas a corto plazo dependientes
+                        {/*  <img src={arrowGoals} /> */}
                     </span>
                 </div>
                 {dataLongGoal.map((goal) => (

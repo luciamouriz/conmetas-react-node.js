@@ -3,7 +3,7 @@ import { PrimaryButton } from '../../components/buttons/PrimaryButton'
 import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { useState } from 'react'
 import { addApi } from '../../data/addApi'
-import { UILogin } from './UILogin'
+import { FormLogin } from './FormLogin'
 import { Link } from 'react-router-dom'
 import { dateString, pathUsers } from '../../generic'
 import { validateEmail, validatePassword } from '../../validations'
@@ -62,42 +62,44 @@ export const Register = () => {
 
 
     return (
-        <UILogin title="Crear una cuenta">
-            <div className='user-register'>
-                <label>Usuario <span>*</span></label>
-                <Input onChange={(e) => setInputUser(e.target.value)} />
+        <FormLogin>
+            <div className='register-wrapper'>
+                <div className='user-register'>
+                    <label>Usuario <span>*</span></label>
+                    <Input onChange={(e) => setInputUser(e.target.value)} />
+                </div>
+                <div className='email-register'>
+                    <label>Email <span>*</span></label>
+                    <Input onChange={(e) => setInputEmail(e.target.value)} />
+                </div>
+                <div className='name-register'>
+                    <label>Nombre <span>*</span></label>
+                    <Input onChange={(e) => setInputName(e.target.value)} />
+                </div>
+                <div className='surnames-register'>
+                    <label>Apellidos</label>
+                    <Input onChange={(e) => setInputSurname(e.target.value)} />
+                </div>
+                <div className='password-register'>
+                    <label>Contraseña <span>*</span></label>
+                    <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
+                </div>
+                <div className='rpassword-register'>
+                    <label>Repite Contraseña <span>*</span></label>
+                    <Input type={"password"} onChange={(e) => setInputRPassword(e.target.value)} />
+                </div>
+                <div className='privacy-register'>
+                    <input type="checkbox" id="privacy" className='checkbox' />
+                    <label htmlFor='privacy'>Acepto la  <Link to="/politica-privacidad">Política de Privacidad</Link>  y los   <br /> <Link to="/politica-privacidad">Términos de Servicio</Link></label>
+                </div>
+                <div className='validate'>{validate}</div>
+                <div className='buttons-login'>
+                    <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
+                    <Link to="/">
+                        <SecondaryButton name={"Inicia sesión"} />
+                    </Link>
+                </div>
             </div>
-            <div className='email-register'>
-                <label>Email <span>*</span></label>
-                <Input onChange={(e) => setInputEmail(e.target.value)} />
-            </div>
-            <div className='name-register'>
-                <label>Nombre <span>*</span></label>
-                <Input onChange={(e) => setInputName(e.target.value)} />
-            </div>
-            <div className='surnames-register'>
-                <label>Apellidos</label>
-                <Input onChange={(e) => setInputSurname(e.target.value)} />
-            </div>
-            <div className='password-register'>
-                <label>Contraseña <span>*</span></label>
-                <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
-            </div>
-            <div className='rpassword-register'>
-                <label>Repite Contraseña <span>*</span></label>
-                <Input type={"password"} onChange={(e) => setInputRPassword(e.target.value)}/>
-            </div>
-            <div className='privacy-register'>
-                <input type="checkbox" id="privacy" className='checkbox' />
-                <label htmlFor='privacy'>Acepto la  Política de Privacidad  y los   <br /> Términos de Servicio</label>
-            </div>
-            <div className='validate'>{validate}</div>
-            <div className='buttons-login'>
-                <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
-                <Link to="/">
-                    <SecondaryButton name={"Inicia sesión"} />
-                </Link>
-            </div>
-        </UILogin>
+        </FormLogin>
     )
 }

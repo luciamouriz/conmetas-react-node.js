@@ -9,15 +9,22 @@
     --gray-dark: #9d9d9d;
     --gray-light: #EEEEEE;
     --gray-bg-textfield: #F0F0F0;
-    --gray-br-textfield: #DCDCDC;
+    --gray-br-textfield: #C8D5E8;
     --color-error: #a74444;
     --color-success: #e5fee1;
     --color-error-hover: #8f3636;
     --white-color: #FFFFFF;
     --black-color: #000000;
 
+    /*Border Boxes*/
+    --border-box: 0.5px solid #b9b9b99d;
+    
     /*Shadows*/
-    --shadow: 0px 4px 8px rgba(0, 0, 0, 0.14);
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    /*Border-radius*/
+    --border-radius-medium: 10px;
+    --border-radius-small: 5px;
 
     /*Fonts*/
     --font-montserrat: 'Montserrat';
@@ -25,12 +32,13 @@
 }
 
 $visibleAside: "visible";
+
 @mixin hover-button {
 
     &:hover {
         background-color: var(--primary-color-light);
-        border: var(--primary-color) 1px solid;
         color: var(--primary-color);
+        border: 0 solid;
     }
 
 }

@@ -8,46 +8,77 @@ import { useEffect, useState } from "react"
 import { ButtonConfig } from "../buttons/profile/ButtonConfig"
 import { ButtonSignOff } from "../buttons/profile/ButtonSignOff"
 import { getApi } from "../../data/getApi"
+import { Aside } from "../aside/Aside"
 
-export const Header = () => {
+export const Header = ({isMobile}) => {
 
     const location = useLocation();
-    const [showButtons, setShowButtons] = useState(false)
+    const [showButtons, setShowButtons] = useState(false);
+    const [showAside, setShowAside] = useState(isMobile)
     const [image, setImage] = useState('');
+    const [visible, setVisible] = useState(true);
+    const [classColor, setClassColor] = useState();
 
+
+    const handleClickColor = () => {
+        /*  close(); */ //Actualizamos en App.jsx el contenedor-Grid principal
+        /*Cambiamos la clase del boton que cierra y abre el aside*/
+        /* if (classColor == "close") {
+            setVisible(true)
+            setClassColor("")
+        } else {
+            setVisible(false)
+            setClassColor("close");
+        } */
+        const mainElement = document.querySelector('main');
+        if (showAside === true) {
+            setShowAside(false)
+            
+            mainElement.classList.add('main-full-grid');
+        } else {
+            setShowAside(true)
+            mainElement.classList.remove('main-full-grid');
+        }
+
+    }
 
     useEffect(() => {
         //Obtenemos datos del usuario
         //Añadimos el localStorage.getItem() porque cuando nos logeamos no se actualiza desde generic y asi pasa cuando queremos mostrar cosas en pantalla 
-         getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-          response.data.ref_img ? setImage(`${urlDownload}${response.data.ref_img}`) :  setImage(userPhoto)
+        getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+            response.data.ref_img ? setImage(`${urlDownload}${response.data.ref_img}`) : setImage(userPhoto)
         })
-        
- 
+
+
     }, [localStorage.getItem('user_id')]);
 
 
     const handleClick = () => {
-        setShowButtons(true)
+        showButtons === true ? setShowButtons(false) : setShowButtons(true)
     }
 
     return (
-        <header>
-            <Link to='/'><img className="logo" src={logo} /></Link>
-            {!urls.includes(location.pathname) &&
-                <div className="buttons-header">
-                    <button>
-                        <img src={notification} />
-                    </button>
-                    <button onClick={handleClick} className="user-header">
+        <>
+            <header>
+                <button onClick={handleClickColor} className="hamburger-button">
+                    <span className={`${classColor}`}></span>
+                    <span className={`${classColor}`}></span>
+                    <span className={`${classColor}`}></span>
+                </button>
+                <img className="header-logo" src={logo} />
+                <div className="header-buttons">
+                    <button onClick={handleClick} className="header-img-user">
                         <img src={image} />
-                        <p>{localStorage.getItem('user_name')}</p>
+                        <p>@{localStorage.getItem('user_name')}</p>
                     </button>
-                    {showButtons && <div className="buttons-profile" /* onMouseLeave={() => setShowButtons(false)} */ >
+                    {showButtons && <div className="header-buttons-profile" /* onMouseLeave={() => setShowButtons(false)} */ >
                         <ButtonConfig />
                         <ButtonSignOff />
                     </div>}
-                </div>}
-        </header>
+                </div>
+            </header>
+            {showAside && <Aside />}
+           
+        </>
     )
 }

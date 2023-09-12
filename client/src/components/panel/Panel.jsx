@@ -75,7 +75,7 @@ export const Panel = () => {
                         <Input onChange={(e) => setInputTitle(e.target.value)} classname={"input-title"} />
                         <img src={pin} />
                     </div>
-                    <button onClick={() => handleClick(index)}>{!images[index] && "+"}</button>
+                    <button className="plus" onClick={() => handleClick(index)}>{!images[index] && "+"}</button>
                     <input id={`${index}`} type="file" onChange={(event) => handleImageUpload(event, index)} />
                     {images[index] && <img src={images[index]} alt={`Uploaded image ${index}`} />}
                 </div>

@@ -6,7 +6,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
 import { Login } from "./pages/login/Login";
 import { Register } from "./pages/login/Register";
-import { Password } from "./pages/login/Password";
+import { RecoverPassword } from "./pages/login/RecoverPassword";
 import { urls } from "./generic";
 import { Calendar } from "./pages/Calendar";
 import { Profile } from "./pages/Profile";
@@ -19,6 +19,7 @@ export default function App() {
 
     const [showAside, setShowAside] = useState(true);
     const location = useLocation();
+    const isMobile = window.matchMedia('(min-width: 1200px)').matches;
 
     const closeAside = () => {
         if (showAside == true) {
@@ -37,25 +38,25 @@ export default function App() {
         * y a la vez el contenedor grid
         */
 
-        <div className={`container ${showAside &&
-            !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}>
+        /*       <div className={`container ${showAside &&
+                  !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}> */
+        <>
 
-
-            <Header/>
-            {!urls.includes(location.pathname) &&
-                <Aside close={closeAside} />}
+            {!urls.includes(location.pathname) && <Header isMobile={isMobile}/>}
+            {/* {!urls.includes(location.pathname) &&
+                <Aside close={closeAside} />}  */}
             <Routes>
                 <Route path="/" element={<Login />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/register" element={<Register />} />
-                <Route path="/password" element={<Password />} />
-                <Route path="/calendar" element={<Calendar />} />
+                <Route path="/password" element={<RecoverPassword />} />
+                <Route path="/calendar" element={<Calendar isMobile={isMobile}/>} />
                 <Route path="/goals" element={<Goals />} />
                 <Route path="/myday" element={<MyDay />} />
                 <Route path="/activities" element={<Activities />} />
-                <Route path="/politica-privacidad" element={<Legal/>} />
+                <Route path="/politica-privacidad" element={<Legal />} />
             </Routes>
-        </div>
+        </>
 
 
 

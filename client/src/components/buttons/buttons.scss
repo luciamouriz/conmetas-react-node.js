@@ -1,28 +1,26 @@
 @use "../../styles/config.scss" as conf;
 
 .primary-button {
-    width: 121px;
-    height: 47px;
+    height: 37px;
     background-color: var(--primary-color);
     font-weight: 400;
-    font-size: 17px;
     line-height: 21px;
+    font-size: 1rem;
     text-align: center;
     color: var(--white-color);
-    border-radius: 3px;
+    border-radius: var(--border-radius-small);
     font-family: var(--font-montserratAlter);
     cursor: pointer;
     @include conf.hover-button;
 }
 
 .secondary-button {
-    width: 103px;
-    height: 47px;
+    height: 37px;
     border: 1px solid var(--gray-dark);
-    border-radius: 3px;
+    border-radius: var(--border-radius-small);
     font-weight: 300;
-    font-size: 17px;
     line-height: 21px;
+    font-size: 1rem;
     text-align: center;
     font-family: var(--font-montserratAlter);
     cursor: pointer;

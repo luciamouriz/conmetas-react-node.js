@@ -10,8 +10,8 @@ export const CardGoals = ({ day, month, year, classname, data }) => {
 
     return (
         <Card day={day} classname={classname}>
-            <div className='week'>{dayOfWeek}</div>
-            {CardList(day, month, year, data, false, true)}
+            <p>{dayOfWeek}</p>
+            {CardList(day, month, year, data, false, true, false)}
             <ButtonSeeMore url={`/calendar#${day}`}/>
         </Card>
     )
