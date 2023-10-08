@@ -306,16 +306,16 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             {inputRadio == "c" || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
+                        <label>Descripción <span>*</span></label>
+                        <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <label>Depende de <span>*</span></label>
+                        <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona una meta a largo plazo-"} longGoal={true} />
                         <label>Hora &nbsp;</label>
                         <div className="inputs-time-goals">
                             <InputTime onChange={(e) => setInputHour1(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                             <span> a </span>
                             <InputTime onChange={(e) => setInputHour2(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
-                        <label>Descripción <span>*</span></label>
-                        <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
-                        <label>Depende de <span>*</span></label>
-                        <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona un objetivo a largo plazo-"} longGoal={true} />
                         <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
@@ -331,7 +331,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </ActivityContext.Provider>
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
-                    <button className={`button-add-activity`} onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
+                    <button className={`button-add-activity`} onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Objetivo"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Objetivo"} />}
 
@@ -358,7 +358,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </ActivityContext.Provider>
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
-                    <button className="button-add-activity" onClick={handleAddActivities}>Añadir una actividad<p>+</p></button>
+                    <button className="button-add-activity" onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Objetivo"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />}
 

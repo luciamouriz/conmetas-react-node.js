@@ -120,9 +120,124 @@ main {
         font-size: 18px;
     }
 
-    header {
-        .header-logo {
-            width: 230px;
+    aside .menu {
+        position: sticky;
+        top: 20%;
+    }
+
+    .slick-slider {
+        width: 1518px;
+    }
+
+    .container-wrapper {
+        header {
+            padding: 20px 60px;
+
+            .header-logo {
+                width: 170px;
+            }
+        }
+    }
+
+    main {
+        .myday-grid-blue {
+            .myday-days {
+                width: 220px;
+                height: 200px;
+            }
+        }
+
+        .myday-links {
+            .img-links {
+                display: flex;
+                gap: 20px;
+
+                img {
+                    width: 75px;
+                }
+            }
+        }
+
+        .myday-activity {
+            .card-activity {
+                .goal {
+                    height: 350px;
+                }
+            }
+
+        }
+
+        .myday-date-today {
+            .season {
+                img {
+                    display: flex;
+                }
+            }
+        }
+
+
+        .myday-panel {
+            .panel {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+                border: var(--border-box);
+                padding: 40px;
+
+                div {
+                    width: 320px;
+                    height: 440px;
+                }
+            }
+        }
+
+        .calendar {
+            .title-h3 button {
+                font-size: 1.5rem;
+            }
+
+            .calendar-filter {
+                margin-left: 9rem;
+            }
+
+            .calendar-arrow {
+                width: 70px;
+                height: 70px;
+                left: 93%;
+
+                a {
+                    font-size: 2.5rem;
+                }
+            }
+
+            //Ventana añadir y editar
+            .modal-wrapper {
+                width: 800px;
+                height: 700px;
+            }
+        }
+    }
+
+    .card-day {
+
+        .button-add,
+        .button-add-disabled {
+            height: 35px;
+        }
+    }
+
+    .calendar-rectangle {
+        .card-rectangle {
+            width: 80%;
+            height: 7rem;
+
+            .data .long-goals .activities .activity button img {
+                width: 85%;
+            }
+
+            .button-add,
+            .button-add-disabled {
+                height: 35px;
+            }
         }
     }
 

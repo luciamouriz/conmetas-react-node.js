@@ -5,8 +5,8 @@
     --primary-color-medium: #9296CA;
     --primary-color-light: #F2EDFF;
     --secondary-color: #71D5D1;
-    --secondary-color-light: #E5FFFE;
-    --gray-dark: #9d9d9d;
+    --secondary-color-light: #dafffe;
+    --gray-dark: #c4c4c4;
     --gray-light: #EEEEEE;
     --gray-bg-textfield: #F0F0F0;
     --gray-br-textfield: #C8D5E8;
@@ -15,6 +15,9 @@
     --color-error-hover: #8f3636;
     --white-color: #FFFFFF;
     --black-color: #000000;
+
+    /*Outlines*/
+    --outline-medium: 3px solid var(--secondary-color);
 
     /*Border Boxes*/
     --border-box: 0.5px solid #b9b9b99d;
@@ -29,9 +32,14 @@
     /*Fonts*/
     --font-montserrat: 'Montserrat';
     --font-montserratAlter: 'Montserrat Alternates';
+
+    /*Fonts Size*/
+    --font-size-medium: 1rem;
+    --font-size-small: 0.8rem;
+    --font-size-big: 1.5rem;
+
 }
 
-$visibleAside: "visible";
 
 @mixin hover-button {
 

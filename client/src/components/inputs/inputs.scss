@@ -1,10 +1,12 @@
 .input {
     width: 100%;
     height: 37px;
-    border: 1px solid var(--gray-br-textfield);
+    border: var(--border-box);
     border-radius: var(--border-radius-small);
     font-family: var(--font-montserrat);
-
+    font-size: var(--font-size-medium);
+    padding-left: 10px;
+    
     &:focus {
         outline: 1px solid var(--secondary-color);
     }
@@ -15,11 +17,11 @@
 }
 
 .input-time {
-    font-family: var(--font-montserrat);
-    height: 27px;
-    background-color: var(--gray-bg-textfield);
-    border: 1px solid var(--gray-br-textfield);
+    height: 37px;
+    border: var(--border-box);
     border-radius: var(--border-radius-small);
+    font-family: var(--font-montserrat);
+    font-size: var(--font-size-medium);
 
     &:focus {
         outline: 3px solid var(--secondary-color);

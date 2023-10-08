@@ -1,6 +1,6 @@
 
 import PropTypes from 'prop-types';
-export const Input = ({ onChange, value, classname, type, placeholder, maxlength}) => {
+export const Input = ({ onChange, value, classname, type, placeholder, maxlength, style}) => {
 
 
     /* const handleChange = event => {
@@ -16,6 +16,7 @@ export const Input = ({ onChange, value, classname, type, placeholder, maxlength
             type={type === undefined ? "text" : type}
             onChange={onChange}
             maxLength={maxlength}
+            style={style}
            /*  readOnly={text.length >= maxLength} */
         />
 

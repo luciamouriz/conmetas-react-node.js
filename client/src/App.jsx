@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { Aside } from "./components/aside/Aside";
 import { Header } from "./components/header/Header";
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
@@ -13,13 +12,12 @@ import { Profile } from "./pages/Profile";
 import { Goals } from "./pages/Goals";
 import { Activities } from "./pages/Activities";
 import { Legal } from "./pages/Legal";
-import { Footer } from "./components/footer/Footer";
 
 export default function App() {
 
     const [showAside, setShowAside] = useState(true);
     const location = useLocation();
-    const isMobile = window.matchMedia('(min-width: 1200px)').matches;
+    const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
 
     const closeAside = () => {
         if (showAside == true) {
@@ -42,7 +40,7 @@ export default function App() {
                   !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}> */
         <>
 
-            {!urls.includes(location.pathname) && <Header isMobile={isMobile}/>}
+            {!urls.includes(location.pathname) && <Header isDesktop={isDesktop}/>}
             {/* {!urls.includes(location.pathname) &&
                 <Aside close={closeAside} />}  */}
             <Routes>
@@ -50,9 +48,9 @@ export default function App() {
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/password" element={<RecoverPassword />} />
-                <Route path="/calendar" element={<Calendar isMobile={isMobile}/>} />
+                <Route path="/calendar" element={<Calendar isDesktop={isDesktop}/>} />
                 <Route path="/goals" element={<Goals />} />
-                <Route path="/myday" element={<MyDay />} />
+                <Route path="/myday" element={<MyDay isDesktop={isDesktop}/>} />
                 <Route path="/activities" element={<Activities />} />
                 <Route path="/politica-privacidad" element={<Legal />} />
             </Routes>

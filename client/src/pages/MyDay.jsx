@@ -1,6 +1,6 @@
 import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
-import spring from "../assets/flowers.svg";
+import summer from "../assets/summer.svg";
 import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks, user_id } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
@@ -15,7 +15,8 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-export const MyDay = () => {
+
+export const MyDay = ({ isDesktop }) => {
 
   const dataShortGoals = getShortGoals();
   const dataLongGoals = getLongGoals();
@@ -32,7 +33,7 @@ export const MyDay = () => {
   }, []);
 
 
-  const itemCount = 6;
+  const itemCount = 20;
   let listGoals = [];
   let day = dayToday;
   const nextMonth = new Date(yearToday, monthToday + 1, 1);
@@ -94,7 +95,7 @@ export const MyDay = () => {
     dots: false,
     infinite: false,
     speed: 500,
-    slidesToShow: 1.2,
+    slidesToShow: isDesktop ? 5 : 1.2,
     slidesToScroll: 1,
     accessibility: true,
     draggable: true,
@@ -106,7 +107,7 @@ export const MyDay = () => {
     dots: false,
     infinite: false,
     speed: 500,
-    slidesToShow: 1.7,
+    slidesToShow: isDesktop ? 6 : 1.7,
     slidesToScroll: 1,
     accessibility: true,
     draggable: true,
@@ -114,13 +115,26 @@ export const MyDay = () => {
     swipeToSlide: true,
   };
 
-
+  const seasonYear = () => {
+    if ((monthToday === 3 && dayToday >= 20) || (monthToday === 4) || (monthToday === 5 && dayToday <= 20)) {
+      return 'Primavera';
+    } else if ((monthToday === 6 && dayToday >= 21) || (monthToday === 7) || (monthToday === 8 && dayToday <= 22)) {
+      return <img src={summer} alt="summer" />;
+    } else if ((monthToday === 9 && dayToday >= 23) || (monthToday === 10) || (monthToday === 11 && dayToday <= 20)) {
+      return 'Otoño';
+    } else {
+      return 'Invierno';
+    }
+  }
 
   return (
     <main>
       <div className='myday-date-today'>
         <h2 className='today'>HOY ES</h2>
-        <h1>{dayToday} {months[monthToday]} {yearToday}</h1>
+        <div className='season'>
+          <h1>{dayToday} {months[monthToday]} {yearToday}</h1>
+          {seasonYear()}
+        </div>
         <p className='phrase'>Céntrate hacia donde quieres ir, no en lo que temes</p>
       </div>
       <div className='myday-grid-blue'>

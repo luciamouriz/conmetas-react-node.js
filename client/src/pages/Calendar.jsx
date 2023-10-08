@@ -2,7 +2,7 @@ import { useState } from "react"
 import { CalendarList } from "../components/calendar/CalendarList"
 import { months, monthToday, yearsDate, yearToday } from "../generic";
 
-export const Calendar = ({ isMobile }) => {
+export const Calendar = ({ isDesktop }) => {
 
     const [showModalCalendar, setShowModalCalendar] = useState(false);
     const [monthId, setMonthId] = useState(monthToday);
@@ -43,7 +43,7 @@ export const Calendar = ({ isMobile }) => {
         <main>
             <div className="calendar" id="up">
                 <h3 className="title-h3">CALENDARIO / <button onClick={handleClickUIDate}>{monthId != "" ? `${months[monthId]} ${yearValue}` : `${months[monthToday]} ${yearToday}`}</button></h3>
-                {isMobile ?
+                {isDesktop ?
                     <div className="name-week">
                         <p>Lunes</p>
                         <p>Martes</p>
@@ -78,7 +78,7 @@ export const Calendar = ({ isMobile }) => {
                         ))}
                     </div>
                 </div>}
-                <CalendarList selectMonth={Number(monthId)} selectYear={Number(yearValue)} calendarMobile={isMobile ? false : true} />
+                <CalendarList selectMonth={Number(monthId)} selectYear={Number(yearValue)} calendarMobile={isDesktop ? false : true} />
             </div>
         </main>
     )

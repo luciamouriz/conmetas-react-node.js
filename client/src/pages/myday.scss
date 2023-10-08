@@ -4,11 +4,21 @@
     align-items: center;
     justify-content: center;
     margin: 3em 0;
-    /*  img {
-        position: absolute;
-        top: 1%;
-        left: 59%;
-    } */
+
+    .season {
+        display: flex;
+        position: relative;
+
+        img {
+            display: none;
+            position: absolute;
+            right: -20%;
+            bottom: 15%;
+            width: 25%;
+            align-self: flex-end;
+            
+        }
+    }
 
     .today {
         color: var(--secondary-color);
@@ -21,6 +31,7 @@
         font-style: italic;
         font-weight: 300;
         text-align: center;
+        font-size: 1.3rem;
     }
 }
 
@@ -56,18 +67,11 @@
 }
 
 
-.slick-track {
-    width: 100% !important;
-}
-
 
 .myday-activity {
     padding: 20px;
     margin-top: 22px;
 
-    .slick-list {
-        height: 380px;
-    }
 }
 
 .myday-grid-blue {

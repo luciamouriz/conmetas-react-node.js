@@ -17,7 +17,22 @@
     flex-wrap: wrap;
     justify-content: space-between;
     border: var(--border-box);
-    
+
+    .card-goals-week {
+        margin-top: 20px;
+        margin-left: 10px;
+    }
+
+    .num-day {
+        margin-top: 20px;
+        margin-left: 15px;
+        font-size: var(--font-size-big);
+
+        a {
+            color: var(--black-color)
+        }
+    }
+
     .data {
         position: relative;
         width: 100%;
@@ -31,8 +46,8 @@
         text-align: start;
         gap: 7px;
         overflow: hidden;
-        
-        
+
+
         .long-goals {
             display: flex;
             flex-direction: column;
@@ -40,19 +55,17 @@
             gap: 30px;
             border: transparent solid 3px;
             border-radius: var(--border-radius-small);
-            .goal-final {
-                font-size: 0.8rem;
-
-                p {
-                    font-size: 0.8rem;
-                }
-            }
 
             img {
                 width: 20%;
             }
 
+            p {
+                font-size: var(--font-size-small);
+            }
+
             span {
+                font-size: var(--font-size-small);
                 font-weight: 500;
             }
 
@@ -64,6 +77,7 @@
                 justify-content: space-between;
                 flex-wrap: nowrap;
                 border-radius: var(--border-radius-small);
+
                 .activity {
                     img {
                         width: 20px;
@@ -78,11 +92,11 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding: 3px 8px 3px 10px;
+            padding: 10px;
             border: transparent solid 3px;
-            font-size: 0.8rem;
             border-radius: var(--border-radius-small);
-            
+            font-size: var(--font-size-small);
+
             span {
                 font-weight: 500;
             }
@@ -95,6 +109,7 @@
                 justify-content: space-between;
                 flex-wrap: nowrap;
                 border-radius: var(--border-radius-small);
+
                 .activity {
                     img {
                         width: 20px;
@@ -107,13 +122,6 @@
 
     }
 
-    .num-day {
-        font-size: 1.4rem;
-        margin: 15px;
-        a {
-            color: var(--black-color)
-        }
-    }
 
 
 
@@ -124,7 +132,7 @@
 .card-day.active {
     background-color: var(--primary-color-light);
     border: 1px solid var(--primary-color);
-  
+
 }
 
 //Card desactivadas, ya han pasado esos dias
@@ -133,7 +141,7 @@
     border: var(--border-box);
 
     .num-day {
-        color: var(--gray-dark);
+        font-size: var(--font-size-big);
     }
 
     .data {
@@ -166,8 +174,8 @@
     border-radius: var(--border-radius-medium);
 
     .num-day {
+        font-size: var(--font-size-big);
         margin: 15px;
-        font-size: 1.4rem;
         color: var(--gray-dark);
     }
 }
@@ -176,7 +184,7 @@
 /*Card del calendario completo*/
 .card-rectangle {
     position: relative;
-    margin-top: 20px;
+    margin-top: 25px;
     width: 100%;
     min-height: 70%;
     max-height: 100%;
@@ -185,7 +193,9 @@
     display: flex;
     justify-content: space-between;
     align-items: start;
-
+    border: var(--border-box);
+    padding-bottom: 25px;
+    
     .data {
         display: flex;
         width: 80%;
@@ -200,11 +210,12 @@
         .long-goals {
             display: flex;
             flex-direction: column;
-            padding: 4px;
+            padding: 11px;
             gap: 30px;
             border: transparent solid 3px;
             margin-left: 5px;
             border-radius: var(--border-radius-small);
+
 
             img {
                 width: 4%;
@@ -214,9 +225,7 @@
                 font-weight: 500;
             }
 
-            p {
-                font-size: 0.8rem;
-            }
+
 
             cursor: pointer;
             @include conf.hover-goals;
@@ -228,8 +237,8 @@
                 align-items: center;
                 gap: 10px;
                 margin-bottom: 10px;
-                font-size: 0.8rem;
                 border-radius: var(--border-radius-small);
+
                 img {
                     width: 3%;
                 }
@@ -239,7 +248,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: 10px;
-                
+
                 .activity {
                     display: flex;
                     align-items: center;
@@ -291,11 +300,11 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding: 4px;
+            padding: 11px;
             border: transparent solid 3px;
-            font-size: 0.8rem;
             margin-left: 5px;
             border-radius: var(--border-radius-small);
+
             span {
                 font-weight: 500;
             }
@@ -315,9 +324,7 @@
                     border: solid 1px var(--primary-color);
                     background-color: var(--white-color);
                     border-radius: var(--border-radius-small);
-                    p {
-                        font-size: 0.2rem;
-                    }
+
 
                     button {
                         cursor: pointer;
@@ -363,16 +370,13 @@
     .card-rectangle-day {
         width: 100px;
         min-height: 100px;
-        border-radius: 0 0 4px 0;
+        border-radius: var(--border-radius-small);
         background-color: var(--secondary-color-light);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
 
-        .card-rectangle-week {
-            font-size: 0.7rem;
-        }
 
     }
 }

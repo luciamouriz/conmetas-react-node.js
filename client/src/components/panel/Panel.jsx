@@ -72,7 +72,7 @@ export const Panel = () => {
             {Array(8).fill().map((image, index) => (
                 <div key={index} className={`box-0${index}`}>
                     <div className='title'>
-                        <Input onChange={(e) => setInputTitle(e.target.value)} classname={"input-title"} />
+                        <Input onChange={(e) => setInputTitle(e.target.value)} classname={"input-title input"}/>
                         <img src={pin} />
                     </div>
                     <button className="plus" onClick={() => handleClick(index)}>{!images[index] && "+"}</button>

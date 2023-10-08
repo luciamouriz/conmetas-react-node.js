@@ -10,11 +10,11 @@ import { ButtonSignOff } from "../buttons/profile/ButtonSignOff"
 import { getApi } from "../../data/getApi"
 import { Aside } from "../aside/Aside"
 
-export const Header = ({isMobile}) => {
+export const Header = ({ isDesktop }) => {
 
     const location = useLocation();
     const [showButtons, setShowButtons] = useState(false);
-    const [showAside, setShowAside] = useState(isMobile)
+    const [showAside, setShowAside] = useState(isDesktop)
     const [image, setImage] = useState('');
     const [visible, setVisible] = useState(true);
     const [classColor, setClassColor] = useState();
@@ -33,7 +33,7 @@ export const Header = ({isMobile}) => {
         const mainElement = document.querySelector('main');
         if (showAside === true) {
             setShowAside(false)
-            
+
             mainElement.classList.add('main-full-grid');
         } else {
             setShowAside(true)
@@ -78,7 +78,7 @@ export const Header = ({isMobile}) => {
                 </div>
             </header>
             {showAside && <Aside />}
-           
+
         </>
     )
 }

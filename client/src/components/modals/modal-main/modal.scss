@@ -9,8 +9,8 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 90%;
-    height: 500px;
+    width: 350px;
+    height: 450px;
     z-index: 300;
     background-color: var(--white-color);
     box-shadow: var(--shadow);
@@ -44,7 +44,7 @@
         .icon-edit {
             display: flex;
             gap: 10px;
-            font-size: 1.5rem;
+            font-size: var(--font-size-big);
         }
 
         button {

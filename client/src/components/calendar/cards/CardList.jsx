@@ -56,7 +56,7 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar, cal
                         <div onClick={handleShowButtonEditDelete} className='long-goals' id={goal2._id} style={{ backgroundColor: styleGoals(goal2) }}>
                             <div className='activities'>
                                 <p className='goal-final'>
-                                    <span>Objetivo Final -</span>
+                                    <span>Meta Final -</span>
                                     <p>{miniCalendar ? goal2.description.substring(0, 11) + "..." : goal2.description}</p>
                                 </p>
 
