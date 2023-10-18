@@ -1,23 +1,14 @@
 .all-activities {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 40px;
 
-    .card-activity {
-        margin-bottom: 20px;
-    }
-
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-top: 80px;
+    padding: 30px;
 
 }
 
 .page-activities {
-    padding: 20px;
-}
-
-.filter-flex {
-    //Lo tenemos en goals.scss
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    flex-wrap: wrap;
+    padding: 30px;
 }

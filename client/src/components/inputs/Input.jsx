@@ -9,7 +9,7 @@ export const Input = ({ onChange, value, classname, type, placeholder, maxlength
 
     return (
         <input
-            className={classname === undefined ? "input" : classname}
+            className={classname === undefined ? "input" : `input ${classname}`}
             placeholder={placeholder}
             accept="image/*"
             value={value}

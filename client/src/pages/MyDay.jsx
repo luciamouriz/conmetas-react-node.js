@@ -1,6 +1,7 @@
 import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import summer from "../assets/summer.svg";
+import winter from "../assets/winter.svg";
 import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks, user_id } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
@@ -123,7 +124,7 @@ export const MyDay = ({ isDesktop }) => {
     } else if ((monthToday === 9 && dayToday >= 23) || (monthToday === 10) || (monthToday === 11 && dayToday <= 20)) {
       return 'Otoño';
     } else {
-      return 'Invierno';
+      return <img src={winter} alt="winter" />;;
     }
   }
 

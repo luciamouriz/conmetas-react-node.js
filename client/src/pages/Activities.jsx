@@ -81,21 +81,25 @@ export const Activities = () => {
                 <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas las actividades</h3>
                 <div className="filter-flex">
                     <div className="filter-search">
-                        <label>Buscar</label>
-                        <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} />
-                        <img src={imgSearch} />
+                        <div>
+                            <label>Buscar</label>
+                            <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
+                            {/* <img src={imgSearch} /> */}
+                        </div>
+                        <div>
+                            <label>Fecha</label>
+                            <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
+                        </div>
                     </div>
-                    <div>
-                        <label>Fecha</label>
-                        <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
-                    </div>
-                    <div>
-                        <label>Objetivo a largo plazo</label>
-                        <Combobox name={"Seleccionar Obj a largo plazo"} data={selectFilteredLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
-                    </div>
-                    <div>
-                        <label>Objetivo a corto plazo</label>
-                        <Combobox name={"Seleccionar Obj a corto plazo"} data={selectFilteredShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                    <div className="filter-goals">
+                        <div>
+                            <label>Metas a largo plazo</label>
+                            <Combobox name={"Seleccionar meta a largo plazo"} data={dataLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
+                        </div>
+                        <div>
+                            <label>Metas a corto plazo</label>
+                            <Combobox name={"Seleccionar meta a corto plazo"} data={dataShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                        </div>
                     </div>
                 </div>
                 <div className="all-activities">

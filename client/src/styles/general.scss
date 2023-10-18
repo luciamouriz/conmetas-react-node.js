@@ -247,7 +247,43 @@ main {
         grid-template-rows: 2fr;
         /* grid-template-areas: "header header"
             "aside main"; */
+    }
 
+    .percentages-goals {
+        .circle {
+            .circle-svg {
+                width: 60%;
 
+                .percentage-goals {
+                    font-size: 0.15rem;
+
+                }
+            }
+        }
+    }
+
+    .goals-bg-blue, .page-activities {
+        .filter-flex {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            margin-top: 70px;
+            gap: 60px;
+
+            input,
+            select {
+                margin-top: 10px;
+
+            }
+
+            .filter-search,
+            .filter-goals {
+                display: flex;
+                flex-direction: column;
+                align-self: flex-end;
+                gap: 30px;
+
+            }
+        }
     }
 }
