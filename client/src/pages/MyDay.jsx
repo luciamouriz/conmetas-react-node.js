@@ -2,7 +2,9 @@ import { CardGoals } from '../components/calendar/cards/CardGoals';
 import triangle from "../assets/triangle.svg";
 import summer from "../assets/summer.svg";
 import winter from "../assets/winter.svg";
-import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks, user_id } from "../generic";
+import autumn from "../assets/autumn.svg";
+import spring from "../assets/spring.svg";
+import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks, user_id, monthTodayN } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';
@@ -117,14 +119,14 @@ export const MyDay = ({ isDesktop }) => {
   };
 
   const seasonYear = () => {
-    if ((monthToday === 3 && dayToday >= 20) || (monthToday === 4) || (monthToday === 5 && dayToday <= 20)) {
-      return 'Primavera';
-    } else if ((monthToday === 6 && dayToday >= 21) || (monthToday === 7) || (monthToday === 8 && dayToday <= 22)) {
-      return <img src={summer} alt="summer" />;
-    } else if ((monthToday === 9 && dayToday >= 23) || (monthToday === 10) || (monthToday === 11 && dayToday <= 20)) {
-      return 'Otoño';
+    if ((monthTodayN === 3 && dayToday >= 20) || (monthTodayN === 4) || (monthTodayN === 5 && dayToday <= 20)) {
+      return <img src={spring} alt="Primavera" />;
+    } else if ((monthTodayN === 6 && dayToday >= 21) || (monthTodayN === 7) || (monthTodayN === 8 && dayToday <= 22)) {
+      return <img src={summer} alt="Verano" />;
+    } else if ((monthTodayN === 9 && dayToday >= 23) || (monthTodayN === 10) || (monthTodayN === 11 && dayToday <= 20)) {
+      return <img src={autumn} alt="Otoño" />;
     } else {
-      return <img src={winter} alt="winter" />;;
+      return <img src={winter} alt="Invierno" />;
     }
   }
 

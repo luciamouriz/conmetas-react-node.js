@@ -4,7 +4,7 @@ import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
 import { deleteOneGoal } from '../../../data/deleteOneGoal';
 import warning from "../../../assets/warning.png"
-import { pathActivities, pathActivitiesRef_Goal, pathShortGoal, pathUpload } from '../../../generic';
+import { pathActivities,  pathShortGoal, pathUpload } from '../../../generic';
 import { deleteApi } from '../../../data/deleteApi';
 import { getApi } from '../../../data/getApi';
 

@@ -5,7 +5,7 @@ import { MyProvider } from "../../MyProvider";
 import { FormGoals } from "../../modals/goals-activities/FormGoals";
 
 
-export const ButtonEdit = ({ day, month, year, idGoal, activeOnMouseLeave}) => {
+export const ButtonEditGoal = ({ day, month, year, idGoal, activeOnMouseLeave}) => {
 
     const [showComponent, setshowComponent] = useState(false);
 
@@ -23,9 +23,8 @@ export const ButtonEdit = ({ day, month, year, idGoal, activeOnMouseLeave}) => {
 
     return (
         <React.Fragment>
-            <button onClick={handleClickAdd} className='button-edit'>
+            <button onClick={handleClickAdd} className='btn-edit-goal'>
                 <img src={imgedit} />
-                <span>Editar</span>
             </button>
             <MyProvider day={day} month={month} year={year}>
                 <Modal show={showComponent} close={handleClickClose} editOrCreate={"EDIT"}> {/* close: Cerramos ventana modal */}

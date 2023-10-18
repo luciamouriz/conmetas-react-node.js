@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { ModalDelete } from "../../modals/modal-delete/ModalDelete";
 import ReactDOM from 'react-dom';
 import { deleteOneGoal } from "../../../data/deleteOneGoal";
-import { pathActivities, pathLongGoal } from "../../../generic";
+import { pathLongGoal } from "../../../generic";
 
-export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
+export const ButtonDeleteGoal = ({ idGoal, activeOnMouseLeave }) => {
 
 
     const [showModal, setShowModal] = useState(false);
@@ -29,9 +29,8 @@ export const ButtonDelete = ({ idGoal, activeOnMouseLeave }) => {
             {showModal && ReactDOM.createPortal(
                 <ModalDelete idGoal={idGoal} close={handleCloseModal} activeOnMouseLeave={activeOnMouseLeave} />
                 , document.getElementById('wrapper'))}
-            <button onClick={handleDeleteGoal} className='button-delete'>
+            <button onClick={handleDeleteGoal} className='btn-delete-goal'>
                 <img src={imgdelete} />
-                <span>Borrar</span>
             </button>
         </>
 

@@ -34,6 +34,11 @@ export const validateDate = (dateData) => {
     return `${day} ${months[monthZero - 1]} ${year}`
 }
 
+export const validateNewDate = (dateData) => {
+    const date = new Date(dateData.toString())
+    return date;
+}
+
 export const downloadDocument = async (id) => {
     const downloadUrl = `${urlDownload}${id}`;
     // Crear un enlace temporal y simular un clic para iniciar la descarga

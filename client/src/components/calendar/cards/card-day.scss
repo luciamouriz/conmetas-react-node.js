@@ -6,6 +6,8 @@
     }
 }
 
+
+
 .card-day {
     position: relative;
     width: 100%;
@@ -195,7 +197,7 @@
     align-items: start;
     border: var(--border-box);
     padding-bottom: 25px;
-    
+
     .data {
         display: flex;
         width: 80%;
@@ -207,6 +209,16 @@
         text-align: start;
         gap: 7px;
 
+        .goal-description {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius-small);
+            
+        }
+
         .long-goals {
             display: flex;
             flex-direction: column;
@@ -216,33 +228,14 @@
             margin-left: 5px;
             border-radius: var(--border-radius-small);
 
-
-            img {
-                width: 4%;
-            }
-
             span {
                 font-weight: 500;
             }
 
-
-
-            cursor: pointer;
             @include conf.hover-goals;
 
 
-            .goal-final {
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 10px;
-                border-radius: var(--border-radius-small);
 
-                img {
-                    width: 3%;
-                }
-            }
 
             .activities {
                 display: flex;
@@ -309,7 +302,6 @@
                 font-weight: 500;
             }
 
-            cursor: pointer;
             @include conf.hover-goals;
 
             .activities {
@@ -411,15 +403,4 @@
     .day {
         background-color: var(--gray-light);
     }
-}
-
-
-
-
-//Posicion de los botones de editar y eliminar
-.buttons-edit-delete {
-    position: absolute;
-    top: 22%;
-    left: 40%;
-    z-index: 10;
 }

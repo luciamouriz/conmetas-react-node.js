@@ -1,13 +1,13 @@
 import arrow from "../../assets/arrow-combo.svg"
 import { getLongGoals } from '../../data/getLongGoals'
 import { getShortGoals } from "../../data/getShortGoals";
+import { validateNewDate } from "../../generic";
 
 
 export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
 
     let data = longGoal ? getLongGoals() : getShortGoals();
-    
- 
+
     return (
         <select onChange={onChange} value={value} className='combobox' style={{
             WebkitAppearance: 'none',
@@ -17,11 +17,16 @@ export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
             backgroundRepeat: 'no-repeat',
             backgroundPosition: '96%',
         }}>
+
+            {/* Sacamos solo las metas largas con fecha mayor a meta corta.  */}
             <option value="0">{name}</option>
-            {data.map((data, index) =>
-                day < data.date.toString().substring(8, 10) && month < data.date.toString().substring(6, 7) &&
-                <option key={index} value={data._id}>{data.description}</option>
-            )}
+            {data.map((data, index) => {
+                const date = validateNewDate(data.date);//Convertimos la fecha en DATE para sacar dia y mes
+                return (
+                    day < date.getDate().toString() && month <= date.getMonth() &&
+                    <option key={index} value={data._id}>{data.description}</option>
+                )
+            })}
 
         </select>
     )

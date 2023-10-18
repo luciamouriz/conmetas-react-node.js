@@ -47,22 +47,20 @@
 
     }
 
-    .all-goals {
-        display: flex;
-        flex-wrap: wrap;
-
-        .line {
-            flex-basis: 100%;
-            margin-top: 20px;
-            margin-bottom: 20px;
-            opacity: 0.3;
-        }
+    .goals-goals {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+        margin-top: 40px;
 
         .line-goals {
-            width: 50px;
-            height: 0.1px;
+            border: none;
+            border-top: 1px solid var(--primary-color);
             align-self: center;
-            flex-wrap: nowrap;
+            justify-self: center;
+            transform: rotate(90deg);
+            width: 15%;
+
         }
 
         /* .goals-long-goals {

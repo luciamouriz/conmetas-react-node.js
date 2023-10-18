@@ -71,6 +71,7 @@ function setupRoutes(io, gfs) {
     }
   })
 
+  //Borrar la imagen pasando el ID
   router.delete('/upload/:id', async (req, res) => {
     const id = req.params.id;
     try {
