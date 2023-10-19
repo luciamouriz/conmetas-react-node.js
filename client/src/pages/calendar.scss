@@ -64,7 +64,7 @@
             padding: 1px 4px;
             color: var(--primary-color);
             cursor: pointer;
-            @include conf.hover-button;
+            @include conf.btn-primary-hover;
         }
 
         .buttons {
@@ -84,7 +84,7 @@
                 border-radius: var(--border-radius-small);
                 text-transform: uppercase;
                 cursor: pointer;
-                @include conf.hover-button;
+                @include conf.btn-primary-hover;
             }
 
         }

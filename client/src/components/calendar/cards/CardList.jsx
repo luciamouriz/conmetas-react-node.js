@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import download from "../../../assets/download.svg";
 import link from "../../../assets/link.svg";
-import { ButtonsEditDelete } from '../../buttons/edit-delete/ButtonsEditDelete';
-import { dayToday, downloadDocument, monthToday, urlDownload } from "../../../generic";
+import { dayToday, downloadDocument, monthToday } from "../../../generic";
 import { ButtonEditGoal } from '../../buttons/edit-delete/ButtonEditGoal';
 import { ButtonDeleteGoal } from '../../buttons/edit-delete/ButtonDeleteGoal';
 
@@ -65,8 +64,8 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar, cal
                             <div className='activities'>
                                 {miniCalendar ?
                                     <div className={`activity`}>
-                                        {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
-                                        {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />}
+                                       {/*  {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
+                                        {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />} */}
                                     </div> :
                                     filteredActivitiesLong.map((activity) => (
                                         goal2._id === activity.ref_goal &&
@@ -107,8 +106,8 @@ export const CardList = (day, month, year, data, activeButton, miniCalendar, cal
                                         <div className='activities'>
                                             {miniCalendar ?
                                                 <div className={`activity`}>
-                                                    {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
-                                                    {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />}
+                                                  {/*   {activityTrue && activityTrue.ref_file && <img src={download} alt={"Descarga"} />}
+                                                    {activityTrue && activityTrue.link && <img src={link} alt={"Enlace"} />} */}
                                                 </div> :
                                                 filteredActivitiesShort.map((activity) => (
                                                     goal1._id === activity.ref_goal &&

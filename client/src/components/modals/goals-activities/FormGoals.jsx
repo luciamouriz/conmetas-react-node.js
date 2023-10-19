@@ -204,7 +204,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
 
 
-    const handleAddGoal = (longGoal) => {
+    const handleAddGoal = async (longGoal) => {
 
         const randomcolor = randomColor({
             luminosity: 'light',
@@ -227,12 +227,15 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
             } else {
 
+                const response =  await getApi(selectCombo,pathLongGoal)
+
                 const dataShortGoal = {
                     "description": inputDesc,
                     "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
                     "start_time": inputHour1,
                     "end_time": inputHour2,
                     "radio": inputRadio,
+                    "color": response.data.color,
                     "ref_long_goals": selectCombo,
                     "ref_user": localStorage.getItem('user_id')
 

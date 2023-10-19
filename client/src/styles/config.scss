@@ -41,15 +41,26 @@
 }
 
 
-@mixin hover-button {
+@mixin btn-primary-hover {
 
     &:hover {
         background-color: var(--primary-color-light);
         color: var(--primary-color);
-        border: 0 solid;
+        border: 1px solid var(--primary-color);
     }
 
 }
+
+@mixin btn-secondary-hover {
+
+    &:hover {
+        background-color: var(--secondary-color-light);
+        color: var(--secondary-color);
+        border-color: var(--secondary-color);
+    }
+
+}
+
 
 @mixin hover-goals {
 

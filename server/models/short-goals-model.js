@@ -18,6 +18,9 @@ const shortGoalsSchema = mongoose.Schema({
         type: String,
         required: true
     },
+    color: {
+        type: String
+    },
     ref_long_goals: {
         type: String,
         required: true

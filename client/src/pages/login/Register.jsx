@@ -90,13 +90,13 @@ export const Register = () => {
                 </div>
                 <div className='privacy-register'>
                     <input type="checkbox" id="privacy" className='checkbox' />
-                    <label htmlFor='privacy'>Acepto la  <Link to="/politica-privacidad">Política de Privacidad</Link>  y los   <br /> <Link to="/politica-privacidad">Términos de Servicio</Link></label>
+                    <label htmlFor='privacy'>Acepto la  <Link to="/politica-privacidad">Política de Privacidad</Link>  y los <Link to="/politica-privacidad">Términos de Servicio</Link></label>
                 </div>
                 <div className='validate'>{validate}</div>
-                <div className='buttons-login'>
+                <div className='btn-login'>
                     <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                     <Link to="/">
-                        <SecondaryButton name={"Inicia sesión"} />
+                        <SecondaryButton name={"<- Volver a Inicio de sesion"} />
                     </Link>
                 </div>
             </div>

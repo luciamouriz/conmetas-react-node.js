@@ -37,7 +37,7 @@
             font-size: 1.2rem;
             padding: 2px 6px;
             color: var(--white-color);
-            @include conf.hover-button;
+            @include conf.btn-primary-hover;
         }
 
         .icon-add,

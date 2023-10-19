@@ -155,16 +155,7 @@ export const MyDay = ({ isDesktop }) => {
             * Entonces al encontrar la primera se devuelve y asi, solo 1 por 1.*/ }
           {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
             const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
-            //Añadir color de los objetivos largos a los cortos
-            let color;
-            dataLongGoals.map((goal2) => {
-              if (goal2._id === goal.ref_long_goals) {
-                color = goal2.color
-              } else {
-                color = goal.color
-              }
-            })
-            return (<CardActivity goal={goal} activity={activity} color={color} />)
+            return (<CardActivity goal={goal} activity={activity} />)
           })}
         </Slider>
       </div>

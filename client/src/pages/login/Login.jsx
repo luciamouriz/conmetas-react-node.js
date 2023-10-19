@@ -75,7 +75,7 @@ export const Login = () => {
                     <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
                 </div>
                 <div className='error-login'>{validation}</div>
-                <div className='buttons-login'>
+                <div className='btn-login'>
                     <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                     <Link to="/register">
                         <SecondaryButton name={"Registrate"} />

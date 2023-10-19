@@ -4,7 +4,16 @@
 
 .btn-edit-goal,
 .btn-delete-goal {
-   cursor: pointer;
+    cursor: pointer;
+    filter: brightness(32);
+
+    img {
+        width: 30px;
+    }
+
+    &:hover {
+        filter: none;
+    }
 }
 
 
@@ -20,7 +29,7 @@
     border-radius: 3px;
     font-family: var(--font-montserratAlter);
     cursor: pointer;
-    @include conf.hover-button;
+    @include conf.btn-primary-hover;
 }
 
 .btn-cancel-delete {

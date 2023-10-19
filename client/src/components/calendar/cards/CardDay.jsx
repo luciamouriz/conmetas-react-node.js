@@ -1,6 +1,5 @@
 import { ButtonAdd } from '../../buttons/add/ButtonAdd'
 import { ButtonAddDisabled } from '../../buttons/add/ButtonAddDisabled'
-import { ButtonSeeMore } from '../../buttons/see-more/ButtonSeeMore'
 import { Card } from './Card';
 import { CardList } from './CardList';
 
@@ -23,7 +22,7 @@ export const CardDay = ({ day, month, year, classname, data, calendarMobile }) =
             cuando los dias esten activos, luego otro control para que en el calendario completo se añada la descripcion completa
             de metas */}
                     {CardList(day, month, year, data, classname !== "disabled" ? true : false, true, false)}
-                    <ButtonSeeMore day={day} />
+                   {/*  <ButtonSeeMore day={day} /> */}
                 </Card>
             }
         </>

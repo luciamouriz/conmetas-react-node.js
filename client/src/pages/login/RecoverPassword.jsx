@@ -21,7 +21,7 @@ export const RecoverPassword = () => {
                     <label>Email o nombre de usuario</label>
                     <Input type={"text"} onChange={handlePassword} />
                 </div>
-                <div className='buttons-password'>
+                <div className='btn-password'>
                     <PrimaryButton name={"Restablecer contraseña"} />
                     <Link to="/">
                         <SecondaryButton name={"Volver"} />
