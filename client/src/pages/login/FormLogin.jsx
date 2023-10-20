@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom"
+
 import imgLogin from "../../assets/logo-login.svg"
-import { Footer } from "../../components/footer/Footer"
 
 export const FormLogin = ({ children, title }) => {
     {/* <div className='login-grid'>

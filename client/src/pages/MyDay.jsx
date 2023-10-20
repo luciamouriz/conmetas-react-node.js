@@ -17,6 +17,7 @@ import platformIcons from '../platformIcons';
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { Link } from 'react-router-dom';
 
 
 export const MyDay = ({ isDesktop }) => {
@@ -150,14 +151,15 @@ export const MyDay = ({ isDesktop }) => {
       </div>
       <div className='myday-activity'>
         <h3 className='title'><img src={triangle} className='icon-triangle' /> Ultimas actividades añadidas </h3>
-        <Slider {...settings}>
-          {/** Primera coincidencia de 1 actividad por meta para que salgan todas las actividades de esa meta
+        {filteredActivitiesActivities.length > 0 ?
+          <Slider {...settings}>
+            {/** Primera coincidencia de 1 actividad por meta para que salgan todas las actividades de esa meta
             * Entonces al encontrar la primera se devuelve y asi, solo 1 por 1.*/ }
-          {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
-            const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
-            return (<CardActivity goal={goal} activity={activity} />)
-          })}
-        </Slider>
+            {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
+              const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
+              return (<CardActivity goal={goal} activity={activity} />)
+            })}
+          </Slider> : <p className='no-activity'>TODAVIA NO TIENES ACTIVIDADES ASOCIADAS A NINGUNA META FINAL O META CORTA</p>}
       </div>
       <div className='myday-panel'>
         <h3 className='title'><img src={triangle} className='icon-triangle' /> Panel Motivacional
@@ -171,11 +173,11 @@ export const MyDay = ({ isDesktop }) => {
           {/* Recorremos el objeto de imagenes [clave, valor] que esta en el archivo platformIcons.js, 
           despues asignamos la clave en imageLinks porque van a coincidir en nombre, por eso es 
           IMPORTANTE, añadir el nombre igual en la imagen y en bse de datos, asi se hara automaticamente si queremos añadir mas redes*/}
-          {Object.entries(platformIcons).map(([platform, icon]) => (
+          {imageLinks ? Object.entries(platformIcons).map(([platform, icon]) => (
             <a href={`${imageLinks[platform]}`} target="_blank">
               <img key={platform} src={icon} alt={platform} />
             </a>
-          ))}
+          )) : <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
 
         </div>
       </div>

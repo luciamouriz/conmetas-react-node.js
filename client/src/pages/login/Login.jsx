@@ -2,10 +2,9 @@ import { Input } from '../../components/inputs/Input'
 import { PrimaryButton } from '../../components/buttons/PrimaryButton'
 import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link, useNavigate } from 'react-router-dom'
-import { getApi } from '../../data/getApi'
 import { useEffect, useState } from 'react'
 import { FormLogin } from './FormLogin'
-import { pathLogin, pathUserEmail, pathUsers, pathUsersUser } from '../../generic'
+import { pathLogin } from '../../generic'
 import { addApi } from '../../data/addApi'
 
 export const Login = () => {
@@ -14,7 +13,7 @@ export const Login = () => {
 
     const [inputUser, setInputUser] = useState('');
     const [inputPassword, setInputPassword] = useState('');
-    const [validation, setValidation] = useState('');
+    const [validate, setValidate] = useState('');
     const navigate = useNavigate();
 
 
@@ -56,7 +55,7 @@ export const Login = () => {
 
 
         }).catch(error => {
-            setValidation('Credenciales inválidas. Por favor, verifica tu usuario y contraseña.');
+            setValidate('Credenciales inválidas. Por favor, verifica tu usuario y contraseña.');
         });
 
 
@@ -74,7 +73,7 @@ export const Login = () => {
                     <label>Contraseña</label>
                     <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
                 </div>
-                <div className='error-login'>{validation}</div>
+                <div className={validate && 'error-login'}>{validate}</div>
                 <div className='btn-login'>
                     <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                     <Link to="/register">

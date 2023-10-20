@@ -16,7 +16,7 @@
             bottom: 15%;
             width: 25%;
             align-self: flex-end;
-            
+
         }
     }
 
@@ -53,6 +53,19 @@
 .myday-links {
     padding: 20px;
 
+    .no-links {
+        width: 100%;
+        border: 1px solid var(--gray-dark);
+        padding: 50px;
+        text-align: center;
+        border-radius: var(--border-radius-medium);
+        color: var(--gray-dark);
+        a{
+            font-weight: 500;
+            color: var(--primary-color)
+        }
+    }
+
     .img-links {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -72,6 +85,13 @@
     padding: 20px;
     margin-top: 22px;
 
+    .no-activity {
+        border: 1px solid var(--gray-dark);
+        padding: 10rem;
+        text-align: center;
+        border-radius: var(--border-radius-medium);
+        color: var(--gray-dark)
+    }
 }
 
 .myday-grid-blue {
