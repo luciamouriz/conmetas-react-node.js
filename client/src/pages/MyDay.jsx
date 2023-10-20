@@ -4,7 +4,7 @@ import summer from "../assets/summer.svg";
 import winter from "../assets/winter.svg";
 import autumn from "../assets/autumn.svg";
 import spring from "../assets/spring.svg";
-import { months, dayToday, monthToday, yearToday, pathUsers, pathUserLinks, user_id, monthTodayN } from "../generic";
+import { months, dayToday, monthToday, yearToday, pathUserLinks, monthTodayN } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';
@@ -26,12 +26,14 @@ export const MyDay = ({ isDesktop }) => {
   const dataLongGoals = getLongGoals();
   const dataActivities = getActivities();
   const [imageLinks, setImageLinks] = useState([])
+  const userID = localStorage.getItem('user_id')
 
   useEffect(() => {
 
     getApi(localStorage.getItem("user_id"), pathUserLinks).then((response) => {
       const newData = response.data.filter((d) => d);
       setImageLinks(newData[0]);
+      console.log(newData[0])
     })
 
   }, []);
@@ -82,17 +84,17 @@ export const MyDay = ({ isDesktop }) => {
   //Filtrado de los objetivos
 
   const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
-    return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+    return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
   });
 
   const filteredLongGoalsActivities = dataLongGoals.filter((goal) => {
-    return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+    return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
   });
 
   const goalsMix = filteredShortGoalsActivities.concat(filteredLongGoalsActivities)
 
   const filteredActivitiesActivities = dataActivities.filter((activity) => {
-    return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+    return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === userID);
   });
 
   let settings = {
@@ -174,6 +176,7 @@ export const MyDay = ({ isDesktop }) => {
           despues asignamos la clave en imageLinks porque van a coincidir en nombre, por eso es 
           IMPORTANTE, añadir el nombre igual en la imagen y en bse de datos, asi se hara automaticamente si queremos añadir mas redes*/}
           {imageLinks ? Object.entries(platformIcons).map(([platform, icon]) => (
+            imageLinks[platform] !== undefined &&
             <a href={`${imageLinks[platform]}`} target="_blank">
               <img key={platform} src={icon} alt={platform} />
             </a>

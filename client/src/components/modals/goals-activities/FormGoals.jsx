@@ -11,7 +11,7 @@ import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
 import { deleteApi } from '../../../data/deleteApi';
-import { pathActivities, pathLongGoal, pathShortGoal, user_id } from '../../../generic';
+import { pathActivities, pathLongGoal, pathShortGoal} from '../../../generic';
 
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {

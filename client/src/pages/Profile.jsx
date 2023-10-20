@@ -9,16 +9,19 @@ import github from "../assets/github.svg"
 import twitter from "../assets/twitter.svg"
 import notion from "../assets/notion.svg"
 import pinterest from "../assets/pinterest.svg"
+import success from "../assets/success.svg"
 import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { getApi } from '../data/getApi';
-import { pathUserLinks, pathUsers, urlView, user_id } from '../generic';
+import { pathUserLinks, pathUsers, urlView } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
 import { validateEmail } from '../validations';
 import { Link } from 'react-router-dom';
 import { addApi } from '../data/addApi'
+import { SecondaryButton } from '../components/buttons/SecondaryButton'
+import ScrollToTop from '../components/ScrollToTop'
 
 export const Profile = () => {
 
@@ -53,7 +56,7 @@ export const Profile = () => {
   useEffect(() => {
 
     //Obtenemos datos del usuario
-    getApi(user_id, pathUsers).then((response) => {
+    getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
       response.data.ref_img ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
       setRefImg(response.data.ref_img)
       setDataPassword(response.data.password)
@@ -64,7 +67,7 @@ export const Profile = () => {
     })
 
     //Obtenemos enlaces del usuario
-    getApi(user_id, pathUserLinks).then((response) => {
+    getApi(localStorage.getItem('user_id'), pathUserLinks).then((response) => {
       setInputFacebook(response.data[0].facebook)
       setInputInstagram(response.data[0].instagram)
       setInputLinkedin(response.data[0].linkedin)
@@ -87,31 +90,32 @@ export const Profile = () => {
     if (validateEmail(inputEmail) === false) {
       setValidate("Por favor, ingresa un email válido.");
       res = false;
-    } else
-      if (inputCurrentPassword != "" || inputPassword != "" || inputRepeatPassword != "") {
-        if (dataPassword !== inputCurrentPassword) {
-          setValidate("La contraseña no es la que usted tiene actualmente.")
-          res = false;
-        } else if (!hasMinimumLength) {
-          setValidate("La contraseña nueva debe tener al menos 8 caracteres.");
-          res = false;
-        } else if (!hasNumber) {
-          setValidate("La contraseña nueva debe contener al menos un número.");
-          res = false;
-        } else if (!hasUppercase) {
-          setValidate("La contraseña nueva debe contener al menos una letra mayúscula.");
-          res = false;
-        } else if (inputPassword != inputRepeatPassword) {
-          setValidate("La contraseña nueva y repetir contraseña deben ser iguales.");
-          res = false;
-        } else {
-          setValidate("")
-          res = true;
-        }
 
+    } else if (inputCurrentPassword != "" || inputPassword != "" || inputRepeatPassword != "") {
+
+      if (dataPassword !== inputCurrentPassword) {
+        setValidate("La contraseña no es la que usted tiene actualmente.")
+        res = false;
+      } else if (!hasMinimumLength) {
+        setValidate("La contraseña nueva debe tener al menos 8 caracteres.");
+        res = false;
+      } else if (!hasNumber) {
+        setValidate("La contraseña nueva debe contener al menos un número.");
+        res = false;
+      } else if (!hasUppercase) {
+        setValidate("La contraseña nueva debe contener al menos una letra mayúscula.");
+        res = false;
+      } else if (inputPassword != inputRepeatPassword) {
+        setValidate("La contraseña nueva y repetir contraseña deben ser iguales.");
+        res = false;
       } else {
+        setValidate("")
         res = true;
       }
+
+    } else {
+      res = true;
+    }
 
 
     return res;
@@ -153,17 +157,21 @@ export const Profile = () => {
         email: inputEmail
       }
 
-      getApi(localStorage.getItem('user_id'), "users").then((res) => {
+      /**
+       * Obtenemos los campos del usuario, si ref_links es vacio entonces se añadiran los campos correspondientes
+       * sino solo se actualizara
+      */
+      getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
         if (res.data.ref_links === "") {
           addApi(dataLinks, pathUserLinks).then((reslinks) => {
-            updateApi({ ref_links: reslinks.data._id }, "users", localStorage.getItem('user_id'))
+            updateApi({ ref_links: reslinks.data._id }, pathUsers, localStorage.getItem('user_id'))
           })
         } else {
           if (selectedFile || refImg === "") {
             deleteApi("file/upload", refImg)
             axios.post('file/upload', formData).then((response) => {
               dataUser.ref_img = response.data.id
-              updateApi(dataUser, pathUsers, user_id).then((res) => {
+              updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
                 const dataLinks = {
                   facebook: inputFacebook,
                   instagram: inputInstagram,
@@ -176,24 +184,27 @@ export const Profile = () => {
                   notion: inputNotion
                 }
                 updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-                window.location.reload();
+                window.scrollTo(0, 0);
                 setConfirmation(true)
+                setValidate('');
               })
             })
 
           } else {
-            updateApi(dataUser, pathUsers, user_id).then((res) => {
+            updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
               updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-              window.location.reload();
-              setConfirmation(true)
+              window.scrollTo(0, 0);
+              setConfirmation(true);
+              setValidate('');
             })
 
           }
         }
       })
 
-
-      /*  }) */
+    } else {
+      window.scrollTo(0, 0);
+      setConfirmation(false)
     }
   }
 
@@ -212,17 +223,18 @@ export const Profile = () => {
       </p> */}
       {showModalDeleteUser && <div className='modal-delete-user'>
         <h4>Eliminar Cuenta</h4>
-        <p>¿Estas seguro de eliminar tu cuenta? Se eliminara permanentemente</p>
+        <p>¿Esta seguro de que desea eliminar su cuenta? <br /> Se eliminaran todas las metas, actividades y datos personales.</p>
         <div className='buttons'>
-          <button onClick={handleDeleteUser}>Aceptar</button>
-          <button onClick={(e) => setShowModalDeleteUser(false)}>Cancelar</button>
+          <PrimaryButton name={"Aceptar"} handleClick={handleDeleteUser} />
+          <SecondaryButton name={"Cancelar"} handleClick={(e) => setShowModalDeleteUser(false)} />
+
         </div>
       </div>}
 
       <div className='page-profile'>
-        <p className='success'>{confirmation && "Guardado"}</p>
-        
         <h2>Usuario/{inputUser}</h2>
+        {validate && <div className='validate'>{validate}</div>}
+        {confirmation && <div className='save-success'><img src={success} /> Guardado</div>}
         <div className='profile'>
           <div className='photo'>
             {selectedImage && (<img src={selectedImage} alt="Selected" />)}
@@ -250,7 +262,6 @@ export const Profile = () => {
             <Input type={"password"} onChange={(e) => setInputRepeatPassword(e.target.value)} />
           </div>
         </div>
-        <div className='validate'>{validate}</div>
 
         <h2>Enlaces</h2>
         <div className='links'>
@@ -280,6 +291,7 @@ export const Profile = () => {
           </div>
         </div>
 
+
         <h2>Acerca de</h2>
         <div className='about'>
           <Link to="/politica-privacidad">Politica de privacidad</Link>
@@ -288,10 +300,11 @@ export const Profile = () => {
         </div>
 
         <h2>Eliminar cuenta</h2>
-        <div className='button-delete'>
+        <div className='btn-delete'>
           <button onClick={(e) => setShowModalDeleteUser(true)}>Eliminar cuenta</button>
         </div>
-          <PrimaryButton name={"Guardar configuración"} handleClick={handleSave} />
+
+        <PrimaryButton name={"Guardar configuración"} handleClick={handleSave} />
       </div>
     </main>
   )

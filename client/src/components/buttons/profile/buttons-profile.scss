@@ -4,6 +4,9 @@
     padding: 4px 4px;
     font-family: var(--font-montserrat);
     color: var(--primary-color);
+    border-radius: var(--border-radius-small);
+    width: 200px;
+    font-size: 1rem;
     cursor: pointer;
 
     &:hover {

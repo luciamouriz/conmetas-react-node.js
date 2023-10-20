@@ -1,6 +1,7 @@
 import React from 'react'
 
 export const ButtonSignOff = () => {
+    
     const handleSignOff = () => {
         localStorage.clear();
         location.href = "/";

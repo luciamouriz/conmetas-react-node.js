@@ -71,7 +71,7 @@ export const Header = ({ isDesktop }) => {
                         <img src={image} />
                         <p>@{localStorage.getItem('user_name')}</p>
                     </button>
-                    {showButtons && <div className="header-buttons-profile" /* onMouseLeave={() => setShowButtons(false)} */ >
+                    {showButtons && <div className="header-buttons-profile" onMouseLeave={() => setShowButtons(false)} >
                         <ButtonConfig />
                         <ButtonSignOff />
                     </div>}

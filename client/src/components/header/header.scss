@@ -40,6 +40,7 @@ header {
             height: 40px;
             border-radius: 1px;
             object-fit: cover;
+            cursor: pointer;
         }
 
     }
@@ -48,12 +49,12 @@ header {
         position: absolute;
         top: 90%;
         right: 2%;
-        width: 40%;
         padding: 10px;
         background: var(--white-color);
         box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.14);
         border-radius: var(--border-radius-medium);
         z-index: 300;
 
+        
     }
 }

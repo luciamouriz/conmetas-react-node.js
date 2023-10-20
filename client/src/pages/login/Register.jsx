@@ -50,7 +50,8 @@ export const Register = () => {
             "name": inputName,
             "surname": inputSurname,
             "password": inputPassword,
-            "date": dateString
+            "date": dateString,
+            "ref_links": ''
         };
 
         validateInput() &&

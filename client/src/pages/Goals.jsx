@@ -9,6 +9,7 @@ import { Combobox } from "../components/combobox/Combobox";
 import { getLongGoals } from "../data/getLongGoals";
 import { Input } from "../components/inputs/Input";
 import { getShortGoals } from "../data/getShortGoals";
+import { Link } from "react-router-dom";
 
 export const Goals = () => {
 
@@ -160,27 +161,29 @@ export const Goals = () => {
                         {/*  <img src={arrowGoals} /> */}
                     </span>
                 </div>
-                {dataLongGoal.map((goal) => (
-                    <div className="goals-goals">
-                        <div className="goals-long-goals" style={{ backgroundColor: goal.color }}>
-                            <p className="date">{validateDate(goal.date)}</p>
-                            <p className="description">{goal.description}</p>
+                {dataLongGoal.length > 0 ?
+                    dataLongGoal.map((goal) => (
+                        <div className="goals-goals">
+                            <div className="goals-long-goals" style={{ backgroundColor: goal.color }}>
+                                <p className="date">{validateDate(goal.date)}</p>
+                                <p className="description">{goal.description}</p>
+                            </div>
+                            {dataShortGoal.map((goal2) => (
+                                goal2.ref_long_goals === goal._id &&
+                                <>
+                                    <span className="line-goals"></span>
+                                    <div className="goals-short-goals">
+                                        <p className="description-short" style={{ backgroundColor: goal2.color }}>{goal2.description}</p>
+                                        <p className="date-short" style={{ backgroundColor: "white" }}>{validateDate(goal2.date)}</p>
+                                    </div>
+                                </>
+
+                            ))}
+
                         </div>
-                        {dataShortGoal.map((goal2) => (
-                            goal2.ref_long_goals === goal._id &&
-                            <>
-                                <span className="line-goals"></span>
-                                <div className="goals-short-goals">
-                                    <p className="description-short" style={{ backgroundColor: goal.color }}>{goal2.description}</p>
-                                    <p className="date-short" style={{ backgroundColor: "white" }}>{validateDate(goal2.date)}</p>
-                                </div>
-                            </>
 
-                        ))}
-                     
-                    </div>
-
-                ))}
+                    ))
+                    : <p className="no-goals">NO HAY NIGNUNA META. <br/> AÑADE UNA META EN <Link to={'/calendar'}>CALENDARIO</Link></p>}
 
             </div>
 

@@ -9,6 +9,17 @@
 
 }
 
+.no-activities {
+    width: 100%;
+    border: 1px solid var(--gray-dark);
+    padding: 10rem 0;
+    text-align: center;
+    margin-top: 50px;
+    border-radius: var(--border-radius-medium);
+    color: var(--gray-dark);
+    line-height: 60px;
+}
+
 .page-activities {
     padding: 30px;
 }

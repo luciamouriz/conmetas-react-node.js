@@ -7,13 +7,15 @@ import { Combobox } from "../components/combobox/Combobox";
 import { Input } from "../components/inputs/Input";
 import imgSearch from "../assets/search.svg";
 import { useEffect, useState } from "react";
-import { user_id } from "../generic";
+import { Link } from "react-router-dom";
 
 export const Activities = () => {
 
     const dataActivities = getActivities()
     const dataLongGoals = getLongGoals()
     const dataShortGoals = getShortGoals()
+    const userID = localStorage.getItem('user_id')
+
     //UI
     const [comboboxLongGoals, setComboboxLongGoals] = useState('0');
     const [comboboxShortGoals, setComboboxShortGoals] = useState('0');
@@ -27,12 +29,12 @@ export const Activities = () => {
 
 
     const selectFilteredShortGoals = dataShortGoals.filter((goal) => {
-        return (dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id) &&
+        return (dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID) &&
             comboboxLongGoals === goal.ref_long_goals);
     });
 
     const selectFilteredLongGoals = dataLongGoals.filter((goal) => {
-        return (dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id))
+        return (dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID))
     });
 
 
@@ -62,17 +64,17 @@ export const Activities = () => {
 
 
     const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
-        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
     });
 
     const filteredLongGoalsActivities = dataLongGoals.filter((goal) => {
-        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
     });
 
     const goalsMix = filteredShortGoalsActivities.concat(filteredLongGoalsActivities)
 
     const filteredActivitiesActivities = dataActivities.filter((activity) => {
-        return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === user_id);
+        return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === userID);
     });
 
     return (
@@ -102,21 +104,13 @@ export const Activities = () => {
                         </div>
                     </div>
                 </div>
-                <div className="all-activities">
-                    {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
-                        const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
-                        //Añadir color de los objetivos largos a los cortos
-                        let color;
-                        dataLongGoals.map((goal2) => {
-                            if (goal2._id === goal.ref_long_goals) {
-                                color = goal2.color
-                            } else {
-                                color = goal.color
-                            }
-                        })
-                        return (<CardActivity goal={goal} activity={activity} color={color} />)
-                    })}
-                </div>
+                {filteredActivitiesActivities.length > 0 ?
+                    <div className="all-activities">
+                        {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
+                            const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
+                            return (<CardActivity goal={goal} activity={activity} />)
+                        })}
+                    </div> : <p className="no-activities">NO HAY NINGUNA ACTIVIDAD. <br/>AÑADE UNA ACTIVIDAD ASOCIADA A UNA META EN <Link to={"/calendar"}>CALENDARIO</Link></p>}
             </div>
         </main>
     )
