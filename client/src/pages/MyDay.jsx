@@ -27,13 +27,13 @@ export const MyDay = ({ isDesktop }) => {
   const dataActivities = getActivities();
   const [imageLinks, setImageLinks] = useState([])
   const userID = localStorage.getItem('user_id')
+  let linksExist = false;
 
   useEffect(() => {
 
     getApi(localStorage.getItem("user_id"), pathUserLinks).then((response) => {
       const newData = response.data.filter((d) => d);
-      setImageLinks(newData[0]);
-      console.log(newData[0])
+      setImageLinks(response.data[0]);
     })
 
   }, []);
@@ -131,7 +131,8 @@ export const MyDay = ({ isDesktop }) => {
     } else {
       return <img src={winter} alt="Invierno" />;
     }
-  }
+  } 
+  
 
   return (
     <main>
@@ -172,19 +173,24 @@ export const MyDay = ({ isDesktop }) => {
       <div className='myday-links'>
         <h3 className='title'><img src={triangle} className='icon-triangle' /> Enlaces de interes </h3>
         <div className='img-links'>
+
           {/* Recorremos el objeto de imagenes [clave, valor] que esta en el archivo platformIcons.js, 
           despues asignamos la clave en imageLinks porque van a coincidir en nombre, por eso es 
-          IMPORTANTE, añadir el nombre igual en la imagen y en bse de datos, asi se hara automaticamente si queremos añadir mas redes*/}
-          {imageLinks ? Object.entries(platformIcons).map(([platform, icon]) => (
-            imageLinks[platform] !== undefined &&
-            <a href={`${imageLinks[platform]}`} target="_blank">
-              <img key={platform} src={icon} alt={platform} />
-            </a>
-          )) : <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
+          IMPORTANTE, añadir el nombre igual en la imagen y en bse de datos, asi se hara automaticamente si queremos añadir mas enlaces*/}
 
+          {imageLinks ? Object.entries(platformIcons).map(([platform, icon]) => {
+            if (imageLinks[platform] !== undefined && imageLinks[platform] !== "") {
+              linksExist = true; // Si al menos un enlace cumple la condición, establece linksExist en true
+              return (
+                <a href={`${imageLinks[platform]}`} target="_blank">
+                  <img key={platform} src={icon} alt={platform} />
+                </a>
+              );
+            }
+          }) : <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
+          {!linksExist && <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
         </div>
       </div>
-
     </main>
   )
 }

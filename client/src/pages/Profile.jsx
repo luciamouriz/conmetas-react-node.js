@@ -13,7 +13,7 @@ import success from "../assets/success.svg"
 import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { getApi } from '../data/getApi';
-import { pathUserLinks, pathUsers, urlView } from '../generic';
+import { pathLogin, pathUserLinks, pathUsers, urlView } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
@@ -22,13 +22,13 @@ import { Link } from 'react-router-dom';
 import { addApi } from '../data/addApi'
 import { SecondaryButton } from '../components/buttons/SecondaryButton'
 import ScrollToTop from '../components/ScrollToTop'
+import { TertiaryButton } from '../components/buttons/TertiaryButton'
 
 export const Profile = () => {
 
   const [inputCurrentPassword, setInputCurrentPassword] = useState('');
   const [inputPassword, setInputPassword] = useState('');
   const [inputRepeatPassword, setInputRepeatPassword] = useState('');
-  const [dataPassword, setDataPassword] = useState('');
   const [inputUser, setInputUser] = useState('');
   const [inputName, setInputName] = useState('');
   const [inputEmail, setInputEmail] = useState('');
@@ -59,7 +59,6 @@ export const Profile = () => {
     getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
       response.data.ref_img ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
       setRefImg(response.data.ref_img)
-      setDataPassword(response.data.password)
       setInputUser(response.data.user)
       setInputSurname(response.data.surname)
       setInputName(response.data.name)
@@ -86,17 +85,23 @@ export const Profile = () => {
     const hasMinimumLength = inputPassword.length >= 8;
     const hasNumber = /[0-9]/.test(inputPassword);
     const hasUppercase = /[A-Z]/.test(inputPassword);
+    const data = {
+      "user": inputUser,
+      "password": inputCurrentPassword
+    };
+
+    addApi(data, pathLogin).catch(error => {
+      setValidate('La contraseña no es la que usted tiene actualmente.');
+    });
+
 
     if (validateEmail(inputEmail) === false) {
       setValidate("Por favor, ingresa un email válido.");
       res = false;
 
-    } else if (inputCurrentPassword != "" || inputPassword != "" || inputRepeatPassword != "") {
+    } else if (inputCurrentPassword !== "" || inputPassword != "" || inputRepeatPassword != "") {
 
-      if (dataPassword !== inputCurrentPassword) {
-        setValidate("La contraseña no es la que usted tiene actualmente.")
-        res = false;
-      } else if (!hasMinimumLength) {
+      if (!hasMinimumLength) {
         setValidate("La contraseña nueva debe tener al menos 8 caracteres.");
         res = false;
       } else if (!hasNumber) {
@@ -154,7 +159,8 @@ export const Profile = () => {
         user: inputUser,
         name: inputName,
         surname: inputSurname,
-        email: inputEmail
+        email: inputEmail,
+        password: inputPassword
       }
 
       /**
@@ -167,11 +173,13 @@ export const Profile = () => {
             updateApi({ ref_links: reslinks.data._id }, pathUsers, localStorage.getItem('user_id'))
           })
         } else {
+          //Si hemos cargado una imagen nueva
           if (selectedFile || refImg === "") {
-            deleteApi("file/upload", refImg)
-            axios.post('file/upload', formData).then((response) => {
-              dataUser.ref_img = response.data.id
+            deleteApi("file/upload", refImg) //Borramos la que teniamos 
+            axios.post('file/upload', formData).then((response) => { //y generamos otra nueva en uploads.files
+              dataUser.ref_img = response.data.id //Añadimos el nuevo id de la imagen
               updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
+
                 const dataLinks = {
                   facebook: inputFacebook,
                   instagram: inputInstagram,
@@ -183,7 +191,10 @@ export const Profile = () => {
                   codepen: inputCodePen,
                   notion: inputNotion
                 }
+
                 updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+
+                //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
                 window.scrollTo(0, 0);
                 setConfirmation(true)
                 setValidate('');
@@ -193,6 +204,7 @@ export const Profile = () => {
           } else {
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
               updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+               //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
               window.scrollTo(0, 0);
               setConfirmation(true);
               setValidate('');
@@ -221,13 +233,14 @@ export const Profile = () => {
         <span>Mi Usuario</span><br />
         {inputUser}
       </p> */}
+      {showModalDeleteUser && <div className='bg-block-main'></div>}
       {showModalDeleteUser && <div className='modal-delete-user'>
-        <h4>Eliminar Cuenta</h4>
-        <p>¿Esta seguro de que desea eliminar su cuenta? <br /> Se eliminaran todas las metas, actividades y datos personales.</p>
+        <div className='title'>Eliminar Cuenta</div>
+        <p>¿Esta seguro de que desea eliminar su cuenta?</p>
+        <p>Se eliminaran todas las metas, actividades y datos personales.</p>
         <div className='buttons'>
-          <PrimaryButton name={"Aceptar"} handleClick={handleDeleteUser} />
+          <TertiaryButton name={"Aceptar"} handleClick={handleDeleteUser} />
           <SecondaryButton name={"Cancelar"} handleClick={(e) => setShowModalDeleteUser(false)} />
-
         </div>
       </div>}
 

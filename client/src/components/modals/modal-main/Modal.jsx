@@ -19,7 +19,7 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
     return (
         <>
             {show &&
-                ReactDOM.createPortal(<div className="main-bg-block">
+                ReactDOM.createPortal(<div className="bg-block-main">
                     <div className="modal-wrapper">
                         <div className='header'>
                             {editOrCreate === "CREATE" ?

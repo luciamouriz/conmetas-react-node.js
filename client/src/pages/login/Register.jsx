@@ -18,6 +18,7 @@ export const Register = () => {
     const [inputSurname, setInputSurname] = useState('');
     const [inputPassword, setInputPassword] = useState('');
     const [inputRPassword, setInputRPassword] = useState('');
+    const [isChecked, setIsChecked] = useState(false);
     const [validate, setValidate] = useState('');
     const [successRegister, setSuccessRegister] = useState(false);
 
@@ -34,6 +35,9 @@ export const Register = () => {
             return false
         } else if (inputPassword !== inputRPassword) {
             setValidate("Las contraseñas no son iguales.")
+            return false
+        } else if (isChecked === false) {
+            setValidate("Tienes que aceptar la Política de Privacidad y Términos de Servicio")
             return false
         }
 
@@ -105,7 +109,7 @@ export const Register = () => {
                     <Input value={inputRPassword} type={"password"} onChange={(e) => setInputRPassword(e.target.value)} />
                 </div>
                 <div className='privacy-register'>
-                    <input type="checkbox" id="privacy" className='checkbox' />
+                    <input type="checkbox" id="privacy" className='checkbox' checked={isChecked} onChange={(e) => setIsChecked(!isChecked)} />
                     <label htmlFor='privacy'>Acepto la  <Link to="/politica-privacidad">Política de Privacidad</Link>  y los <Link to="/politica-privacidad">Términos de Servicio</Link></label>
                 </div>
                 <div className={validate && 'error-login'}>{validate}</div>

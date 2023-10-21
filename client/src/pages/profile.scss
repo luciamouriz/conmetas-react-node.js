@@ -94,7 +94,7 @@
 
     }
 
-    
+
 
     .links {
         display: flex;
@@ -172,23 +172,26 @@
 .modal-delete-user {
     position: fixed;
     left: 40%;
-    max-width: 30%;
     top: 30%;
     background-color: var(--white-color);
     text-align: center;
     box-shadow: var(--shadow);
     padding-bottom: 30px;
+    font-family: var(--font-montserratAlter);
+    z-index: 100;
+
+    .title {
+        background-color: var(--secondary-color);
+        color: var(--white-color);
+        font-weight: 600;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
 
     p {
         padding: 20px;
-        line-height: 25px;
     }
 
-    h4 {
-        background-color: var(--color-error);
-        padding: 20px;
-        color: var(--white-color)
-    }
 
     .buttons {
         display: flex;

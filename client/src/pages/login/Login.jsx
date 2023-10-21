@@ -37,7 +37,6 @@ export const Login = () => {
     const handleAcceptClick = (e) => {
         e.preventDefault()
         const data = {
-
             "user": inputUser,
             "email": inputUser,
             "password": inputPassword
@@ -50,7 +49,7 @@ export const Login = () => {
             if (userID) {
                 localStorage.setItem('user_id', userID);
                 localStorage.setItem('user_name', userUser);
-                navigate("/calendar");
+                navigate("/myday");
             }
 
 

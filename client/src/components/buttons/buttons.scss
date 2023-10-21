@@ -32,3 +32,18 @@
     gap: 10px;
     @include conf.btn-secondary-hover;
 }
+
+.btn-tertiary {
+    height: 47px;
+    background-color: var(--secondary-color);
+    font-weight: 400;
+    line-height: 21px;
+    font-size: 1rem;
+    text-align: center;
+    color: var(--white-color);
+    border-radius: var(--border-radius-small);
+    font-family: var(--font-montserratAlter);
+    border: 1px solid transparent;
+    cursor: pointer;
+    @include conf.btn-primary-hover;
+}
