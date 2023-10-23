@@ -23,13 +23,20 @@ const userSchema = mongoose.Schema({
         type: String,
         required: true
     },
+    isEmailVerified: {
+        type: Boolean,
+        default: false
+    },
+    motivation: {
+        type: String
+    },
     ref_img: {
         type: String
     },
-    ref_panel:{
+    ref_panel: {
         type: String
     },
-    ref_links:{
+    ref_links: {
         type: String
     }
 

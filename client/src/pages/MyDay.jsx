@@ -187,7 +187,7 @@ export const MyDay = ({ isDesktop }) => {
                 </a>
               );
             }
-          }) : <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
+          }) : <p className='no-links'>2PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
           {!linksExist && <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
         </div>
       </div>

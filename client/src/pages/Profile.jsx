@@ -21,8 +21,8 @@ import { validateEmail } from '../validations';
 import { Link } from 'react-router-dom';
 import { addApi } from '../data/addApi'
 import { SecondaryButton } from '../components/buttons/SecondaryButton'
-import ScrollToTop from '../components/ScrollToTop'
 import { TertiaryButton } from '../components/buttons/TertiaryButton'
+import { TextArea } from '../components/textarea/TextArea'
 
 export const Profile = () => {
 
@@ -42,6 +42,7 @@ export const Profile = () => {
   const [inputYoutube, setInputYoutube] = useState('');
   const [inputTwitter, setInputTwitter] = useState('');
   const [inputCodePen, setInputCodePen] = useState('');
+  const [textArea, setTextArea] = useState('');
   const [selectedImage, setSelectedImage] = useState('');
   const [selectedFile, setSelectedFile] = useState('');
   const [validate, setValidate] = useState('');
@@ -130,6 +131,7 @@ export const Profile = () => {
 
   const handleDeleteUser = () => {
     deleteApi(pathUsers, localStorage.getItem("user_id"))
+    /*FALTA BORRAR LAS METAS LINKS ETC..*/
     setValidate("Cuenta borrada con exito")
     localStorage.clear();
     location.href = "/";
@@ -160,7 +162,8 @@ export const Profile = () => {
         name: inputName,
         surname: inputSurname,
         email: inputEmail,
-        password: inputPassword
+        password: inputPassword,
+        motivation: textArea
       }
 
       /**
@@ -171,6 +174,7 @@ export const Profile = () => {
         if (res.data.ref_links === "") {
           addApi(dataLinks, pathUserLinks).then((reslinks) => {
             updateApi({ ref_links: reslinks.data._id }, pathUsers, localStorage.getItem('user_id'))
+            updateApi(dataUser, pathUsers, localStorage.getItem('user_id'))
           })
         } else {
           //Si hemos cargado una imagen nueva
@@ -198,16 +202,24 @@ export const Profile = () => {
                 window.scrollTo(0, 0);
                 setConfirmation(true)
                 setValidate('');
+                setInputPassword('')
+                setInputRepeatPassword('')
+                setInputCurrentPassword('')
               })
             })
 
           } else {
+
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
+              console.log(res.data)
               updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-               //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
+              //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
               window.scrollTo(0, 0);
               setConfirmation(true);
               setValidate('');
+              setInputPassword('')
+              setInputRepeatPassword('')
+              setInputCurrentPassword('')
             })
 
           }
@@ -268,11 +280,11 @@ export const Profile = () => {
           </div>
           <div className='profile-02'>
             <label>Contraseña Actual</label>
-            <Input type={"password"} onChange={(e) => setInputCurrentPassword(e.target.value)} />
+            <Input type={"password"} value={inputCurrentPassword} onChange={(e) => setInputCurrentPassword(e.target.value)} />
             <label>Nueva Contraseña</label>
-            <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
+            <Input type={"password"} value={inputPassword} onChange={(e) => setInputPassword(e.target.value)} />
             <label>Repetir Nueva Contraseña</label>
-            <Input type={"password"} onChange={(e) => setInputRepeatPassword(e.target.value)} />
+            <Input type={"password"} value={inputRepeatPassword} onChange={(e) => setInputRepeatPassword(e.target.value)} />
           </div>
         </div>
 
@@ -304,16 +316,20 @@ export const Profile = () => {
           </div>
         </div>
 
+        <div className='phrase-motivation'>
+          <h2>Frase Motivacional</h2>
+          <TextArea maxlength={200} onChange={(e) => setTextArea(e.target.value)} />
+        </div>
 
-        <h2>Acerca de</h2>
         <div className='about'>
+          <h2>Acerca de</h2>
           <Link to="/politica-privacidad">Politica de privacidad</Link>
           <Link to="/aviso-legal">Aviso Legal</Link>
           <Link to="/cookies">Politica de cookies</Link>
         </div>
 
-        <h2>Eliminar cuenta</h2>
         <div className='btn-delete'>
+          <h2>Eliminar cuenta</h2>
           <button onClick={(e) => setShowModalDeleteUser(true)}>Eliminar cuenta</button>
         </div>
 

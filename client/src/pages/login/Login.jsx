@@ -4,7 +4,7 @@ import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { FormLogin } from './FormLogin'
-import { pathLogin } from '../../generic'
+import { pathLogin, pathResendConfirmationEmail } from '../../generic'
 import { addApi } from '../../data/addApi'
 
 export const Login = () => {
@@ -14,6 +14,8 @@ export const Login = () => {
     const [inputUser, setInputUser] = useState('');
     const [inputPassword, setInputPassword] = useState('');
     const [validate, setValidate] = useState('');
+    const [confirmation, setConfirmation] = useState('');
+
     const navigate = useNavigate();
 
 
@@ -42,6 +44,7 @@ export const Login = () => {
             "password": inputPassword
         };
 
+
         //recibimos del servidor el id y el usuario, tambien comprueba que la contraseña sea correcta
         addApi(data, pathLogin).then((response) => {
             const userID = response.data.id;
@@ -54,16 +57,40 @@ export const Login = () => {
 
 
         }).catch(error => {
-            setValidate('Credenciales inválidas. Por favor, verifica tu usuario y contraseña.');
+
+            const validationMessage = (
+                <>
+                    <p>Correo electrónico no verificado.</p>
+                    <button className="btn-resend-email" onClick={handleResendEmail}>Haz clic aquí para reenviar el correo de confirmación si no te a llegado.</button>
+                </>
+            );
+
+            setValidate(error.response.data.resendLink === true ? validationMessage : error.response.data.message);
+
+
+
         });
 
 
     }
 
+    const handleResendEmail = (e) => {
+        e.preventDefault()
+        const data = {
+            "user": inputUser,
+            "email": inputUser
+        };
+
+        addApi(data, pathResendConfirmationEmail).then((res) => {
+            setConfirmation(res.data.message)
+            setValidate('')
+        });
+    }
 
     return (
         <FormLogin>
             <div className='login-wrapper'>
+                {confirmation && <div className={'confirmation-login'}>{confirmation}</div>}
                 <div className='email-login'>
                     <label>Email/Usuario</label>
                     <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />
@@ -72,7 +99,7 @@ export const Login = () => {
                     <label>Contraseña</label>
                     <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
                 </div>
-                <div className={validate && 'error-login'}>{validate}</div>
+                {validate && <div className={'error-login'}>{validate}</div>}
                 <div className='btn-login'>
                     <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                     <Link to="/register">

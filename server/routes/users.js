@@ -2,9 +2,9 @@ const express = require("express")
 const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 const router = express.Router();
 const userSchema = require("../models/user-model")
-import imgLogin from "../../client/src/assets/logo-login.svg"
 
 // Configura el transporter de nodemailer para enviar correos electrónicos
 const transporter = nodemailer.createTransport({
@@ -25,16 +25,28 @@ module.exports = function (io) {
             const existingUser = await userSchema.findOne({ user });
             const existingEmail = await userSchema.findOne({ email });
 
+            if (!existingUser && !existingEmail) {
+                return res.status(401).json({ message: 'Usuario no encontrado' });
+            }
+            // Verifica si el correo electrónico está verificado
+            const userToCheck = existingUser || existingEmail;
+
+            if (!userToCheck.isEmailVerified) {
+
+                return res.status(401).json({ resendLink: true });
+            }
+
             // Compara la contraseña proporcionada con el hash almacenado usando bcrypt
             const isMatch = await bcrypt.compare(password, !existingUser ? existingEmail.password : existingUser.password);
 
             if (!isMatch) {
-                return res.status(401).json({ message: false });
+                return res.status(401).json({ message: 'Contraseña incorrecta' });
             }
 
-            // Aquí el inicio de sesión es exitoso
-            // Puedes devolver la información del usuario o un token de autenticación si estás utilizando JWT
-            res.status(200).json({ id: !existingUser ? existingEmail._id : existingUser._id, user: !existingUser ? existingEmail.user : existingUser.user });
+            res.status(200).json({
+                id: userToCheck._id,
+                user: userToCheck.user
+            });
         } catch (error) {
             res.status(500).json({ message: 'Error al iniciar sesión.', error });
         }
@@ -79,31 +91,116 @@ module.exports = function (io) {
             const token = jwt.sign({ email: email }, 'secret', { expiresIn: '24h' });
             const htmlContent = `
             <html>
-              <head>
+
+            <head>
                 <style>
-                  
+                    table {
+                        margin: 0;
+                        padding: 0;
+                        font-size: 20px;
+                        font-family: arial, helvetica, sans-serif;
+                        text-align: center;
+                        color: #000;
+                    }
+            
+                    .header {
+                        width: 100%;
+                        background-color: #80ded97e;
+                        height: 250px;
+                        border-radius: 0 0 30% 30%;
+                    }
+            
+                    img {
+                        margin-top: 30px;
+                    }
+            
+                    .container {
+                        text-align: center;
+                        width: 100%;
+            
+                    }
+            
+                    .boton {
+                        text-decoration: none;
+                        color:#ffffff;
+                        background-color: #805EAB;
+                        padding: 15px 35px;
+                        border-radius: 5px;
+                        border: 1px solid transparent;
+            
+                    }
+            
+            
+                    p {
+                        line-height: 30px;
+                    }
+
+                    
                 </style>
-              </head>
-              <body>
-                <div class="container">
-                  <img src="../../client/src/assets/logo-login.svg" alt="Imagen de ejemplo" width="300" height="200">
-                  <p>Gracias por crearte una cuenta con nosotros.</p>
-                  <p>¡Ya estas un paso mas cerca para cumplir tus metas!</p>
-                  
-                  <p>Haz click en el siguiente botón para verificar tu correo electrónico</p>
-                  <a href="http://localhost:5173/token/${token}">VERIFICAR CORREO ELECTRÓNICO</a>
-                  <p>Si no funciona el botón copia y pega el siguiente enlace en una ventana del navegador</p>
-                  <p>http://localhost:5173/token/${token}</p>
-                </div>
-              </body>
+            </head>
+            
+            <body>
+                <table class="header">
+                    <tbody>
+                        <tr>
+                            <td>
+                                 <img src="https://i.imgur.com/jeJJYfV.png" alt="Imagen logo conmetas">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <h1>¡Bienvenido/a a conmetas!</h1>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Gracias por crearte una cuenta con nosotros. ¡Ya estas un paso mas cerca para cumplir tus metas!</p>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Haz click en el siguiente botón para verificar tu correo electrónico</p>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <a class='boton' href="http://localhost:5000/api/verify-email/${token}" style="color:#ffffff">VERIFICAR CORREO ELECTRÓNICO</a>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Si no funciona el botón copia y pega el siguiente enlace en una ventana del navegador</p>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <a href='http://localhost:5000/api/verify-email/${token}'>http://localhost:5000/api/verify-email/${token}</a></p>
+                        </td>
+                    </tr>
+                </table>
+            </body>
+            
             </html>
           `;
             // Configura el correo de confirmación
             const mailOptions = {
                 from: 'luciamouriz@gmail.com',
                 to: email,
-                subject: 'Confirma tu registro',
-                html: `Por favor, haz clic en el siguiente enlace para confirmar tu registro: <a href="http://localhost:5173/token/${token}">Confirmar registro</a>`
+                subject: 'Confirma tu registro en conmetas.es',
+                html: htmlContent
             };
 
             // Envía el correo de confirmación
@@ -125,17 +222,366 @@ module.exports = function (io) {
     });
 
 
-    router.get('/token/:token', (req, res) => {
+    router.post('/resend-confirmation-email', async (req, res) => {
+        const { email } = req.body;
+        const { user } = req.body;
+
+        try {
+            // Busca al usuario por su dirección de correo electrónico
+            const emailData = await userSchema.findOne({ email });
+            const userData = await userSchema.findOne({ user });
+            let token;
+
+            if (!userData && !emailData) {
+                // El usuario no existe, maneja este caso según tus necesidades
+                return res.status(404).send('Usuario no encontrado.');
+            }
+
+            if (emailData) {
+                // Genera un nuevo token de confirmación
+                token = jwt.sign({ email: email }, 'secret', { expiresIn: '24h' });
+            } else {
+                // Genera un nuevo token de confirmación
+                token = jwt.sign({ email: userData.email }, 'secret', { expiresIn: '24h' });
+
+            }
+
+
+            const htmlContent = `
+            <html>
+
+            <head>
+                <style>
+                    table {
+                        margin: 0;
+                        padding: 0;
+                        font-size: 20px;
+                        font-family: arial, helvetica, sans-serif;
+                        text-align: center;
+                        color: #000;
+                    }
+            
+                    .header {
+                        width: 100%;
+                        background-color: #80ded97e;
+                        height: 250px;
+                        border-radius: 0 0 30% 30%;
+                    }
+            
+                    img {
+                        margin-top: 30px;
+                    }
+            
+                    .container {
+                        text-align: center;
+                        width: 100%;
+            
+                    }
+            
+                    .boton {
+                        text-decoration: none;
+                        color:#ffffff;
+                        background-color: #805EAB;
+                        padding: 15px 35px;
+                        border-radius: 5px;
+                        border: 1px solid transparent;
+            
+                    }
+            
+            
+                    p {
+                        line-height: 30px;
+                    }
+
+                    
+                </style>
+            </head>
+            
+            <body>
+                <table class="header">
+                    <tbody>
+                        <tr>
+                            <td>
+                                 <img src="https://i.imgur.com/jeJJYfV.png" alt="Imagen logo conmetas">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <h1>¡Bienvenido/a a conmetas!</h1>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Gracias por crearte una cuenta con nosotros. ¡Ya estas un paso mas cerca para cumplir tus metas!</p>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Haz click en el siguiente botón para verificar tu correo electrónico</p>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <a class='boton' href="http://localhost:5000/api/verify-email/${token}" style="color:#ffffff">VERIFICAR CORREO ELECTRÓNICO</a>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Si no funciona el botón copia y pega el siguiente enlace en una ventana del navegador</p>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <a href='http://localhost:5000/api/verify-email/${token}'>http://localhost:5000/api/verify-email/${token}</a></p>
+                        </td>
+                    </tr>
+                </table>
+            </body>
+            
+            </html>
+          `;
+            // Configura el correo de confirmación
+            const mailOptions = {
+                from: 'luciamouriz@gmail.com',
+                to: emailData ? email : userData.email,
+                subject: 'Confirma tu registro en conmetas.es',
+                html: htmlContent
+            };
+
+            // Envía el correo de confirmación
+            transporter.sendMail(mailOptions, (error, info) => {
+                if (error) {
+                    console.log('Error al enviar el correo de confirmación: ' + error);
+                    res.status(500).send('Error al enviar el correo de confirmación.');
+                } else {
+                    console.log('Correo de confirmación enviado: ' + info.response);
+                    res.status(200).send('Por favor, verifica tu correo electrónico para confirmar tu registro.');
+                }
+            });
+
+            res.status(200).json({ message: 'Correo de confirmación reenviado con éxito. Mira en la bandeja de entrada.' });
+        } catch (error) {
+            console.log('Error al reenviar el correo de confirmación:', error);
+            res.status(500).send('Error al reenviar el correo de confirmación.');
+        }
+    });
+
+
+    router.get('/verify-email/:token', (req, res) => {
         const token = req.params.token;
 
-        jwt.verify(token, 'secret', (err, decoded) => {
+        jwt.verify(token, 'secret', async (err, decoded) => {
             if (err) {
                 console.log('Error al verificar el token de confirmación: ' + err);
                 res.status(403).send('Token de confirmación no válido.');
             } else {
-                // Marca al usuario como confirmado en la base de datos
-                // ...
-                res.status(200).send('Registro confirmado con éxito.');
+                // Decodifica el token para obtener la dirección de correo electrónico
+                const email = decoded.email;
+
+                try {
+                    // Busca el usuario por su dirección de correo electrónico
+                    const user = await userSchema.findOne({ email });
+
+                    if (!user) {
+                        // Si no se encuentra el usuario, puedes manejarlo de acuerdo a tus necesidades
+                        return res.status(404).send('Usuario no encontrado.');
+                    }
+
+                    // Actualiza la propiedad isEmailVerified a true
+                    user.isEmailVerified = true;
+
+                    // Guarda el usuario actualizado en la base de datos
+                    await user.save();
+
+                    res.status(200).send('Registro confirmado con éxito.');
+
+                } catch (error) {
+                    console.log('Error al actualizar el usuario:', error);
+                    res.status(500).send('Error al confirmar el registro.');
+                }
+            }
+        });
+    });
+
+    const generateRandomPassword = (length) => {
+        const charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+        let password = '';
+        for (let i = 0; i < length; i++) {
+            const randomIndex = crypto.randomInt(charset.length);
+            password += charset.charAt(randomIndex);
+        }
+        return password;
+    }
+
+    router.post('/recover-password', async (req, res) => {
+        const { email } = req.body;
+        const { user } = req.body;
+
+        try {
+            // Busca al usuario por su dirección de correo electrónico
+            const emailData = await userSchema.findOne({ email });
+            const userData = await userSchema.findOne({ user });
+
+
+            if (!userData && !emailData) {
+                // El usuario no existe, maneja este caso según tus necesidades
+                return res.status(404).send('Usuario no encontrado.');
+            }
+
+            const newPassword = generateRandomPassword(8);
+            // Genera un hash seguro de la contraseña usando bcrypt
+            const salt = await bcrypt.genSalt(10);
+            const hashedPassword = await bcrypt.hash(newPassword, salt);
+
+            if (emailData) {
+                emailData.password = hashedPassword
+                await emailData.save();
+            } else {
+                userData.password = hashedPassword;
+                await userData.save();
+            }
+
+            const htmlContent = `
+            <html>
+
+            <head>
+                <style>
+                    table {
+                        margin: 0;
+                        padding: 0;
+                        font-size: 20px;
+                        font-family: arial, helvetica, sans-serif;
+                        text-align: center;
+                        color: #000;
+                    }
+            
+                    .header {
+                        width: 100%;
+                        background-color: #80ded97e;
+                        height: 250px;
+                        border-radius: 0 0 30% 30%;
+                    }
+            
+                    img {
+                        margin-top: 30px;
+                    }
+            
+                    .container {
+                        text-align: center;
+                        width: 100%;
+            
+                    }
+            
+            
+                    p {
+                        line-height: 30px;
+                    }
+
+                    
+                </style>
+            </head>
+            
+            <body>
+                <table class="header">
+                    <tbody>
+                        <tr>
+                            <td>
+                                 <img src="https://i.imgur.com/jeJJYfV.png" alt="Imagen logo conmetas">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <h1>Restablece tu contraseña</h1>
+                        </td>
+                    </tr>
+                </table>
+                <table class='container'>
+                    <tr>
+                        <td>
+                            <p>Tu contraseña nueva es: ${newPassword}</p>
+                        </td>
+                    </tr>
+                </table>
+               
+            </body>
+            
+            </html>
+          `;
+            // Configura el correo de confirmación
+            const mailOptions = {
+                from: 'luciamouriz@gmail.com',
+                to: emailData ? email : userData.email,
+                subject: 'Restablece tu contraseña conmetas.es',
+                html: htmlContent
+            };
+
+            // Envía el correo de confirmación
+            transporter.sendMail(mailOptions, (error, info) => {
+                if (error) {
+                    console.log('Error al enviar el correo de confirmación: ' + error);
+                    res.status(500).send('Error al enviar el correo de confirmación.');
+                } else {
+                    console.log('Correo de confirmación enviado: ' + info.response);
+                    res.status(200).send('Por favor, verifica tu correo electrónico para confirmar tu registro.');
+                }
+            });
+
+            res.status(200).json({ message: 'Correo de confirmación reenviado con éxito. Mira en la bandeja de entrada.' });
+        } catch (error) {
+            console.log('Error al reenviar el correo de confirmación:', error);
+            res.status(500).json({ message: 'Error al reenviar el correo de confirmación.' });
+        }
+    });
+
+
+    router.get('/verify-email/:token', (req, res) => {
+        const token = req.params.token;
+
+        jwt.verify(token, 'secret', async (err, decoded) => {
+            if (err) {
+                console.log('Error al verificar el token de confirmación: ' + err);
+                res.status(403).send('Token de confirmación no válido.');
+            } else {
+                // Decodifica el token para obtener la dirección de correo electrónico
+                const email = decoded.email;
+
+                try {
+                    // Busca el usuario por su dirección de correo electrónico
+                    const user = await userSchema.findOne({ email });
+
+                    if (!user) {
+                        // Si no se encuentra el usuario, puedes manejarlo de acuerdo a tus necesidades
+                        return res.status(404).send('Usuario no encontrado.');
+                    }
+
+                    // Actualiza la propiedad isEmailVerified a true
+                    user.isEmailVerified = true;
+
+                    // Guarda el usuario actualizado en la base de datos
+                    await user.save();
+
+                    res.status(200).send('Registro confirmado con éxito.');
+
+                } catch (error) {
+                    console.log('Error al actualizar el usuario:', error);
+                    res.status(500).send('Error al confirmar el registro.');
+                }
             }
         });
     });
@@ -174,20 +620,32 @@ module.exports = function (io) {
 
     router.patch('/users/:id', async (req, res) => {
         const { id } = req.params;
-        const { user, name, password, surname, email, ref_img, ref_panel, ref_links } = userSchema(req.body);
+        const { user, name, password, surname, email, motivation, ref_links } = userSchema(req.body);
 
-        // Genera un hash seguro de la contraseña usando bcrypt
-        const salt = await bcrypt.genSalt(10);
-        const hashedPassword = await bcrypt.hash(password, salt);
+        // Si hay una contraseña que queremos cambiar , se generara otro hash para esta contraseña sino se queda igual
+        if (password) {
+            const salt = await bcrypt.genSalt(10);
+            const hashedPassword = await bcrypt.hash(password, salt);
+            userSchema
+                .findByIdAndUpdate(id, { user, name, password: hashedPassword, surname, email, motivation, ref_links })
+                .then((data) => {
+                    console.log("Usuario id " + id + " ha sido actualizada.");
+                    res.json(data)
+                })
+                .catch((error) => res.json({ message: error }));
+        } else {
+            userSchema
+                .findByIdAndUpdate(id, { user, name, password, surname, email, motivation, ref_links })
+                .then((data) => {
+                    console.log("Usuario id " + id + " ha sido actualizada.");
+                    res.json(data)
+                })
+                .catch((error) => res.json({ message: error }));
+        }
 
-        userSchema
-            .findByIdAndUpdate(id, { user, name, surname, password: hashedPassword, email, ref_img, ref_panel, ref_links })
-            .then((data) => {
-                /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
-                console.log("Usuario id " + id + " ha sido actualizada.");
-                res.json(data)
-            })
-            .catch((error) => res.json({ message: error }));
+
+
+
     });
 
     /* router.get('/users/:email', (req, res) => {

@@ -4,25 +4,38 @@ import { Input } from '../../components/inputs/Input'
 import { PrimaryButton } from '../../components/buttons/PrimaryButton'
 import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link } from 'react-router-dom'
+import { pathRecoverPassword } from '../../generic'
+import { addApi } from '../../data/addApi'
 
 export const RecoverPassword = () => {
 
-    const [inputPassword, setInputPassword] = useState('');
+    const [inputEmailOrUser, setInputEmailOrUser] = useState('');
+    const [confirmation, setConfirmation] = useState('');
 
-    const handlePassword = (value) => {
-        setInputPassword(value);
+    const handleRecoverPassword = (e) => {
+        e.preventDefault()
+        const data = {
+            "user": inputEmailOrUser,
+            "email": inputEmailOrUser
+        };
+
+        addApi(data, pathRecoverPassword).then((res) => {
+            setConfirmation(res.data.message)
+ 
+        });
     }
 
 
     return (
         <FormLogin>
             <div className='recover-password-wrapper'>
-                <div className='email-password'>
+                {confirmation && <div className={'confirmation-login'}>{confirmation}</div>}
+                <div className='email-recover'>
                     <label>Email o nombre de usuario</label>
-                    <Input type={"text"} onChange={handlePassword} />
+                    <Input type={"text"} onChange={(e) => setInputEmailOrUser(e.target.value)} />
                 </div>
-                <div className='btn-password'>
-                    <PrimaryButton name={"Restablecer contraseña"} />
+                <div className='btn-login'>
+                    <PrimaryButton name={"Restablecer contraseña"} handleClick={handleRecoverPassword} />
                     <Link to="/">
                         <SecondaryButton name={"Volver"} />
                     </Link>

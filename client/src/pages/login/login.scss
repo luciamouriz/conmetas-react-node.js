@@ -8,7 +8,7 @@
         align-items: center;
         justify-content: center;
 
-        //GENERALES DE LOGIN Y REGISTER
+        //GENERALES DE LOGIN ,REGISTER Y RECOVER PASSWORD
         .password-login,
         .email-login,
         .password-register,
@@ -16,7 +16,8 @@
         .email-register,
         .rpassword-register,
         .name-register,
-        .surnames-register {
+        .surnames-register,
+        .email-recover {
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -32,6 +33,23 @@
             }
         }
 
+        .confirmation-login {
+            border: 1px solid #71D581;
+            padding: 10px;
+            font-size: 1rem;
+            text-align: center;
+            border-radius: var(--border-radius-medium);
+
+            p {
+                line-height: 30px;
+            }
+
+
+            img {
+                width: 10%;
+            }
+        }
+
         .error-login {
             font-weight: 500;
             text-align: center;
@@ -40,6 +58,18 @@
             color: red;
             margin: 20px 0;
             border-radius: var(--border-radius-small);
+
+            .btn-resend-email {
+                font-family: var(--font-montserrat);
+                font-weight: 500;
+                text-align: center;
+                margin-top: 10px;
+                cursor: pointer;
+
+                &:hover {
+                    color: var(--primary-color)
+                }
+            }
         }
 
         //LOGIN
@@ -50,21 +80,13 @@
             flex-direction: column;
             padding: 40px;
             gap: 20px;
-            max-width: 70%;
+            max-width: 300px;
             box-shadow: var(--shadow);
             background-color: var(--white-color);
             z-index: 200;
             border-radius: var(--border-radius-medium);
 
-            .btn-password {
-                display: flex;
-                gap: 20px;
-
-                .primary-button {
-                    width: 100px;
-                }
-            }
-
+            
             .recover-password {
                 color: var(--primary-color);
                 font-size: 0.9rem;
@@ -87,7 +109,7 @@
             flex-direction: column;
             padding: 40px;
             gap: 20px;
-            max-width: 70%;
+            max-width: 400px;
             box-shadow: var(--shadow);
             background-color: var(--white-color);
             z-index: 200;
@@ -178,6 +200,7 @@
         //RECORDAR CONTRASEÑA
         .recover-password-wrapper {
             position: absolute;
+            width: 300px;
             top: 250px;
             display: flex;
             flex-direction: column;
@@ -187,6 +210,8 @@
             background-color: var(--white-color);
             z-index: 200;
             border-radius: var(--border-radius-medium);
+
+
         }
     }
 

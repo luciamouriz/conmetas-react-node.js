@@ -1,4 +1,4 @@
-export const URL="http://localhost:5000";
+export const URL = "http://localhost:5000";
 /* export const URL="http://www.conmetas.es"; */
 
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -25,6 +25,9 @@ export const pathUsersUser = "users/user";
 export const pathUserEmail = "users/email";
 export const pathUserLinks = "user-links";
 export const pathUpload = "file/upload";
+export const pathResendConfirmationEmail = "resend-confirmation-email";
+export const pathRecoverPassword = "recover-password";
+
 
 export const validateDate = (dateData) => {
     const [year, month, day] = dateData.split('-');

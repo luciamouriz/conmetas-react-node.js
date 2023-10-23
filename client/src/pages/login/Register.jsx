@@ -55,7 +55,8 @@ export const Register = () => {
             "surname": inputSurname,
             "password": inputPassword,
             "date": dateString,
-            "ref_links": ''
+            "ref_links": '',
+            "motivation": 'Céntrate hacia donde quieres ir, no en lo que temes'
         };
 
         validateInput() &&

@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Input } from "../../inputs/Input";
 import { getApi } from "../../../data/getApi";
+import { TextArea } from "../../textarea/TextArea";
 
 export const ActivityContext = React.createContext();
 
@@ -53,8 +54,8 @@ export const FormActivities = ({ index, editActivity }) => {
       <Input maxlength={80} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
 
       <label>Descripción</label>
-      <textarea maxlength={200} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description}></textarea>
-
+      <TextArea maxlength={200} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description} />
+      
       {editActivity && <div className="current-file">
         <label>Archivo actual</label>
         <p>{filename}</p>

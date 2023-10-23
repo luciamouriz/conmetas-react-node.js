@@ -82,6 +82,7 @@ main {
     margin-top: 2em;
     margin-bottom: 15em;
     position: relative;
+
     .title-02 {
         //Se usa en la page Objetivos
         padding: 20px;
@@ -237,13 +238,27 @@ main {
                 gap: 50px;
             }
 
-            .validate, .save-success {
+            .validate,
+            .save-success {
                 grid-column: 2 / 4;
             }
 
-            .about,
-            .btn-delete,
+            .about {
+                grid-column: 2;
+                justify-self: center;
+            }
+
+            .btn-delete {
+                grid-column: 3;
+                justify-self: center;
+            }
+
             .btn-primary {
+                grid-column: 2;
+                justify-self: end;
+            }
+
+            .phrase-motivation {
                 grid-column: 1;
             }
         }
@@ -345,5 +360,17 @@ main {
         }
     }
 
+    .container-wrapper {
+        .form-login {
+            form {
 
+                .login-wrapper,
+                .register-wrapper,
+                .recover-password-wrapper {
+                    max-width: 400px;
+                    width: 400px;
+                }
+            }
+        }
+    }
 }
