@@ -1,3 +1,5 @@
+@use "../../styles/config.scss" as conf;
+
 .panel {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -21,19 +23,40 @@
             display: none;
         }
 
-        .title {
+        .description {
             position: relative;
             width: 100%;
 
-            img {
+            .pin {
                 position: absolute;
-                width: 30px;
-                top: 37%;
-                right: 6%;
+                width: 40px;
+                top: 38%;
+                right: 2%;
                 z-index: 100;
             }
 
-            .input-title {
+            button {
+                position: absolute;
+                z-index: 200;
+                right: 6%;
+                bottom: 7%;
+                padding: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: var(--border-radius-small);
+                background-color: var(--white-color);
+                box-shadow: var(--shadow);
+                cursor: pointer;
+
+                img {
+                    width: 25px;
+                }
+
+                @include conf.btn-secondary-hover;
+            }
+
+            .input-description {
                 position: absolute;
                 /* bottom: 4%; */
                 max-width: 90%;
@@ -44,6 +67,7 @@
                 font-weight: 600;
                 border: 0;
                 box-shadow: var(--shadow);
+
                 &:focus {
                     outline: 1px solid var(--secondary-color);
                 }
@@ -72,44 +96,46 @@
                 background-color: #9d9d9d39;
             }
         }
+
+        .delete-pic {
+            position: absolute;
+            top: 7px;
+            right: 10px;
+            font-size: 1.5rem;
+            color: var(--gray-dark);
+            cursor: pointer;
+            z-index: 1;
+
+        }
+    }
+
+    .description button {
+        transform: rotate(356deg);
+    }
+
+    .input-description {
+        bottom: 4%;
+        transform: rotate(356deg);
     }
 
     .box-00,
     .box-02 {
         transform: rotate(0.72deg);
-
-        .input-title {
-            bottom: 4%;
-            transform: rotate(356deg);
-        }
-
     }
 
     .box-01,
     .box-03 {
         transform: rotate(4.74deg);
-
     }
 
     .box-04,
     .box-06 {
         transform: rotate(-7.75deg);
-
-        .input-title {
-            bottom: 89%;
-            transform: rotate(2deg);
-        }
-
     }
 
     .box-05,
     .box-07 {
         transform: rotate(-0.39deg);
-
-        .input-title {
-            bottom: 4%;
-            transform: rotate(357deg);
-        }
     }
 
 }

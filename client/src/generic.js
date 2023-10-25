@@ -27,7 +27,10 @@ export const pathUserLinks = "user-links";
 export const pathUpload = "file/upload";
 export const pathResendConfirmationEmail = "resend-confirmation-email";
 export const pathRecoverPassword = "recover-password";
+export const pathPanel = "panel-pics";
 
+
+export const phraseMotivational = "Céntrate hacia donde quieres ir, no en lo que temes"
 
 export const validateDate = (dateData) => {
     const [year, month, day] = dateData.split('-');

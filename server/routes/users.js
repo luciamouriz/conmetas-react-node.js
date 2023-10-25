@@ -54,7 +54,7 @@ module.exports = function (io) {
 
 
     router.post('/users', async (req, res) => {
-        const { user, email, name, surname, password, date, ref_links } = req.body;
+        const { user, email, name, surname, password, date, ref_links, phrase_motivational } = req.body;
 
         try {
             // Verifica si el usuario ya existe en la base de datos
@@ -80,6 +80,9 @@ module.exports = function (io) {
                 surname,
                 date,
                 ref_links,
+                ref_img,
+                ref_panel,
+                phrase_motivational,
                 password: hashedPassword,
 
             });
@@ -110,6 +113,13 @@ module.exports = function (io) {
                         border-radius: 0 0 30% 30%;
                     }
             
+                    .footer{
+                        width: 100%;
+                        background-color: #805EAB;
+                        color: #ffffff;
+                        margin-top: 30px;
+                    }
+
                     img {
                         margin-top: 30px;
                     }
@@ -188,6 +198,13 @@ module.exports = function (io) {
                     <tr>
                         <td>
                             <a href='http://localhost:5000/api/verify-email/${token}'>http://localhost:5000/api/verify-email/${token}</a></p>
+                        </td>
+                    </tr>
+                </table>
+                <table class="footer">
+                    <tr>
+                        <td>
+                            <p>&copy; 2023 conmetas. Todos los derechos reservados</p>
                         </td>
                     </tr>
                 </table>
@@ -620,14 +637,14 @@ module.exports = function (io) {
 
     router.patch('/users/:id', async (req, res) => {
         const { id } = req.params;
-        const { user, name, password, surname, email, motivation, ref_links } = userSchema(req.body);
+        const { user, name, password, surname, email, phrase_motivational, ref_links, ref_img, ref_panel } = userSchema(req.body);
 
         // Si hay una contraseña que queremos cambiar , se generara otro hash para esta contraseña sino se queda igual
         if (password) {
             const salt = await bcrypt.genSalt(10);
             const hashedPassword = await bcrypt.hash(password, salt);
             userSchema
-                .findByIdAndUpdate(id, { user, name, password: hashedPassword, surname, email, motivation, ref_links })
+                .findByIdAndUpdate(id, { user, name, password: hashedPassword, surname, email, phrase_motivational, ref_links, ref_img, ref_panel })
                 .then((data) => {
                     console.log("Usuario id " + id + " ha sido actualizada.");
                     res.json(data)
@@ -635,7 +652,7 @@ module.exports = function (io) {
                 .catch((error) => res.json({ message: error }));
         } else {
             userSchema
-                .findByIdAndUpdate(id, { user, name, password, surname, email, motivation, ref_links })
+                .findByIdAndUpdate(id, { user, name, password, surname, email, phrase_motivational, ref_links, ref_img, ref_panel })
                 .then((data) => {
                     console.log("Usuario id " + id + " ha sido actualizada.");
                     res.json(data)

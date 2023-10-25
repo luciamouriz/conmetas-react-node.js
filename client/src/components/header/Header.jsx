@@ -1,9 +1,8 @@
-import { Link } from "react-router-dom"
+
 import logo from "../../assets/logo.svg"
-import notification from "../../assets/notification.svg"
 import userPhoto from "../../assets/user.svg"
 import { useLocation } from 'react-router-dom'
-import { pathUsers, urlDownload, urls } from "../../generic"
+import { pathUsers, urlDownload } from "../../generic"
 import { useEffect, useState } from "react"
 import { ButtonConfig } from "../buttons/profile/ButtonConfig"
 import { ButtonSignOff } from "../buttons/profile/ButtonSignOff"
@@ -46,7 +45,7 @@ export const Header = ({ isDesktop }) => {
         //Obtenemos datos del usuario
         //Añadimos el localStorage.getItem() porque cuando nos logeamos no se actualiza desde generic y asi pasa cuando queremos mostrar cosas en pantalla 
         getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-            response.data.ref_img ? setImage(`${urlDownload}${response.data.ref_img}`) : setImage(userPhoto)
+            response.data.ref_img !== '' ? setImage(`${urlDownload}${response.data.ref_img}`) : setImage(userPhoto)
         })
 
 

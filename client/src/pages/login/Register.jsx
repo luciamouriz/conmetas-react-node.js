@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { addApi } from '../../data/addApi'
 import { FormLogin } from './FormLogin'
 import { Link } from 'react-router-dom'
-import { dateString, pathUsers } from '../../generic'
+import { dateString, pathUsers, phraseMotivational } from '../../generic'
 import { validateEmail, validatePassword } from '../../validations'
 import success from "../../assets/success.svg"
 
@@ -56,7 +56,8 @@ export const Register = () => {
             "password": inputPassword,
             "date": dateString,
             "ref_links": '',
-            "motivation": 'Céntrate hacia donde quieres ir, no en lo que temes'
+            "ref_img": '',
+            "phrase_motivational": phraseMotivational
         };
 
         validateInput() &&

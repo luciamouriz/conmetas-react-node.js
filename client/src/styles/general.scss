@@ -167,8 +167,19 @@ main {
 
         .myday-grid-blue {
             .myday-days {
-                width: 220px;
-                height: 200px;
+                width: 234px;
+                height: 224px;
+            }
+
+            .slick-prev:before,
+            .slick-next:before {
+                font-size: 40px !important;
+            }
+
+            .slick-prev,
+            .slick-next {
+                filter: invert(1);
+                z-index: 200;
             }
         }
 
@@ -218,7 +229,7 @@ main {
         .page-profile {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
+            gap: 80px;
 
             h2 {
                 grid-column: 1;
@@ -228,7 +239,7 @@ main {
                 grid-column: 1 / 4;
                 display: grid;
                 grid-template-columns: repeat(3, minmax(200px, 1fr));
-                margin-bottom: 60px;
+                margin-top: -30px;
             }
 
             .links {

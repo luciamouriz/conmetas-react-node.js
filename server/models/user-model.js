@@ -27,7 +27,7 @@ const userSchema = mongoose.Schema({
         type: Boolean,
         default: false
     },
-    motivation: {
+    phrase_motivational: {
         type: String
     },
     ref_img: {

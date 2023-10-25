@@ -1,14 +1,11 @@
 
 import PropTypes from 'prop-types';
-export const Input = ({ onChange, value, classname, type, placeholder, maxlength, style}) => {
+export const Input = ({ id, onBlur,onChange, value, classname, type, placeholder, maxlength, style }) => {
 
-
-    /* const handleChange = event => {
-        onChange(event.target.value)
-    } */
 
     return (
         <input
+            id={id}
             className={classname === undefined ? "input" : `input ${classname}`}
             placeholder={placeholder}
             accept="image/*"
@@ -17,7 +14,8 @@ export const Input = ({ onChange, value, classname, type, placeholder, maxlength
             onChange={onChange}
             maxLength={maxlength}
             style={style}
-           /*  readOnly={text.length >= maxLength} */
+            onBlur={onBlur}
+        /*  readOnly={text.length >= maxLength} */
         />
 
     )

@@ -5,14 +5,16 @@ const panelSchema = require("../models/panel-model")
 module.exports = function (io) {
 
     router.post('/panel-pics', async (req, res) => {
-        const { ref_pics, position } = req.body;
+        const { ref_pics, position, descriptions } = req.body;
 
         try {
             const newPanel = new panelSchema({
-                ref_pics: Array.from({ length: position }).fill("") // Crea un array con posiciones vacías
+                ref_pics: Array.from({ length: position }).fill(""), // Crea un array con posiciones vacías
+                descriptions: Array.from({ length: position }).fill("") // Crea un array con posiciones vacías
             });
 
             newPanel.ref_pics[position] = ref_pics; // Agrega el elemento en la posición especificada
+            newPanel.descriptions[position] = descriptions;
 
             const savedPanel = await newPanel.save();
 
@@ -41,7 +43,7 @@ module.exports = function (io) {
 
     router.patch('/panel-pics/:id', (req, res) => {
         const { id } = req.params;
-        const { ref_pics, position } = req.body;
+        const { ref_pics, position, descriptions } = req.body;
 
         panelSchema
             .findById(id)
@@ -51,7 +53,13 @@ module.exports = function (io) {
                     return res.status(404).json({ error: 'No se encontró el panel con el ID proporcionado' });
                 }
 
-                panel.ref_pics[position] = ref_pics;
+                if (ref_pics) {
+                    panel.ref_pics[position] = ref_pics;
+                    console.log(ref_pics)
+                } else {
+                    panel.descriptions[position] = descriptions;
+                    console.log("Descripcion: " + descriptions)
+                }
 
                 // Guardar los cambios en el panel
                 return panel.save();
@@ -76,6 +84,7 @@ module.exports = function (io) {
                 }
 
                 panel.ref_pics[position] = "";
+                panel.descriptions[position] = "";
 
                 // Guardar los cambios en el panel
                 return panel.save();

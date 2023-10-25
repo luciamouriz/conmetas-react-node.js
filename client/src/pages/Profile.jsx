@@ -13,7 +13,7 @@ import success from "../assets/success.svg"
 import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { getApi } from '../data/getApi';
-import { pathLogin, pathUserLinks, pathUsers, urlView } from '../generic';
+import { pathLogin, pathUserLinks, pathUsers, phraseMotivational, urlView } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
@@ -42,7 +42,7 @@ export const Profile = () => {
   const [inputYoutube, setInputYoutube] = useState('');
   const [inputTwitter, setInputTwitter] = useState('');
   const [inputCodePen, setInputCodePen] = useState('');
-  const [textArea, setTextArea] = useState('');
+  const [textAreaMotivational, setTextAreaMotivational] = useState('');
   const [selectedImage, setSelectedImage] = useState('');
   const [selectedFile, setSelectedFile] = useState('');
   const [validate, setValidate] = useState('');
@@ -58,12 +58,13 @@ export const Profile = () => {
 
     //Obtenemos datos del usuario
     getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-      response.data.ref_img ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
+      response.data.ref_img !== '' ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
       setRefImg(response.data.ref_img)
       setInputUser(response.data.user)
       setInputSurname(response.data.surname)
       setInputName(response.data.name)
       setInputEmail(response.data.email)
+      setTextAreaMotivational(response.data.phrase_motivational)
     })
 
     //Obtenemos enlaces del usuario
@@ -86,21 +87,22 @@ export const Profile = () => {
     const hasMinimumLength = inputPassword.length >= 8;
     const hasNumber = /[0-9]/.test(inputPassword);
     const hasUppercase = /[A-Z]/.test(inputPassword);
+
     const data = {
       "user": inputUser,
       "password": inputCurrentPassword
     };
-
-    addApi(data, pathLogin).catch(error => {
-      setValidate('La contraseña no es la que usted tiene actualmente.');
-    });
 
 
     if (validateEmail(inputEmail) === false) {
       setValidate("Por favor, ingresa un email válido.");
       res = false;
 
-    } else if (inputCurrentPassword !== "" || inputPassword != "" || inputRepeatPassword != "") {
+    } else if (inputCurrentPassword !== "" || inputPassword !== "" || inputRepeatPassword !== "") {
+
+      addApi(data, pathLogin).catch(error => {
+        setValidate('La contraseña no es la que usted tiene actualmente.');
+      });
 
       if (!hasMinimumLength) {
         setValidate("La contraseña nueva debe tener al menos 8 caracteres.");
@@ -163,7 +165,7 @@ export const Profile = () => {
         surname: inputSurname,
         email: inputEmail,
         password: inputPassword,
-        motivation: textArea
+        phrase_motivational: textAreaMotivational
       }
 
       /**
@@ -179,7 +181,7 @@ export const Profile = () => {
         } else {
           //Si hemos cargado una imagen nueva
           if (selectedFile || refImg === "") {
-            deleteApi("file/upload", refImg) //Borramos la que teniamos 
+            refImg !== ''  && deleteApi("file/upload", refImg) //Borramos la que teniamos 
             axios.post('file/upload', formData).then((response) => { //y generamos otra nueva en uploads.files
               dataUser.ref_img = response.data.id //Añadimos el nuevo id de la imagen
               updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
@@ -257,9 +259,9 @@ export const Profile = () => {
       </div>}
 
       <div className='page-profile'>
-        <h2>Usuario/{inputUser}</h2>
         {validate && <div className='validate'>{validate}</div>}
         {confirmation && <div className='save-success'><img src={success} /> Guardado</div>}
+        <h2>Usuario/{inputUser}</h2>
         <div className='profile'>
           <div className='photo'>
             {selectedImage && (<img src={selectedImage} alt="Selected" />)}
@@ -318,7 +320,8 @@ export const Profile = () => {
 
         <div className='phrase-motivation'>
           <h2>Frase Motivacional</h2>
-          <TextArea maxlength={200} onChange={(e) => setTextArea(e.target.value)} />
+          <TextArea maxlength={200} onChange={(e) => setTextAreaMotivational(e.target.value)} value={textAreaMotivational} />
+          <SecondaryButton name={"Restaurar frase por defecto"} handleClick={(e) => setTextAreaMotivational(phraseMotivational)} />
         </div>
 
         <div className='about'>

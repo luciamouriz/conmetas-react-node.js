@@ -3,7 +3,10 @@ const panelSchema = mongoose.Schema({
     
     ref_pics: {
         type: Array
-    }
+    },
+    descriptions: {
+        type: Array
+    },
     
 
 });

@@ -4,7 +4,7 @@ import summer from "../assets/summer.svg";
 import winter from "../assets/winter.svg";
 import autumn from "../assets/autumn.svg";
 import spring from "../assets/spring.svg";
-import { months, dayToday, monthToday, yearToday, pathUserLinks, monthTodayN } from "../generic";
+import { months, dayToday, monthToday, yearToday, pathUserLinks, monthTodayN, pathUsers } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
 import { Card } from '../components/calendar/cards/Card';
@@ -26,15 +26,20 @@ export const MyDay = ({ isDesktop }) => {
   const dataLongGoals = getLongGoals();
   const dataActivities = getActivities();
   const [imageLinks, setImageLinks] = useState([])
+  const [phraseMotivational, setPhraseMotivational] = useState([])
   const userID = localStorage.getItem('user_id')
   let linksExist = false;
+
+  getApi(localStorage.getItem("user_id"), pathUsers).then((response) => {
+    setPhraseMotivational(response.data.phrase_motivational);
+  })
 
   useEffect(() => {
 
     getApi(localStorage.getItem("user_id"), pathUserLinks).then((response) => {
-      const newData = response.data.filter((d) => d);
       setImageLinks(response.data[0]);
     })
+
 
   }, []);
 
@@ -97,7 +102,7 @@ export const MyDay = ({ isDesktop }) => {
     return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === userID);
   });
 
-  let settings = {
+  let settingsActivities = {
     dots: false,
     infinite: false,
     speed: 500,
@@ -109,7 +114,7 @@ export const MyDay = ({ isDesktop }) => {
     swipeToSlide: true,
   };
 
-  let settings2 = {
+  let settingsGoals = {
     dots: false,
     infinite: false,
     speed: 500,
@@ -131,8 +136,8 @@ export const MyDay = ({ isDesktop }) => {
     } else {
       return <img src={winter} alt="Invierno" />;
     }
-  } 
-  
+  }
+
 
   return (
     <main>
@@ -142,11 +147,11 @@ export const MyDay = ({ isDesktop }) => {
           <h1>{dayToday} {months[monthToday]} {yearToday}</h1>
           {seasonYear()}
         </div>
-        <p className='phrase'>Céntrate hacia donde quieres ir, no en lo que temes</p>
+        <p className='phrase'>{phraseMotivational}</p>
       </div>
       <div className='myday-grid-blue'>
         <h3 className='title'><img src={triangle} className='icon-triangle' />  Proximos Objetivos </h3>
-        <Slider {...settings2}>
+        <Slider {...settingsGoals}>
           {listGoals.map((day) => (
             <>{day}</>
           ))}
@@ -155,7 +160,7 @@ export const MyDay = ({ isDesktop }) => {
       <div className='myday-activity'>
         <h3 className='title'><img src={triangle} className='icon-triangle' /> Ultimas actividades añadidas </h3>
         {filteredActivitiesActivities.length > 0 ?
-          <Slider {...settings}>
+          <Slider {...settingsActivities}>
             {/** Primera coincidencia de 1 actividad por meta para que salgan todas las actividades de esa meta
             * Entonces al encontrar la primera se devuelve y asi, solo 1 por 1.*/ }
             {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
@@ -178,7 +183,7 @@ export const MyDay = ({ isDesktop }) => {
           despues asignamos la clave en imageLinks porque van a coincidir en nombre, por eso es 
           IMPORTANTE, añadir el nombre igual en la imagen y en bse de datos, asi se hara automaticamente si queremos añadir mas enlaces*/}
 
-          {imageLinks ? Object.entries(platformIcons).map(([platform, icon]) => {
+          {imageLinks && Object.entries(platformIcons).map(([platform, icon]) => {
             if (imageLinks[platform] !== undefined && imageLinks[platform] !== "") {
               linksExist = true; // Si al menos un enlace cumple la condición, establece linksExist en true
               return (
@@ -187,7 +192,7 @@ export const MyDay = ({ isDesktop }) => {
                 </a>
               );
             }
-          }) : <p className='no-links'>2PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
+          })}
           {!linksExist && <p className='no-links'>PARA AÑADIR ENLACES CONSULTA TU <Link to={"/profile"}>PERFIL</Link></p>}
         </div>
       </div>
