@@ -1,23 +1,26 @@
 import { useState } from "react"
 import { CalendarList } from "../components/calendar/CalendarList"
 import { months, monthToday, yearsDate, yearToday } from "../generic";
+import Slider from "react-slick";
 
 export const Calendar = ({ isDesktop }) => {
 
     const [showModalCalendar, setShowModalCalendar] = useState(false);
     const [monthId, setMonthId] = useState(monthToday);
     const [yearValue, setYearValue] = useState(yearToday);
+    const [showBg, setShowBg] = useState(false);
 
     const handleClickMonth = event => {
-        removeActiveClass("buttons-months")
+        removeActiveClass("btn-months")
         event.currentTarget.classList.add("active")
         setMonthId(event.currentTarget.id)
         setShowModalCalendar(false)
+        setShowBg(false)
     }
 
 
     const handleClickYear = event => {
-        removeActiveClass("buttons-years")
+        removeActiveClass("btn-years")
         event.currentTarget.classList.add("active")
         setYearValue(event.currentTarget.id)
     }
@@ -25,8 +28,10 @@ export const Calendar = ({ isDesktop }) => {
     const handleClickUIDate = () => {
         if (showModalCalendar === true) {
             setShowModalCalendar(false)
+            setShowBg(false)
         } else {
             setShowModalCalendar(true)
+            setShowBg(true)
         }
     }
 
@@ -39,8 +44,26 @@ export const Calendar = ({ isDesktop }) => {
         }
     };
 
+    let settings = {
+        dots: false,
+        infinite: false,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        accessibility: true,
+        draggable: true,
+        touchMove: true,
+        swipeToSlide: true,
+    };
+
+    const handleHideBackgroundAndModal = () =>{
+        setShowBg(false)
+        setShowModalCalendar(false)
+    }
+
     return (
         <main>
+            {showBg && <div onClick={handleHideBackgroundAndModal} className="bg-block-main"></div>}
             <div className="calendar" id="up">
                 <h3 className="title-h3">CALENDARIO / <button onClick={handleClickUIDate}>{monthId != "" ? `${months[monthId]} ${yearValue}` : `${months[monthToday]} ${yearToday}`}</button></h3>
                 {isDesktop ?
@@ -64,15 +87,15 @@ export const Calendar = ({ isDesktop }) => {
                         <p>D</p>
                     </div>}
                 {showModalCalendar && <div className="modal-mini-calendar">
-                    <div className="button-close" onClick={(e) => setShowModalCalendar(false)}>X</div>
-                    <p>Selecciona año</p>
-                    <div className="buttons" id="buttons-years">
-                        {yearsDate().map((year) => (
-                            <button id={year} className={year == yearValue && "active"} onClick={handleClickYear}>{year}</button>
-                        ))}
+                 {/*    <div className="btn-close" onClick={(e) => setShowModalCalendar(false)}>X</div> */}
+                    <div className="buttons" id="btn-years">
+                        <Slider {...settings}>
+                            {yearsDate().map((year) => (
+                                <p id={year} className={year == yearValue && "active"} onClick={handleClickYear}>{year}</p>
+                            ))}
+                        </Slider>
                     </div>
-                    <p>Selecciona mes</p>
-                    <div className="buttons" id="buttons-months">
+                    <div className="buttons" id="btn-months">
                         {months.map((month, index) => (
                             <button id={index} className={month === months[monthId] && "active"} onClick={handleClickMonth}>{month}</button>
                         ))}

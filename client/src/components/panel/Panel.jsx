@@ -97,12 +97,23 @@ export const Panel = () => {
     }
 
     const handleDeletePic = (index) => {
+        /*Eliminamos internamente*/
         getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
             deleteApi(pathPanel, `${res.data.ref_panel}/${index}`)
         })
+
+        /*Eliminamos visualmente*/
+        const updatedDescriptions = [...descriptions];
+        updatedDescriptions[index] = "";
+        setDescriptions(updatedDescriptions);
+
+        const updatedImages = [...images];
+        updatedImages[index] = "";
+        setImages(updatedImages);
     }
 
     const handleMouseEnter = (index) => {
+        /*Aparece el boton eliminar X*/
         setShowButton(index);
     };
 

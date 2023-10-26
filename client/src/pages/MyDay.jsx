@@ -30,9 +30,7 @@ export const MyDay = ({ isDesktop }) => {
   const userID = localStorage.getItem('user_id')
   let linksExist = false;
 
-  getApi(localStorage.getItem("user_id"), pathUsers).then((response) => {
-    setPhraseMotivational(response.data.phrase_motivational);
-  })
+
 
   useEffect(() => {
 
@@ -40,6 +38,9 @@ export const MyDay = ({ isDesktop }) => {
       setImageLinks(response.data[0]);
     })
 
+    getApi(localStorage.getItem("user_id"), pathUsers).then((response) => {
+      setPhraseMotivational(response.data.phrase_motivational);
+    })
 
   }, []);
 
@@ -54,11 +55,8 @@ export const MyDay = ({ isDesktop }) => {
     if (day === dayToday) {
       listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'myday-days active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
     } else {
-      if (day > ultimoDiaMes.getDate()) {
-        listGoals = [...listGoals, <Card classname={'myday-days-disabled'} />]
-      } else {
+      if (day <= ultimoDiaMes.getDate()) {
         listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'myday-days'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
-
       }
     }
     day = day + 1;

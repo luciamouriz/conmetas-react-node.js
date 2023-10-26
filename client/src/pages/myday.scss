@@ -38,7 +38,7 @@
 
 
 .myday-panel {
-    padding: 20px;
+    padding: 30px;
 
     h3 {
         p {
@@ -51,7 +51,7 @@
 }
 
 .myday-links {
-    padding: 20px;
+    padding: 30px;
 
     .no-links {
         width: 100%;
@@ -60,7 +60,8 @@
         text-align: center;
         border-radius: var(--border-radius-medium);
         color: var(--gray-dark);
-        a{
+
+        a {
             font-weight: 500;
             color: var(--primary-color)
         }
@@ -82,7 +83,7 @@
 
 
 .myday-activity {
-    padding: 20px;
+    padding: 30px;
     margin-top: 22px;
 
     .no-activity {
@@ -95,17 +96,12 @@
 }
 
 .myday-grid-blue {
-    padding: 13px 20px;
+    padding: 20px 30px;
     padding-bottom: 40px;
-    background-color: var(--secondary-color-light);
+    background-color: var(--secondary-color-light-2);
 
-    .myday-days-disabled {
-        width: 90%;
-        height: 170px;
-        display: flex;
-        justify-content: start;
-        align-items: center;
-        background-color: var(--gray-light);
+    .myday-days.active {
+        border: 1px solid var(--primary-color);
     }
 
     .myday-days {
@@ -114,6 +110,7 @@
         display: flex;
         justify-content: start;
         align-items: center;
+        border: 0;
 
         .data {
             .long-goals {

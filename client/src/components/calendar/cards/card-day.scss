@@ -18,7 +18,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-
+    border: var(--border-box);
+    
     .card-goals-week {
         margin-top: 20px;
         margin-left: 10px;

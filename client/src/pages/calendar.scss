@@ -44,7 +44,7 @@
     .modal-mini-calendar {
         position: absolute;
         top: 80px;
-        left: 10%;
+        left: 4%;
         background-color: var(--white-color);
         box-shadow: var(--shadow);
         display: flex;
@@ -57,17 +57,50 @@
             font-size: 0.8rem;
         }
 
-        .button-close {
-            align-self: flex-end;
-            font-weight: 500;
-            font-size: 1.3rem;
-            padding: 1px 4px;
-            color: var(--primary-color);
-            cursor: pointer;
-            @include conf.btn-primary-hover;
+        #btn-years {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+
+            p {
+                font-size: 1.5rem;
+                text-align: center;
+                font-weight: 400;
+                padding: 12px 0;
+            }
+
+            .active {
+                background-color: var(--primary-color-light);
+                color: var(--primary-color);
+                padding: 12px 0;
+                border: 1px solid var(--gray-dark);
+                border-radius: var(--border-radius-small);
+                width: 131px !important;
+            }
+
+            .slick-slider {
+                width: 138px;
+            }
+
+            /* .slick-slide {
+                width: 135px !important;
+            } */
+
+            .slick-prev:before,
+            .slick-next:before {
+                font-size: 30px;
+                color: var(--primary-color);
+            }
+
+            .slick-prev {
+                left: -41px;
+            }
         }
 
-        .buttons {
+
+        #btn-months {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
@@ -78,16 +111,20 @@
             }
 
             button {
-                padding: 8px 3px;
-                background-color: var(--primary-color);
-                color: var(--white-color);
+                padding: 12px 3px;
                 border-radius: var(--border-radius-small);
-                text-transform: uppercase;
+                border: 1px solid var(--gray-dark);
+                border-radius: var(--border-radius-small);
+                font-family: var(--font-montserratAlter);
+                font-weight: 300;
+                line-height: 21px;
+                font-size: 1.1rem;
                 cursor: pointer;
                 @include conf.btn-primary-hover;
             }
-
         }
+
+
 
     }
 }
