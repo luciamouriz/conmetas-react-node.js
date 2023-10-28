@@ -54,7 +54,7 @@ module.exports = function (io) {
 
 
     router.post('/users', async (req, res) => {
-        const { user, email, name, surname, password, date, ref_links, phrase_motivational } = req.body;
+        const { user, email, name, surname, password, date, ref_links, ref_img, ref_panel, phrase_motivational } = req.body;
 
         try {
             // Verifica si el usuario ya existe en la base de datos

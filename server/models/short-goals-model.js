@@ -14,10 +14,6 @@ const shortGoalsSchema = mongoose.Schema({
     end_time: {
         type: String
     },
-    radio: {
-        type: String,
-        required: true
-    },
     color: {
         type: String
     },

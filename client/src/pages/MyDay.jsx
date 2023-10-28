@@ -48,44 +48,27 @@ export const MyDay = ({ isDesktop }) => {
   const itemCount = 20;
   let listGoals = [];
   let day = dayToday;
-  const nextMonth = new Date(yearToday, monthToday + 1, 1);
-  let ultimoDiaMes = new Date(nextMonth - 1);
+  let month = monthToday;
+
 
   for (let i = 1; i <= itemCount; i++) {
+    let nextMonth = new Date(yearToday, month + 1, 1);
+    let ultimoDiaMes = new Date(nextMonth - 1);
     if (day === dayToday) {
-      listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'myday-days active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
+      listGoals = [...listGoals, <CardGoals day={day} month={month} year={yearToday} classname={'myday-days active'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
     } else {
       if (day <= ultimoDiaMes.getDate()) {
-        listGoals = [...listGoals, <CardGoals day={day} month={monthToday} year={yearToday} classname={'myday-days'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
+        listGoals = [...listGoals, <CardGoals day={day} month={month} year={yearToday} classname={'myday-days'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
+      }else{
+        month = monthToday + 1
+        day = 0;
       }
     }
     day = day + 1;
   }
 
-  //Filtrado de actividades
-  const filteredActivities = dataActivities.filter((activity) => {
-    return Number(activity.date.substring(10, 8)) < dayToday
-  });
-
-  ////Ordenar por fecha
-  const sortedDates = filteredActivities.sort((a, b) => {
-    return new Date(a.date) - new Date(b.date);
-  });
 
   //Filtrado de los objetivos
-  const filteredShortGoals = dataShortGoals.filter((goal) => {
-    return sortedDates.filter((activity) => {
-      return activity.ref_goal == goal._id
-    })
-  })
-
-  const filteredLongGoals = dataLongGoals.filter((goal) => {
-    return sortedDates.filter((activity) => {
-      return activity.ref_goal == goal._id
-    })
-  })
-  //Filtrado de los objetivos
-
   const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
     return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
   });

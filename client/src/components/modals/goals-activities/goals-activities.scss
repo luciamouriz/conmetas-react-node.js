@@ -3,7 +3,21 @@
     flex-direction: column;
     align-items: center;
 
-    .primary-button {
+    .tab-content {
+        margin-top: 30px;
+        display: flex;
+        gap: 30px;
+        
+        .tab-active {
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            
+        }
+    }
+
+    .btn-primary {
         width: 200px;
         margin-top: 60px;
         margin-bottom: 50px;

@@ -32,7 +32,6 @@ export const Header = ({ isDesktop }) => {
         const mainElement = document.querySelector('main');
         if (showAside === true) {
             setShowAside(false)
-
             mainElement.classList.add('main-full-grid');
         } else {
             setShowAside(true)
@@ -55,7 +54,10 @@ export const Header = ({ isDesktop }) => {
     const handleClick = () => {
         showButtons === true ? setShowButtons(false) : setShowButtons(true)
     }
-
+    const handleCloseAside = () => {
+        setShowAside(false);
+      /*   activeOnMouseLeave() //Cerramos botones editar y eliminar */
+    }
     return (
         <>
             <header>
@@ -76,7 +78,7 @@ export const Header = ({ isDesktop }) => {
                     </div>}
                 </div>
             </header>
-            {showAside && <Aside />}
+            {showAside && <Aside closeAside={handleCloseAside} isDesktop={isDesktop}/>}
 
         </>
     )

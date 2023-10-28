@@ -11,7 +11,7 @@ import randomColor from 'randomcolor';
 import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
 import { deleteApi } from '../../../data/deleteApi';
-import { pathActivities, pathLongGoal, pathShortGoal} from '../../../generic';
+import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
 
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
@@ -19,9 +19,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [inputHour1, setInputHour1] = useState('');
     const [inputHour2, setInputHour2] = useState('');
     const [inputDesc, setInputDesc] = useState('');
-    const [inputRadio, setInputRadio] = useState('l');
     const [selectCombo, setSelectCombo] = useState('');
-    const [checked, setChecked] = useState(true);
     const [validation, setValidation] = useState('');
     const [validationActivity, setValidationActivity] = useState('');
     const { day, month, year } = useContext(MyContext);
@@ -29,6 +27,28 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [openActivities, setOpenActivities] = useState([]);
     const [activityData, setActivityData] = useState([]);
     const parent = useRef(null)
+    const [activeTab, setActiveTab] = useState(1);
+
+    /*Tab*/
+    const handleTabClick = (tab) => {
+        setActiveTab(tab);
+        if (activeTab === 1) {
+            setInputDesc("");
+            setValidation("");
+            setValidationActivity("");
+            setChecked(false);
+            setOpenActivities([]);
+            //Si es editar no cambiara el tamaño de la ventana modal
+            !edit && parent.current.parentNode.classList.remove("height")
+        } else {
+            setInputDesc("");
+            setValidation("");
+            setValidationActivity("");
+            setChecked(true);
+            setOpenActivities([]);
+            !edit && parent.current.parentNode.classList.remove("height")
+        }
+    };
 
     const handleRemoveActivities = (index) => {
         //Eliminar actividades dentro de la ventana (x)
@@ -48,7 +68,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     };
 
 
-
     const handleAddActivitiesData = (data, index) => {
         //Nos devuelve las actividades con sus propiedades. 
         //Funcion usada en el Provider
@@ -59,29 +78,9 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         });
     }
 
-    const handleRadioChange = (value) => {
-        setInputRadio(value);
-        if (checked === true) {
-            setInputDesc("");
-            setValidation("");
-            setValidationActivity("");
-            setChecked(false);
-            setOpenActivities([]);
-            //Si es editar no cambiara el tamaño de la ventana modal
-            !edit && parent.current.parentNode.classList.remove("height")
-
-        } else {
-            setInputDesc("");
-            setValidation("");
-            setValidationActivity("");
-            setChecked(true);
-            setOpenActivities([]);
-            !edit && parent.current.parentNode.classList.remove("height")
-        }
-    }
 
     const labelValidation = () => {
-        if (inputRadio == "c") {
+        if (activeTab === 2) {
             /**
              * Validamos los campos de las actividades, como cuando editamos el objetivo con sus actividades ya obtenemos datos, tambien
              * a la vez podemos añadir mas actividades , aqui se controla tanto los campos nuevos como los que ya estaban
@@ -227,14 +226,13 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
             } else {
 
-                const response =  await getApi(selectCombo,pathLongGoal)
+                const response = await getApi(selectCombo, pathLongGoal)
 
                 const dataShortGoal = {
                     "description": inputDesc,
                     "date": year + "-" + numMonth + "-" + day.toString().padStart(2, "0"),
                     "start_time": inputHour1,
                     "end_time": inputHour2,
-                    "radio": inputRadio,
                     "color": response.data.color,
                     "ref_long_goals": selectCombo,
                     "ref_user": localStorage.getItem('user_id')
@@ -293,20 +291,11 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     return (
 
         <div ref={parent} className="form-goals">
-            {edit && idGoal.url == pathLongGoal ?
-                <div className="radios">
-                    <Radio value={"l"} label={'Meta a largo plazo'} checked={true} />
-                    <Radio value={"c"} label={'Meta a corto plazo'} checked={false} />
-                </div> : edit && idGoal.url == pathShortGoal ?
-                    <div className="radios">
-                        <Radio value={"l"} label={'Meta a largo plazo'} checked={false} />
-                        <Radio value={"c"} label={'Meta a corto plazo'} checked={true} />
-                    </div> :
-                    <div className="radios">
-                        <Radio value={"l"} label={'Meta a largo plazo'} onChange={handleRadioChange} checked={checked} />
-                        <Radio value={"c"} label={'Meta a corto plazo'} onChange={handleRadioChange} />
-                    </div>}
-            {inputRadio == "c" || idGoal && idGoal.url == pathShortGoal ?
+            <div className='tab-content'>
+                <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a largo plazo</button>
+                <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a corto plazo</button>
+            </div>
+            {activeTab === 2 || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
                         <label>Descripción <span>*</span></label>

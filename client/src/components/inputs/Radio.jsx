@@ -15,7 +15,6 @@ export const Radio = ({ value, label, onChange, checked }) => {
         <React.Fragment>
             <label htmlFor={value}>{label}</label>
             <input type="radio" id={value} value={value} name="radio" onChange={handleRadioChange} checked={checked} />
-
         </React.Fragment>
     )
 }

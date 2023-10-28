@@ -3,28 +3,28 @@ import sun from "../../assets/icon-sun.svg";
 import goals from "../../assets/goals.svg";
 import tasks from "../../assets/tasks.svg";
 import project from "../../assets/projects.svg";
-import React, { useState } from "react";
+import React from "react";
 import { NavLink } from 'react-router-dom'
 
-export const Aside = () => {
+export const Aside = ({ closeAside,isDesktop }) => {
 
     return (
         <React.Fragment>
-            <aside /* style={{ display: visible ? "flex" : "none" }} */>
+            <aside>
                 <div className="menu">
-                    <NavLink to="/myday" className="menu-link">
+                    <NavLink to="/myday" className="menu-link" onClick={!isDesktop && closeAside}>
                         <img src={sun} />
                         <p>MI DIA</p>
                     </NavLink>
-                    <NavLink to="/calendar" className="menu-link">
+                    <NavLink to="/calendar" className="menu-link" onClick={!isDesktop && closeAside}>
                         <img src={goals} />
                         <p>CALENDARIO</p>
                     </NavLink>
-                    <NavLink to="/goals" className="menu-link">
+                    <NavLink to="/goals" className="menu-link" onClick={!isDesktop && closeAside}>
                         <img src={project} />
                         <p>OBJETIVOS</p>
                     </NavLink>
-                    <NavLink to="/activities" className="menu-link">
+                    <NavLink to="/activities" className="menu-link" onClick={!isDesktop && closeAside}>
                         <img src={tasks} />
                         <p>ACTIVIDADES</p>
                     </NavLink>

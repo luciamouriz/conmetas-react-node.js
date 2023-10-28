@@ -15,32 +15,15 @@ import { Legal } from "./pages/Legal";
 
 export default function App() {
 
-    const [showAside, setShowAside] = useState(true);
     const location = useLocation();
     const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
 
-    const closeAside = () => {
-        if (showAside == true) {
-            setShowAside(false)
-        } else {
-            setShowAside(true)
-        }
-
-    }
-
+  
     return (
 
-        /* 
-        * Al cerrar el aside el contenedor se cambiara de formato grid para que ocupe toda la pantalla.
-        * Por eso le pasamos la funcion closeAside, para que cuando demos click al boton de cerrar y abrir aside ,se actualize el showAside
-        * y a la vez el contenedor grid
-        */
-
-        /*       <div className={`container ${showAside &&
-                  !urls.includes(location.pathname) ? 'with-aside' : 'without-aside'}`}> */
         <>
 
-            {!urls.includes(location.pathname) && <Header isDesktop={isDesktop}/>}
+            {!urls.includes(location.pathname) && <Header isDesktop={isDesktop} />}
             {/* {!urls.includes(location.pathname) &&
                 <Aside close={closeAside} />}  */}
             <Routes>
@@ -48,9 +31,9 @@ export default function App() {
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/password" element={<RecoverPassword />} />
-                <Route path="/calendar" element={<Calendar isDesktop={isDesktop}/>} />
+                <Route path="/calendar" element={<Calendar isDesktop={isDesktop} />} />
                 <Route path="/goals" element={<Goals />} />
-                <Route path="/myday" element={<MyDay isDesktop={isDesktop}/>} />
+                <Route path="/myday" element={<MyDay isDesktop={isDesktop} />} />
                 <Route path="/activities" element={<Activities />} />
                 <Route path="/politica-privacidad" element={<Legal />} />
             </Routes>

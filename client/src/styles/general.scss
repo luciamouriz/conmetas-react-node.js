@@ -70,6 +70,9 @@ a {
 button {
     background-color: transparent;
     border: 0;
+    font-size: 1rem;
+    font-family: var(--font-montserrat);
+    cursor: pointer;
 }
 
 .main-full-grid {
@@ -173,14 +176,16 @@ main {
 
             .slick-prev:before,
             .slick-next:before {
-                font-size: 40px !important;
+                font-size: 40px;
+                color: var(--primary-color);
+
             }
 
             .slick-prev,
             .slick-next {
-                filter: invert(1);
-                z-index: 200;
+                z-index: 500;
             }
+
         }
 
         .myday-links {
@@ -191,7 +196,12 @@ main {
                 img {
                     width: 75px;
                 }
+
+                .no-links {
+                    width: 100%;
+                }
             }
+
         }
 
         .myday-activity {
@@ -201,6 +211,9 @@ main {
                 }
             }
 
+            .no-activity {
+                padding: 10rem;
+            }
         }
 
         .myday-date-today {
@@ -213,6 +226,12 @@ main {
 
 
         .myday-panel {
+            padding: 30px;
+
+            .title {
+                padding: 0;
+            }
+
             .panel {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 10px;
@@ -222,6 +241,16 @@ main {
                 div {
                     width: 320px;
                     height: 440px;
+
+                    .description {
+                        .pin {
+                            width: 38px;
+                        }
+
+                        .input-description {
+                            height: 37px;
+                        }
+                    }
                 }
             }
         }
