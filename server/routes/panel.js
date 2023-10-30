@@ -1,10 +1,11 @@
 const express = require("express")
 const router = express.Router();
 const panelSchema = require("../models/panel-model")
+const authMiddleware = require('../authMiddleware');
 
 module.exports = function (io) {
 
-    router.post('/panel-pics', async (req, res) => {
+    router.post('/panel-pics', authMiddleware, async (req, res) => {
         const { ref_pics, position, descriptions } = req.body;
 
         try {
@@ -26,14 +27,14 @@ module.exports = function (io) {
     });
 
     //GET 
-    router.get('/panel-pics', (req, res) => {
+    router.get('/panel-pics', authMiddleware, (req, res) => {
         panelSchema
             .find()
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/panel-pics/:id', (req, res) => {
+    router.get('/panel-pics/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         panelSchema
             .findById(id)
@@ -41,7 +42,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.patch('/panel-pics/:id', (req, res) => {
+    router.patch('/panel-pics/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         const { ref_pics, position, descriptions } = req.body;
 
@@ -73,7 +74,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    router.delete('/panel-pics/:id/:position', (req, res) => {
+    router.delete('/panel-pics/:id/:position', authMiddleware, (req, res) => {
         const { id, position } = req.params;
 
         panelSchema

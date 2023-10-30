@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { FormLogin } from './FormLogin'
 import { pathLogin, pathResendConfirmationEmail } from '../../generic'
 import { addApi } from '../../data/addApi'
+import Cookies from 'js-cookie';
 
 export const Login = () => {
 
@@ -44,7 +45,7 @@ export const Login = () => {
             "password": inputPassword
         };
 
-
+        
         //recibimos del servidor el id y el usuario, tambien comprueba que la contraseña sea correcta
         addApi(data, pathLogin).then((response) => {
             const userID = response.data.id;

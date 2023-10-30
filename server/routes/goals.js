@@ -2,10 +2,11 @@ const express = require("express")
 const longGoalsSchema = require("../models/long-goals-model")
 const shortGoalsSchema = require("../models/short-goals-model")
 const router = express.Router();
+const authMiddleware = require('../authMiddleware');
 
 module.exports = function (io) {
 
-    router.post('/long-goals', async (req, res) => {
+    router.post('/long-goals', authMiddleware, async (req, res) => {
         const goals = await longGoalsSchema(req.body)
         goals
             .save()
@@ -18,7 +19,7 @@ module.exports = function (io) {
     });
 
     //GET users
-    router.get('/long-goals', (req, res) => {
+    router.get('/long-goals', authMiddleware, (req, res) => {
         longGoalsSchema
             .find()
             .then((data) => res.json(data))
@@ -26,7 +27,7 @@ module.exports = function (io) {
     });
 
     //GET 1 user
-    router.get('/long-goals/:id', (req, res) => {
+    router.get('/long-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         longGoalsSchema
             .findById(id)
@@ -35,7 +36,7 @@ module.exports = function (io) {
     });
 
     //GET 1 user
-    router.get('/long-goals/user/:id', (req, res) => {
+    router.get('/long-goals/user/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         longGoalsSchema
             .find({ ref_user: id })
@@ -44,7 +45,7 @@ module.exports = function (io) {
     });
 
 
-    router.delete('/long-goals/:id', (req, res) => {
+    router.delete('/long-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         longGoalsSchema
             .findByIdAndDelete(id)
@@ -56,7 +57,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    router.patch('/long-goals/:id', (req, res) => {
+    router.patch('/long-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         const { description } = longGoalsSchema(req.body);
         longGoalsSchema
@@ -71,7 +72,7 @@ module.exports = function (io) {
 
 
     //SHORT GOALS
-    router.post('/short-goals', (req, res) => {
+    router.post('/short-goals', authMiddleware, (req, res) => {
         const goals = shortGoalsSchema(req.body)
         goals
             .save()
@@ -84,14 +85,14 @@ module.exports = function (io) {
     });
 
     //GET users
-    router.get('/short-goals', (req, res) => {
+    router.get('/short-goals', authMiddleware, (req, res) => {
         shortGoalsSchema
             .find()
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/short-goals/user/:id', (req, res) => {
+    router.get('/short-goals/user/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         shortGoalsSchema
             .find({ ref_user: id })
@@ -100,7 +101,7 @@ module.exports = function (io) {
     });
 
     //GET 1 user
-    router.get('/short-goals/:id', (req, res) => {
+    router.get('/short-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         shortGoalsSchema
             .findById(id)
@@ -108,7 +109,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.delete('/short-goals/:id', (req, res) => {
+    router.delete('/short-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         shortGoalsSchema
             .findByIdAndDelete(id)
@@ -120,7 +121,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    router.patch('/short-goals/:id', (req, res) => {
+    router.patch('/short-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         const { description, start_time, end_time, ref_long_goals } = shortGoalsSchema(req.body)
         shortGoalsSchema

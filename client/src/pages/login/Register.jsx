@@ -57,6 +57,7 @@ export const Register = () => {
             "date": dateString,
             "ref_links": '',
             "ref_img": '',
+            "ref_panel": '',
             "phrase_motivational": phraseMotivational
         };
 

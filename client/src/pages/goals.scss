@@ -28,7 +28,7 @@
     }
 }
 
-.no-goals{
+.no-goals {
     width: 100%;
     border: 1px solid var(--gray-dark);
     padding: 10rem 0;
@@ -38,6 +38,7 @@
     color: var(--gray-dark);
     line-height: 60px;
 }
+
 .goals-bg-blue {
     padding: 30px;
     margin-top: 50px;
@@ -76,7 +77,12 @@
         /* .goals-long-goals {
             outline: 3px solid var(--primary-color-transparent)
         } */
-
+        .goals-long-goals{
+            width: 245px;
+        }
+        .goals-short-goals {
+            height: 105px;
+        }
         .goals-long-goals,
         .goals-short-goals {
             min-width: 150px;

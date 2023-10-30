@@ -1,11 +1,12 @@
 const express = require("express")
 const activitiessSchema = require("../models/activities-model");
 const router = express.Router();
+const authMiddleware = require('../authMiddleware');
 
 module.exports = function (io) {
 
     //ACTIVIDADES
-    router.get('/activities/:id', (req, res) => {
+    router.get('/activities/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         activitiessSchema
             .find({ ref_goal: id })
@@ -13,7 +14,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/activities', (req, res) => {
+    router.get('/activities', authMiddleware, (req, res) => {
         activitiessSchema
             .find()
             .then((data) => res.json(data))
@@ -21,7 +22,7 @@ module.exports = function (io) {
     });
 
 
-    router.post('/activities', async (req, res) => {
+    router.post('/activities', authMiddleware, async (req, res) => {
         const activity = await activitiessSchema(req.body)
         activity
             .save()
@@ -33,7 +34,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.patch('/activities/:id', (req, res) => {
+    router.patch('/activities/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         const { title, description, link, ref_file } = activitiessSchema(req.body)
         activitiessSchema
@@ -46,7 +47,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    router.delete('/activities/:id', (req, res) => {
+    router.delete('/activities/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         activitiessSchema
             .findByIdAndDelete(id)

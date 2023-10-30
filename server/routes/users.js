@@ -5,14 +5,29 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const router = express.Router();
 const userSchema = require("../models/user-model")
+const authMiddleware = require('../authMiddleware');
+
+/* const emailFrom = "administracion@conmetas.es"
+const URL = "http://www.conmetas.es"; */
+
+const emailFrom = "luciamouriz91@gmail.com"
+const URL = "http://localhost:5000";
 
 // Configura el transporter de nodemailer para enviar correos electrónicos
 const transporter = nodemailer.createTransport({
     service: 'gmail',
-    auth: {
+     auth: {
         user: 'luciamouriz91@gmail.com', // Reemplaza con tus credenciales de correo electrónico
         pass: 'fgcb nypw aqka uaam' // Reemplaza con tu contraseña de correo electrónico
     }
+    /* service: 'smtp', // Puedes usar 'smtp' o 'sendmail' según tu configuración
+    host: 'smtp.ionos.es', // Reemplaza con la dirección de tu servidor SMTP
+    port: 587, // El puerto SMTP, suele ser 587 o 465 para TLS o SSL
+    secure: false, // Cambia a true si estás utilizando SSL
+    auth: {
+        user: 'administracion@conmetas.es', // Reemplaza con tu dirección de correo
+        pass: 'Pclucia150491.', // Reemplaza con tu contraseña
+    }, */
 });
 
 module.exports = function (io) {
@@ -42,6 +57,10 @@ module.exports = function (io) {
             if (!isMatch) {
                 return res.status(401).json({ message: 'Contraseña incorrecta' });
             }
+            // Genera un token JWT
+            const token = jwt.sign({ user: user }, 'lucia', { expiresIn: '1h' });
+            res.cookie('myToken', token, { maxAge: 900000, httpOnly: true });
+           
 
             res.status(200).json({
                 id: userToCheck._id,
@@ -53,7 +72,7 @@ module.exports = function (io) {
     });
 
 
-    router.post('/users', async (req, res) => {
+    router.post('/users', authMiddleware, async (req, res) => {
         const { user, email, name, surname, password, date, ref_links, ref_img, ref_panel, phrase_motivational } = req.body;
 
         try {
@@ -183,7 +202,7 @@ module.exports = function (io) {
                 <table class='container'>
                     <tr>
                         <td>
-                            <a class='boton' href="http://localhost:5000/api/verify-email/${token}" style="color:#ffffff">VERIFICAR CORREO ELECTRÓNICO</a>
+                            <a class='boton' href="${URL}/api/verify-email/${token}" style="color:#ffffff">VERIFICAR CORREO ELECTRÓNICO</a>
                         </td>
                     </tr>
                 </table>
@@ -197,7 +216,7 @@ module.exports = function (io) {
                 <table class='container'>
                     <tr>
                         <td>
-                            <a href='http://localhost:5000/api/verify-email/${token}'>http://localhost:5000/api/verify-email/${token}</a></p>
+                            <a href='${URL}/api/verify-email/${token}'>${URL}/api/verify-email/${token}</a></p>
                         </td>
                     </tr>
                 </table>
@@ -214,7 +233,7 @@ module.exports = function (io) {
           `;
             // Configura el correo de confirmación
             const mailOptions = {
-                from: 'luciamouriz@gmail.com',
+                from: emailFrom,
                 to: email,
                 subject: 'Confirma tu registro en conmetas.es',
                 html: htmlContent
@@ -348,7 +367,7 @@ module.exports = function (io) {
                 <table class='container'>
                     <tr>
                         <td>
-                            <a class='boton' href="http://localhost:5000/api/verify-email/${token}" style="color:#ffffff">VERIFICAR CORREO ELECTRÓNICO</a>
+                            <a class='boton' href="${URL}/api/verify-email/${token}" style="color:#ffffff">VERIFICAR CORREO ELECTRÓNICO</a>
                         </td>
                     </tr>
                 </table>
@@ -362,7 +381,7 @@ module.exports = function (io) {
                 <table class='container'>
                     <tr>
                         <td>
-                            <a href='http://localhost:5000/api/verify-email/${token}'>http://localhost:5000/api/verify-email/${token}</a></p>
+                            <a href='${URL}/api/verify-email/${token}'>${URL}/api/verify-email/${token}</a></p>
                         </td>
                     </tr>
                 </table>
@@ -372,7 +391,7 @@ module.exports = function (io) {
           `;
             // Configura el correo de confirmación
             const mailOptions = {
-                from: 'luciamouriz@gmail.com',
+                from: emailFrom,
                 to: emailData ? email : userData.email,
                 subject: 'Confirma tu registro en conmetas.es',
                 html: htmlContent
@@ -542,7 +561,7 @@ module.exports = function (io) {
           `;
             // Configura el correo de confirmación
             const mailOptions = {
-                from: 'luciamouriz@gmail.com',
+                from: emailFrom,
                 to: emailData ? email : userData.email,
                 subject: 'Restablece tu contraseña conmetas.es',
                 html: htmlContent
@@ -604,14 +623,14 @@ module.exports = function (io) {
     });
 
     //GET users
-    router.get('/users', (req, res) => {
+    router.get('/users', authMiddleware, (req, res) => {
         userSchema
             .find()
             .then((data) => res.json(data))
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/users/:id', (req, res) => {
+    router.get('/users/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         userSchema
             .findById(id)
@@ -619,7 +638,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/users/user/:user', (req, res) => {
+    router.get('/users/user/:user', authMiddleware, (req, res) => {
         const { user } = req.params;
         userSchema
             .find({ user: user })
@@ -627,7 +646,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.get('/users/email/:email', (req, res) => {
+    router.get('/users/email/:email', authMiddleware, (req, res) => {
         const { email } = req.params;
         userSchema
             .find({ email: email })
@@ -635,7 +654,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.patch('/users/:id', async (req, res) => {
+    router.patch('/users/:id', authMiddleware, async (req, res) => {
         const { id } = req.params;
         const { user, name, password, surname, email, phrase_motivational, ref_links, ref_img, ref_panel } = userSchema(req.body);
 

@@ -7,6 +7,9 @@ const mongoose = require('mongoose');
 const conn = require("../db/conn");
 const { Image } = require('image-js');
 const sharp = require('sharp');
+const authMiddleware = require('../authMiddleware');
+
+
 // Definir el esquema y modelo para la colección "uploads.files"
 const fileSchema = new mongoose.Schema({
   title: String,
@@ -39,7 +42,7 @@ const upload = multer({ storage });
 function setupRoutes(io, gfs) {
 
   // Ruta para subir archivos
-  router.post('/upload', upload.single('file'), (req, res) => {
+  router.post('/upload', upload.single('file'), authMiddleware, (req, res) => {
     /*   const filename = req.file.filename; */
     const id = req.file.id;
     res.json({ id });
@@ -48,13 +51,13 @@ function setupRoutes(io, gfs) {
 
 
   // Ruta para subir archivos
-  router.post('/upload-panel', upload.single('file'), async (req, res) => {
+  router.post('/upload-panel', upload.single('file'), authMiddleware, async (req, res) => {
     const id = req.file.id;
     res.json({ id });
 
   });
 
-  router.get('/upload/:id', async (req, res) => {
+  router.get('/upload/:id', authMiddleware, async (req, res) => {
     const id = req.params.id;
     try {
       const files = await file.findOne({ _id: id }).exec();
@@ -72,7 +75,7 @@ function setupRoutes(io, gfs) {
   })
 
   //Borrar la imagen pasando el ID
-  router.delete('/upload/:id', async (req, res) => {
+  router.delete('/upload/:id', authMiddleware, async (req, res) => {
     const id = req.params.id;
     try {
       const files = await file.findOne({ _id: id }).exec();
@@ -98,7 +101,7 @@ function setupRoutes(io, gfs) {
 
 
   //Visualizar imagenes
-  router.get('/view/:id', async (req, res) => {
+  router.get('/view/:id', authMiddleware, async (req, res) => {
     const id = req.params.id;
     try {
       const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
@@ -125,7 +128,7 @@ function setupRoutes(io, gfs) {
   })
 
   //Descargar archivos
-  router.get('/download/:id', async (req, res) => {
+  router.get('/download/:id', authMiddleware, async (req, res) => {
     const id = req.params.id;
     /* const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(id));
     readstream.pipe(res); */

@@ -1,10 +1,11 @@
 const express = require("express")
 const router = express.Router();
 const userLinksSchema = require("../models/user-links-model")
+const authMiddleware = require('../authMiddleware');
 
 module.exports = function (io) {
 
-    router.post('/user-links', (req, res) => {
+    router.post('/user-links', authMiddleware, (req, res) => {
         const rrss = userLinksSchema(req.body)
         rrss
             .save()
@@ -17,7 +18,7 @@ module.exports = function (io) {
     });
 
     //GET users
-    router.get('/user-links', (req, res) => {
+    router.get('/user-links', authMiddleware, (req, res) => {
         userLinksSchema
             .find()
             .then((data) => res.json(data))
@@ -25,7 +26,7 @@ module.exports = function (io) {
     });
 
 
-    router.get('/user-links/:id', (req, res) => {
+    router.get('/user-links/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         userLinksSchema
             .find({ ref_user: id })
@@ -33,7 +34,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }))
     });
 
-    router.patch('/user-links/:id', (req, res) => {
+    router.patch('/user-links/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         const { facebook, instagram, lindedin, twitter, pinterest, youtube, github, codepen, notion } = userLinksSchema(req.body);
         userLinksSchema

@@ -3,12 +3,13 @@ const express = require("express");
 const mongoose = require("./db/conn");
 const app = express()
 const http = require('http').createServer(app);
+const cookieParser = require('cookie-parser');
 
 //Añadimos CORS para que el cliente pueda conectarse y hacer peticiones a nuestro servidor
 const io = require('socket.io')(http, {
   cors: {
     origin: "http://localhost:5173",
-   /*  origin: "http://www.conmetas.es/", */
+    /* origin: "http://www.conmetas.es/", */
     methods: ["GET", "POST", "DELETE", "PATCH"]
   }
 });
@@ -28,7 +29,7 @@ app.get('/', (req, res) => {
   res.sendFile(__dirname + '/index.html');
 })
 
-// Parsear el body de las peticiones POST
+
 app.use(cors());
 app.use(express.json())
 app.use('/api/', routeGoals)
@@ -37,7 +38,7 @@ app.use('/api/', routesRRSS)
 app.use('/api/', routesPanel)
 app.use('/api/', routesUsers)
 app.use('/api/file', routeGridfs)
-
+app.use(cookieParser('lucia'));
 
 io.on('connection', (socket) => {
   console.log(`Socket ${socket.id} connected`);
