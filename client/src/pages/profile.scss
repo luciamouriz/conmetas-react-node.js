@@ -105,7 +105,7 @@
         border-radius: var(--border-radius-medium);
         flex-wrap: wrap;
         margin-top: -40px;
-        
+
         .links-01,
         .links-02,
         .links-03,
@@ -143,6 +143,51 @@
         display: flex;
         flex-direction: column;
         gap: 30px;
+
+        .legal {
+            cursor: pointer;
+
+            &:hover {
+                color: var(--secondary-color)
+            }
+        }
+
+        .legal-profile {
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            top: 5%;
+            right: 0;
+            height: 750px;
+
+            background-color: var(--gray-light);
+            padding: 30px;
+            z-index: 500;
+            border-radius: var(--border-radius-medium);
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+
+
+            .btn-close-privacy {
+                position: absolute;
+                font-size: 2rem;
+                align-self: end;
+                cursor: pointer;
+            }
+
+            span {
+                font-weight: 600;
+            }
+
+            h2 {
+                font-weight: 700;
+            }
+
+            h3 {
+                font-weight: 500;
+            }
+
+        }
 
         a {
             text-decoration: none;

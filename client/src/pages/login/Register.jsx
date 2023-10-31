@@ -8,6 +8,10 @@ import { Link } from 'react-router-dom'
 import { dateString, pathUsers, phraseMotivational } from '../../generic'
 import { validateEmail, validatePassword } from '../../validations'
 import success from "../../assets/success.svg"
+import { PrivacyPolicy } from './PrivacyPolicy'
+import { Legal } from './Legal'
+import { Footer } from '../../components/footer/Footer'
+
 
 export const Register = () => {
 
@@ -19,8 +23,19 @@ export const Register = () => {
     const [inputPassword, setInputPassword] = useState('');
     const [inputRPassword, setInputRPassword] = useState('');
     const [isChecked, setIsChecked] = useState(false);
+    const [showModalLegal, setShowModalLegal] = useState(false);
+    const [showModalPrivacy, setShowModalPrivacy] = useState(false);
     const [validate, setValidate] = useState('');
     const [successRegister, setSuccessRegister] = useState(false);
+
+
+    const handleShowModalLegal = () => {
+        setShowModalLegal(false)
+    }
+
+    const handleShowModalPrivacy = () => {
+        setShowModalPrivacy(false)
+    }
 
 
     const validateInput = () => {
@@ -85,7 +100,7 @@ export const Register = () => {
                 {successRegister &&
                     <div className='success-register'>
                         <img src={success} />
-                        <p>El usuario ha sido registrado correctamente. Ya puede <Link to="/">iniciar sesión</Link></p>
+                        <p>Para completar el registro tiene que verificar el email que le hemos enviado a su correo.</p>
                     </div>}
                 <div className='user-register'>
                     <label>Usuario <span>*</span></label>
@@ -113,8 +128,9 @@ export const Register = () => {
                 </div>
                 <div className='privacy-register'>
                     <input type="checkbox" id="privacy" className='checkbox' checked={isChecked} onChange={(e) => setIsChecked(!isChecked)} />
-                    <label htmlFor='privacy'>Acepto la  <Link to="/politica-privacidad">Política de Privacidad</Link>  y los <Link to="/politica-privacidad">Términos de Servicio</Link></label>
+                    <label htmlFor='privacy'>Acepto la  <span onClick={(e) => setShowModalPrivacy(true)}  className='legal'>Política de Privacidad</span>  y los <span onClick={(e) => setShowModalLegal(true)}  className='legal'>Aviso Legal</span></label>
                 </div>
+
                 <div className={validate && 'error-login'}>{validate}</div>
                 <div className='btn-login'>
                     <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
@@ -123,6 +139,9 @@ export const Register = () => {
                     </Link>
                 </div>
             </div>
+            {showModalPrivacy && <PrivacyPolicy close={handleShowModalPrivacy} classname={'legal-register'}/>}
+            {showModalLegal && <Legal close={handleShowModalLegal} classname={'legal-register'}/>}
+            <Footer />
         </FormLogin>
     )
 }

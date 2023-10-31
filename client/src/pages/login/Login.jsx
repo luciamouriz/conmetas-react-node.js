@@ -7,6 +7,7 @@ import { FormLogin } from './FormLogin'
 import { pathLogin, pathResendConfirmationEmail } from '../../generic'
 import { addApi } from '../../data/addApi'
 import Cookies from 'js-cookie';
+import { Footer } from '../../components/footer/Footer'
 
 export const Login = () => {
 
@@ -45,16 +46,19 @@ export const Login = () => {
             "password": inputPassword
         };
 
-        
+
         //recibimos del servidor el id y el usuario, tambien comprueba que la contraseña sea correcta
         addApi(data, pathLogin).then((response) => {
             const userID = response.data.id;
             const userUser = response.data.user;
+            const token = response.data.token;
             if (userID) {
                 localStorage.setItem('user_id', userID);
                 localStorage.setItem('user_name', userUser);
+                localStorage.setItem('token', token);
                 navigate("/myday");
             }
+
 
 
         }).catch(error => {
@@ -108,7 +112,9 @@ export const Login = () => {
                     </Link>
                 </div>
                 <p className='recover-password'>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
+                <Footer />
             </div>
+
         </FormLogin>
     )
 }

@@ -51,7 +51,7 @@ function setupRoutes(io, gfs) {
 
 
   // Ruta para subir archivos
-  router.post('/upload-panel', upload.single('file'), authMiddleware, async (req, res) => {
+  router.post('/upload-panel', upload.single('file'),  async (req, res) => {
     const id = req.file.id;
     res.json({ id });
 

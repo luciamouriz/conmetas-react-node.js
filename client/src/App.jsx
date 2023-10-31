@@ -1,5 +1,3 @@
-
-import { useState } from "react";
 import { Header } from "./components/header/Header";
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { MyDay } from "./pages/MyDay";
@@ -11,7 +9,8 @@ import { Calendar } from "./pages/Calendar";
 import { Profile } from "./pages/Profile";
 import { Goals } from "./pages/Goals";
 import { Activities } from "./pages/Activities";
-import { Legal } from "./pages/Legal";
+import { PrivacyPolicy } from "./pages/login/PrivacyPolicy";
+import { Footer } from "./components/footer/Footer";
 
 export default function App() {
 
@@ -35,8 +34,9 @@ export default function App() {
                 <Route path="/goals" element={<Goals />} />
                 <Route path="/myday" element={<MyDay isDesktop={isDesktop} />} />
                 <Route path="/activities" element={<Activities />} />
-                <Route path="/politica-privacidad" element={<Legal />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             </Routes>
+            {/* <Footer/> */}
         </>
 
 

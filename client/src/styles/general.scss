@@ -19,7 +19,7 @@ body {
 
 p {
     font-size: 1rem;
-    line-height: 1rem;
+    /*    line-height: 1rem; */
     margin: 0;
 }
 
@@ -27,20 +27,18 @@ h1 {
     text-transform: uppercase;
     font-weight: 400;
     font-size: 2rem;
-    line-height: 0.5rem;
+    /* line-height: 0.5rem; */
 }
 
 h2 {
     font-weight: 400;
     font-size: 1.5rem;
-    line-height: 0.5rem;
+    /*  line-height: 0.5rem; */
 }
 
 h3 {
     font-weight: 400;
-    line-height: 0.5rem;
-
-
+    /*  line-height: 0.5rem; */
 }
 
 h3.title {
@@ -98,7 +96,7 @@ main {
     top: 0%;
     left: 0%;
     bottom: 0%;
-    z-index: 30;
+    z-index: 309;
     background-color: rgba(167, 75, 229, 0.131)
 }
 
@@ -286,6 +284,13 @@ main {
             .about {
                 grid-column: 2;
                 justify-self: center;
+
+                .legal-profile {
+                   
+                    width: 70%;
+                    right: 5%;
+                   
+                }
             }
 
             .btn-delete {
@@ -410,6 +415,17 @@ main {
                     max-width: 400px;
                     width: 400px;
                 }
+            }
+        }
+    }
+
+    .modal-wrapper .form-goals {
+        .tab-content {
+            width: 530px;
+            gap: 30px;
+
+            button {
+                padding: 20px;
             }
         }
     }

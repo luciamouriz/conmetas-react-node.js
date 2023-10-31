@@ -23,6 +23,8 @@ import { addApi } from '../data/addApi'
 import { SecondaryButton } from '../components/buttons/SecondaryButton'
 import { TertiaryButton } from '../components/buttons/TertiaryButton'
 import { TextArea } from '../components/textarea/TextArea'
+import { Legal } from './login/Legal'
+import { PrivacyPolicy } from './login/PrivacyPolicy'
 
 export const Profile = () => {
 
@@ -50,25 +52,23 @@ export const Profile = () => {
   const [refImg, setRefImg] = useState('');
   const [showModalDeleteUser, setShowModalDeleteUser] = useState(false);
   const inputRef = useRef(null);
+  const [showModalLegal, setShowModalLegal] = useState(false);
+  const [showModalPrivacy, setShowModalPrivacy] = useState(false);
 
+  //Obtenemos datos del usuario
+  getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+    response.data.ref_img !== '' ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
+    setRefImg(response.data.ref_img)
+    setInputUser(response.data.user)
+    setInputSurname(response.data.surname)
+    setInputName(response.data.name)
+    setInputEmail(response.data.email)
+    setTextAreaMotivational(response.data.phrase_motivational)
+  })
 
-
-
-  useEffect(() => {
-
-    //Obtenemos datos del usuario
-    getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-      response.data.ref_img !== '' ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
-      setRefImg(response.data.ref_img)
-      setInputUser(response.data.user)
-      setInputSurname(response.data.surname)
-      setInputName(response.data.name)
-      setInputEmail(response.data.email)
-      setTextAreaMotivational(response.data.phrase_motivational)
-    })
-
-    //Obtenemos enlaces del usuario
-    getApi(localStorage.getItem('user_id'), pathUserLinks).then((response) => {
+  //Obtenemos enlaces del usuario
+  getApi(localStorage.getItem('user_id'), pathUserLinks).then((response) => {
+    if (response.data[0]) {
       setInputFacebook(response.data[0].facebook)
       setInputInstagram(response.data[0].instagram)
       setInputLinkedin(response.data[0].linkedin)
@@ -78,10 +78,16 @@ export const Profile = () => {
       setInputYoutube(response.data[0].youtube)
       setInputTwitter(response.data[0].twitter)
       setInputCodePen(response.data[0].codepen)
-    })
+    }
+  })
 
-  }, []);
+  const handleShowModalLegal = () => {
+    setShowModalLegal(false)
+  }
 
+  const handleShowModalPrivacy = () => {
+    setShowModalPrivacy(false)
+  }
   const userValidate = () => {
     let res;
     const hasMinimumLength = inputPassword.length >= 8;
@@ -164,7 +170,6 @@ export const Profile = () => {
         name: inputName,
         surname: inputSurname,
         email: inputEmail,
-        password: inputPassword,
         phrase_motivational: textAreaMotivational
       }
 
@@ -177,15 +182,25 @@ export const Profile = () => {
           addApi(dataLinks, pathUserLinks).then((reslinks) => {
             updateApi({ ref_links: reslinks.data._id }, pathUsers, localStorage.getItem('user_id'))
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id'))
+            inputPassword && updateApi({ password: inputPassword }, pathUsers, localStorage.getItem('user_id'))
           })
+
+          //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
+          window.scrollTo(0, 0);
+          setConfirmation(true)
+          setValidate('');
+          setInputPassword('')
+          setInputRepeatPassword('')
+          setInputCurrentPassword('')
+
         } else {
           //Si hemos cargado una imagen nueva
           if (selectedFile || refImg === "") {
-            refImg !== ''  && deleteApi("file/upload", refImg) //Borramos la que teniamos 
+            refImg !== '' && deleteApi("file/upload", refImg) //Borramos la que teniamos 
             axios.post('file/upload', formData).then((response) => { //y generamos otra nueva en uploads.files
               dataUser.ref_img = response.data.id //Añadimos el nuevo id de la imagen
               updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
-
+                inputPassword && updateApi({ password: inputPassword }, pathUsers, localStorage.getItem('user_id'))
                 const dataLinks = {
                   facebook: inputFacebook,
                   instagram: inputInstagram,
@@ -213,7 +228,7 @@ export const Profile = () => {
           } else {
 
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
-              console.log(res.data)
+              inputPassword && updateApi({ password: inputPassword }, pathUsers, localStorage.getItem('user_id'))
               updateApi(dataLinks, pathUserLinks, res.data.ref_links)
               //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
               window.scrollTo(0, 0);
@@ -326,9 +341,10 @@ export const Profile = () => {
 
         <div className='about'>
           <h2>Acerca de</h2>
-          <Link to="/politica-privacidad">Politica de privacidad</Link>
-          <Link to="/aviso-legal">Aviso Legal</Link>
-          <Link to="/cookies">Politica de cookies</Link>
+          <div onClick={(e) => setShowModalPrivacy(true)} className='legal'>Política de Privacidad</div>
+          <div onClick={(e) => setShowModalLegal(true)} className='legal'>Aviso Legal</div>
+          {showModalPrivacy && <PrivacyPolicy close={handleShowModalPrivacy} classname={'legal-profile'} />}
+          {showModalLegal && <Legal close={handleShowModalLegal} classname={'legal-profile'} />}
         </div>
 
         <div className='btn-delete'>

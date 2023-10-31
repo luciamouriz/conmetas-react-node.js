@@ -7,6 +7,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        height: 70rem;
 
         //GENERALES DE LOGIN ,REGISTER Y RECOVER PASSWORD
         .password-login,
@@ -86,11 +87,19 @@
             z-index: 200;
             border-radius: var(--border-radius-medium);
 
-            
-            .recover-password {
-                color: var(--primary-color);
-                font-size: 0.9rem;
+            footer{
+                bottom:-20%;
                 text-align: center;
+                align-self: center;
+            }
+
+            .recover-password {
+                text-align: center;
+                a {
+                    &:hover {
+                        color: var(--secondary-color)
+                    }
+                }
             }
 
             .password-login {
@@ -170,8 +179,10 @@
                     line-height: 30px;
 
                     span {
-                        color: var(--color-error);
+                        color: var(--primary-color)
                     }
+
+
                 }
 
                 label:before {
@@ -235,5 +246,40 @@
     }
 
 
+
+}
+
+
+.legal-register {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    max-width: 65%;
+    height: 750px;
+    background-color: var(--gray-light);
+    padding: 30px;
+    z-index: 500;
+    border-radius: var(--border-radius-medium);
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+
+    .btn-close-privacy {
+        position: absolute;
+        font-size: 2rem;
+        align-self: end;
+        cursor: pointer;
+    }
+
+    span {
+        font-weight: 600;
+    }
+
+    h2 {
+        font-weight: 700;
+    }
+
+    h3 {
+        font-weight: 500;
+    }
 
 }

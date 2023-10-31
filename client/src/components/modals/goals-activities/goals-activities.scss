@@ -1,22 +1,67 @@
+@use "../../../styles/config.scss" as conf;
+
 .form-goals {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    .tab-content {
-        margin-top: 30px;
-        display: flex;
-        gap: 30px;
-        
-        .tab-active {
-            background-color: var(--secondary-color);
-            color: var(--white-color);
-            padding: 20px;
-            border-radius: 20px 20px 0 0;
-            
+
+    /*PANTALLA DE INFORMACION*/
+    .info-goals {
+        position: absolute;
+        color: var(--secondary-color);
+        font-size: 25px;
+        font-weight: 600;
+        right: 17%;
+        top: 3%;
+
+    }
+
+    .show-info {
+        position: absolute;
+        right: 0;
+        top: 10%;
+        background-color: var(--secondary-color-light);
+        width: 250px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+
+        p {
+            font-size: 0.8rem;
+
+            span {
+                font-weight: 600;
+            }
         }
     }
 
+    /*PESTAÑAS*/
+    .tab-content {
+        margin-top: 45px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        border-bottom: 1px solid var(--primary-color);
+        /* width: 530px; gap:30px; */
+        max-width: 90%;
+
+        .tab-active {
+            background-color: var(--primary-color-light);
+        }
+
+        button {
+            border-top: 1px solid var(--primary-color);
+            border-right: 1px solid var(--primary-color);
+            border-left: 1px solid var(--primary-color);
+            padding: 10px;
+            /* padding: 20px; */
+            border-radius: 20px 20px 0 0;
+        }
+    }
+
+    /*******/
     .btn-primary {
         width: 200px;
         margin-top: 60px;
@@ -57,7 +102,6 @@
         display: flex;
         flex-direction: column;
         gap: 13px;
-        margin-top: 28px;
 
         label {
             margin-top: 20px;
@@ -90,11 +134,7 @@
             }
         }
 
-        &:hover {
-            background-color: var(--primary-color);
-            color: var(--white-color);
-
-        }
+        @include conf.btn-primary-hover;
     }
 
 

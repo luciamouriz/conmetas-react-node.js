@@ -16,7 +16,7 @@ const URL = "http://localhost:5000";
 // Configura el transporter de nodemailer para enviar correos electrónicos
 const transporter = nodemailer.createTransport({
     service: 'gmail',
-     auth: {
+    auth: {
         user: 'luciamouriz91@gmail.com', // Reemplaza con tus credenciales de correo electrónico
         pass: 'fgcb nypw aqka uaam' // Reemplaza con tu contraseña de correo electrónico
     }
@@ -59,20 +59,26 @@ module.exports = function (io) {
             }
             // Genera un token JWT
             const token = jwt.sign({ user: user }, 'lucia', { expiresIn: '1h' });
-            res.cookie('myToken', token, { maxAge: 900000, httpOnly: true });
-           
+            /* res.cookie('token', token, {
+                httpOnly: true,
+                domain: "localhost",
+                path: '/', // Reemplaza con la ruta deseada
+              }); */
 
+           
             res.status(200).json({
                 id: userToCheck._id,
-                user: userToCheck.user
+                user: userToCheck.user,
+                token: token
             });
+
         } catch (error) {
             res.status(500).json({ message: 'Error al iniciar sesión.', error });
         }
     });
 
 
-    router.post('/users', authMiddleware, async (req, res) => {
+    router.post('/users',  async (req, res) => {
         const { user, email, name, surname, password, date, ref_links, ref_img, ref_panel, phrase_motivational } = req.body;
 
         try {

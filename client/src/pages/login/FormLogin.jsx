@@ -1,4 +1,3 @@
-
 import imgLogin from "../../assets/logo-login.svg"
 
 export const FormLogin = ({ children }) => {
@@ -8,9 +7,10 @@ export const FormLogin = ({ children }) => {
         <div className="form-login">
             <div className="logo-login"><img src={imgLogin} /></div>
             <div className='header-login'></div>
-            <form >
+            <form>
                 {children}
-            </form >
+            </form>
+
         </div>
 
     )

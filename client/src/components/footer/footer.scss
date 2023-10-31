@@ -1,23 +1,9 @@
 footer {
-    background-color: var(--primary-color);
-    padding: 20px;
-    margin-top: 10rem;
-    color: var(--white-color);
-    min-height: 330px;
-
-    .footer-legal {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 25px;
-        margin-bottom: 40px;
-        margin-top: 30px;
-        justify-content: center;
-
-        a {
-            text-decoration: none;
-            color: var(--white-color);
-        }
-    }
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    z-index: 500;
+    color: var(--primary-color);
 
     .footer-copy {
         text-align: center;
