@@ -413,4 +413,15 @@ main {
             }
         }
     }
+
+    .modal-wrapper .form-goals {
+        .tab-content {
+            width: 530px;
+            gap: 30px;
+
+            button {
+                padding: 20px;
+            }
+        }
+    }
 }

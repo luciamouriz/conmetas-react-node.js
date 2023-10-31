@@ -3,7 +3,6 @@ const secretKey = 'lucia';
 
 const authMiddleware = (req, res, next) => {
   const token = req.headers.authorization // Intenta obtener el token desde el encabezado
-  console.log(token)
 
   if (!token) {
     return res.status(401).json({ message: 'Token no proporcionado' });

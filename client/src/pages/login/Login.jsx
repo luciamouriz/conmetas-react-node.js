@@ -50,12 +50,15 @@ export const Login = () => {
         addApi(data, pathLogin).then((response) => {
             const userID = response.data.id;
             const userUser = response.data.user;
+            const token = response.data.token;
             if (userID) {
                 localStorage.setItem('user_id', userID);
                 localStorage.setItem('user_name', userUser);
+                localStorage.setItem('token', token);
                 navigate("/myday");
             }
-
+            
+        
 
         }).catch(error => {
 

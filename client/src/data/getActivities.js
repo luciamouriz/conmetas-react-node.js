@@ -7,10 +7,16 @@ const socket = io(`${URL}`);
 
 export const getActivities = () => {
     const [activities, setActivities] = useState([]);
-
+    const config = {
+        headers: {
+            Authorization: localStorage.getItem('token'),
+        },
+        withCredentials: true, // Habilita el intercambio de cookies
+    };
+    
     useEffect(() => {
 
-        axios.get(pathActivities).then(response => {/* setGoals(response.data) */
+        axios.get(pathActivities, config).then(response => {/* setGoals(response.data) */
             const filtered = response.data.filter((goal) => {
                 return goal.ref_user === localStorage.getItem('user_id');
             });

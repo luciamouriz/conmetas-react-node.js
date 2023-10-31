@@ -7,7 +7,6 @@ import spring from "../assets/spring.svg";
 import { months, dayToday, monthToday, yearToday, pathUserLinks, monthTodayN, pathUsers } from "../generic";
 import { getLongGoals } from '../data/getLongGoals';
 import { getShortGoals } from '../data/getShortGoals';
-import { Card } from '../components/calendar/cards/Card';
 import { getActivities } from '../data/getActivities';
 import { CardActivity } from '../components/calendar/cards/CardActivity';
 import { Panel } from '../components/panel/Panel';
@@ -18,6 +17,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Link } from 'react-router-dom';
+import Cookies from 'js-cookie';
 
 
 export const MyDay = ({ isDesktop }) => {
@@ -33,7 +33,7 @@ export const MyDay = ({ isDesktop }) => {
 
 
   useEffect(() => {
-
+    
     getApi(localStorage.getItem("user_id"), pathUserLinks).then((response) => {
       setImageLinks(response.data[0]);
     })
@@ -59,7 +59,7 @@ export const MyDay = ({ isDesktop }) => {
     } else {
       if (day <= ultimoDiaMes.getDate()) {
         listGoals = [...listGoals, <CardGoals day={day} month={month} year={yearToday} classname={'myday-days'} data={{ dataShortGoals: dataShortGoals, dataLongGoals: dataLongGoals, dataActivities: dataActivities }} />]
-      }else{
+      } else {
         month = monthToday + 1
         day = 0;
       }

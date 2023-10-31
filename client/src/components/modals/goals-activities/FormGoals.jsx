@@ -28,6 +28,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [activityData, setActivityData] = useState([]);
     const parent = useRef(null)
     const [activeTab, setActiveTab] = useState(1);
+    const [showInfo, setShowInfo] = useState(false);
 
     /*Tab*/
     const handleTabClick = (tab) => {
@@ -287,10 +288,12 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     }, [edit && idGoal.id]);
 
-
+    
     return (
 
         <div ref={parent} className="form-goals">
+            <button className='info-goals' onClick={(e) => setShowInfo(true)} onMouseLeave={(e) => setShowInfo(false)}>&#9432;</button>
+            {showInfo && <div className='show-info'><p>Para crear una meta a corto plazo tienes que <span>crear primero metas a largo plazo</span> que van a depende de esta.</p></div>}
             <div className='tab-content'>
                 <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a largo plazo</button>
                 <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a corto plazo</button>
@@ -324,8 +327,8 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className={`button-add-activity`} onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
-                    {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Objetivo"} /> :
-                        <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Objetivo"} />}
+                    {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Meta"} /> :
+                        <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Meta"} />}
 
                 </React.Fragment>
 
@@ -351,8 +354,8 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className="button-add-activity" onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
-                    {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Objetivo"} /> :
-                        <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Objetivo"} />}
+                    {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Meta"} /> :
+                        <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Meta"} />}
 
                 </React.Fragment>}
 

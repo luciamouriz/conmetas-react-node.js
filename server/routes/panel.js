@@ -5,7 +5,7 @@ const authMiddleware = require('../authMiddleware');
 
 module.exports = function (io) {
 
-    router.post('/panel-pics', authMiddleware, async (req, res) => {
+    router.post('/panel-pics',  async (req, res) => {
         const { ref_pics, position, descriptions } = req.body;
 
         try {

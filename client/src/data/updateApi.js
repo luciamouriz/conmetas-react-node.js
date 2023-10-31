@@ -6,10 +6,11 @@ export const updateApi = async (data, path, id) => {
 
     const config = {
         headers: {
-            'Content-Type': 'application/json'
-        }
+            Authorization: localStorage.getItem('token'),
+        },
+        withCredentials: true, // Habilita el intercambio de cookies
     };
-    
+
     return await axios.patch(path0, data, config);
 
 } 
