@@ -58,7 +58,8 @@ export const Login = () => {
                 localStorage.setItem('token', token);
                 navigate("/myday");
             }
-
+            
+        
 
 
         }).catch(error => {

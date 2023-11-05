@@ -66,6 +66,20 @@ export const Profile = () => {
     setTextAreaMotivational(response.data.phrase_motivational)
   })
 
+<<<<<<< HEAD
+=======
+  //Obtenemos datos del usuario
+  getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+    response.data.ref_img !== '' ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
+    setRefImg(response.data.ref_img)
+    setInputUser(response.data.user)
+    setInputSurname(response.data.surname)
+    setInputName(response.data.name)
+    setInputEmail(response.data.email)
+    setTextAreaMotivational(response.data.phrase_motivational)
+  })
+
+>>>>>>> 5dca3d3610d03f83d970f26532937293db41863f
   //Obtenemos enlaces del usuario
   getApi(localStorage.getItem('user_id'), pathUserLinks).then((response) => {
     if (response.data[0]) {
@@ -81,9 +95,12 @@ export const Profile = () => {
     }
   })
 
+<<<<<<< HEAD
   const handleShowModalLegal = () => {
     setShowModalLegal(false)
   }
+=======
+>>>>>>> 5dca3d3610d03f83d970f26532937293db41863f
 
   const handleShowModalPrivacy = () => {
     setShowModalPrivacy(false)
