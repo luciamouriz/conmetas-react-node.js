@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { MyContext } from '../../MyProvider';
-import { Radio } from '../../inputs/Radio';
 import { InputTime } from '../../inputs/InputTime';
 import { Input } from '../../inputs/Input';
 import { ComboGoal } from '../../combobox/ComboGoal';
@@ -37,7 +36,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             setInputDesc("");
             setValidation("");
             setValidationActivity("");
-            setChecked(false);
             setOpenActivities([]);
             //Si es editar no cambiara el tamaño de la ventana modal
             !edit && parent.current.parentNode.classList.remove("height")
@@ -45,7 +43,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             setInputDesc("");
             setValidation("");
             setValidationActivity("");
-            setChecked(true);
             setOpenActivities([]);
             !edit && parent.current.parentNode.classList.remove("height")
         }
@@ -96,7 +93,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                         }
                     } else if (activity.title === '' || activity.title === undefined || activity.file === '' || activity.file === undefined) {
                         console.log(activity)
-                        setValidationActivity("* Campos obligatorios vaciosaa");
+                        setValidationActivity("* Campos obligatorios vacios");
                         return true; // Salimos de la iteración interna
                     }
 
@@ -326,7 +323,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </ActivityContext.Provider>
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
-                    <button className={`button-add-activity`} onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
+                    <button className={`btn-add-activity`} onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Meta"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Meta"} />}
 
@@ -353,7 +350,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     </ActivityContext.Provider>
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
-                    <button className="button-add-activity" onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
+                    <button className="btn-add-activity" onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Meta"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Meta"} />}
 

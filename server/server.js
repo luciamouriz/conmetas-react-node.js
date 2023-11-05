@@ -37,7 +37,7 @@ app.get('/', (req, res) => {
 })
 
 app.use(cors(corsOptions))
-
+app.use(cookieParser())
 app.use(express.json())
 app.use('/api/', routeGoals)
 app.use('/api/', routesActivities)
@@ -45,7 +45,7 @@ app.use('/api/', routesRRSS)
 app.use('/api/', routesPanel)
 app.use('/api/', routesUsers)
 app.use('/api/file', routeGridfs)
-app.use(cookieParser())
+
 
 
 io.on('connection', (socket) => {

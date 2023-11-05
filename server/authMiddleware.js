@@ -2,7 +2,13 @@ const jwt = require('jsonwebtoken');
 const secretKey = 'lucia';
 
 const authMiddleware = (req, res, next) => {
-  const token = req.headers.authorization // Intenta obtener el token desde el encabezado
+  const tokenFromHeader = req.headers.authorization; // Intenta obtener el token desde el encabezado
+
+  // Si no hay token en el encabezado, intenta obtenerlo de la cookie
+  const tokenFromCookie = req.cookies.miToken; // Asume que la cookie se llama 'miToken'
+
+  // Utiliza el token obtenido (ya sea del encabezado o de la cookie)
+  const token = tokenFromHeader || tokenFromCookie;
 
   if (!token) {
     return res.status(401).json({ message: 'Token no proporcionado' });
@@ -18,3 +24,4 @@ const authMiddleware = (req, res, next) => {
 };
 
 module.exports = authMiddleware;
+

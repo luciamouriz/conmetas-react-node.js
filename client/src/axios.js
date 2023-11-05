@@ -4,7 +4,6 @@ import { URL } from './generic';
 
 const instance = axios.create({
     baseURL: `${URL}/api/`,
-    
     withCredentials: true,
 })
 

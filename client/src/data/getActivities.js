@@ -8,9 +8,6 @@ const socket = io(`${URL}`);
 export const getActivities = () => {
     const [activities, setActivities] = useState([]);
     const config = {
-        headers: {
-            Authorization: localStorage.getItem('token'),
-        },
         withCredentials: true, // Habilita el intercambio de cookies
     };
     

@@ -32,10 +32,12 @@
             color: var(--white-color);
         }
 
-        .button-close {
+        .btn-close {
             font-weight: 700;
             font-size: 1.2rem;
             padding: 2px 6px;
+            border: 1px solid transparent;
+            border-radius: var(--border-radius-small);
             color: var(--white-color);
             @include conf.btn-primary-hover;
         }
@@ -54,4 +56,3 @@
         }
     }
 }
-

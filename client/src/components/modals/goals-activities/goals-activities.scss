@@ -113,28 +113,28 @@
 
     }
 
-    .button-add-activity {
-        width: 70%;
-        padding: 10px;
-        border: 1px solid var(--primary-color);
-        font-family: var(--font-montserrat);
-        color: var(--primary-color);
+    .btn-add-activity {
+        width: 40%;
+        border: 1px solid var(--gray-dark);
         border-radius: var(--border-radius-small);
+        font-family: var(--font-montserrat);
         cursor: pointer;
 
         p {
             display: flex;
-            align-self: self-start;
+            align-items: center;
+            justify-content: center;
             gap: 20px;
-
-            //Simbolo suma
-            span {
-                font-size: 2rem;
-
-            }
+            font-weight: 400;
         }
 
-        @include conf.btn-primary-hover;
+        //Simbolo suma
+        span {
+            font-size: 2.3rem;
+        }
+
+
+        @include conf.btn-secondary-hover;
     }
 
 

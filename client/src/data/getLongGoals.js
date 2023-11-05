@@ -8,9 +8,6 @@ const socket = io(`${URL}`);
 export const getLongGoals = () => {
     const [goals, setGoals] = useState([]);
     const config = {
-        headers: {
-            Authorization: localStorage.getItem('token'),
-        },
         withCredentials: true, // Habilita el intercambio de cookies
     };
     /*Envolvemos la llamada GET dentro de un useEffect para que cuando añadamos con el boton Aceptar 

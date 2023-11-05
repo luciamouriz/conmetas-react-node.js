@@ -26,7 +26,7 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
                                 <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div> :
                                 <div className="icon-edit"><img src={iconedit} alt="Add" /><p>Editar</p></div>}
                             <p>{day} {months[month]} {year}</p>
-                            <button className="button-close" onClick={close}>✕</button>
+                            <button className="btn-close" onClick={close}>✕</button>
                         </div>
                         {children}
                     </div>

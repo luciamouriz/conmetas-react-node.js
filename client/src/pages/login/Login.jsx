@@ -17,15 +17,9 @@ export const Login = () => {
     const [inputPassword, setInputPassword] = useState('');
     const [validate, setValidate] = useState('');
     const [confirmation, setConfirmation] = useState('');
-
     const navigate = useNavigate();
 
-
-    useEffect(() => {
-        if (localStorage.getItem('user_id')) location.href = "/calendar"
-    }, []);
-
-
+    
     /* const handlePassword = () => {
         setInputPassword(value);
         value == '' && setValidation('')
@@ -52,6 +46,7 @@ export const Login = () => {
             const userID = response.data.id;
             const userUser = response.data.user;
             const token = response.data.token;
+            
             if (userID) {
                 localStorage.setItem('user_id', userID);
                 localStorage.setItem('user_name', userUser);

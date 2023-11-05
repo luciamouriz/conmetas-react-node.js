@@ -9,14 +9,11 @@ import { Calendar } from "./pages/Calendar";
 import { Profile } from "./pages/Profile";
 import { Goals } from "./pages/Goals";
 import { Activities } from "./pages/Activities";
-import { PrivacyPolicy } from "./pages/login/PrivacyPolicy";
-import { Footer } from "./components/footer/Footer";
 
 export default function App() {
 
     const location = useLocation();
     const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
-
   
     return (
 
@@ -34,7 +31,6 @@ export default function App() {
                 <Route path="/goals" element={<Goals />} />
                 <Route path="/myday" element={<MyDay isDesktop={isDesktop} />} />
                 <Route path="/activities" element={<Activities />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             </Routes>
             {/* <Footer/> */}
         </>
