@@ -1,11 +1,12 @@
 const jwt = require('jsonwebtoken');
 const secretKey = 'lucia';
 
+/*Middleware para obtener mediante llamdas get desde el cliente (axios) la cookie MyToken y añadirla en las llamadas*/
 const authMiddleware = (req, res, next) => {
   const tokenFromHeader = req.headers.authorization; // Intenta obtener el token desde el encabezado
 
   // Si no hay token en el encabezado, intenta obtenerlo de la cookie
-  const tokenFromCookie = req.cookies.miToken; // Asume que la cookie se llama 'miToken'
+  const tokenFromCookie = req.cookies.myToken; // Asume que la cookie se llama 'myToken'
 
   // Utiliza el token obtenido (ya sea del encabezado o de la cookie)
   const token = tokenFromHeader || tokenFromCookie;

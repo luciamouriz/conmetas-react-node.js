@@ -44,19 +44,25 @@
         justify-content: center;
         gap: 20px;
         border-bottom: 1px solid var(--primary-color);
-        /* width: 530px; gap:30px; */
         max-width: 90%;
 
         .tab-active {
+            transform: scale(1.1);
             background-color: var(--primary-color-light);
         }
+
+        .tab-disabled {
+            background-color: var(--gray-light);
+            border-top: 1px solid var(--gray-dark);
+            border-right: 1px solid var(--gray-dark);
+            border-left: 1px solid var(--gray-dark);
+        } 
 
         button {
             border-top: 1px solid var(--primary-color);
             border-right: 1px solid var(--primary-color);
             border-left: 1px solid var(--primary-color);
             padding: 10px;
-            /* padding: 20px; */
             border-radius: 20px 20px 0 0;
         }
     }
@@ -74,12 +80,6 @@
         span {
             color: red;
         }
-    }
-
-    .radios {
-        display: block;
-        margin-top: 40px;
-        margin-bottom: 20px;
     }
 
     .validation {
@@ -114,7 +114,6 @@
     }
 
     .btn-add-activity {
-        width: 40%;
         border: 1px solid var(--gray-dark);
         border-radius: var(--border-radius-small);
         font-family: var(--font-montserrat);
@@ -125,6 +124,7 @@
             align-items: center;
             justify-content: center;
             gap: 20px;
+            padding: 13px;
             font-weight: 400;
         }
 

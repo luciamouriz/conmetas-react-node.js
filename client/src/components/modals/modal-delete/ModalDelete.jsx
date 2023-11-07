@@ -4,12 +4,12 @@ import { ButtonAcceptDelete } from '../../buttons/edit-delete/ButtonAcceptDelete
 import { ButtonCancelDelete } from '../../buttons/edit-delete/ButtonCancelDelete';
 import { deleteOneGoal } from '../../../data/deleteOneGoal';
 import warning from "../../../assets/warning.png"
-import { pathActivities,  pathShortGoal, pathUpload } from '../../../generic';
+import { pathActivities, pathShortGoal, pathUpload } from '../../../generic';
 import { deleteApi } from '../../../data/deleteApi';
 import { getApi } from '../../../data/getApi';
 
 
-export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
+export const ModalDelete = ({ idGoal, close, children }) => {
 
 
     const [shortGoals, setShortGoals] = useState([]);
@@ -34,21 +34,21 @@ export const ModalDelete = ({ idGoal, close, activeOnMouseLeave }) => {
 
         })
         close();//Cerramos modal despues de dar aceptar y borrar
-        activeOnMouseLeave() //activamos el mouseleave para quitar los botones
+       
     }
 
     //Creamos un portal para poder añadirlo al DOM que hemos elegido en este caso wrapper, asi se añadira dentro de wrapper
     return (
-        <div className="bg-block-delete">
+        <div className="bg-block-main">
             <div className='modal-delete'>
                 <div className='warning-modal-delete'>
                     <img src={warning} />
                     <p>¡ATENCIÓN!</p>
-                    <p>Se <b>eliminara todas las metas a corto plazo </b> dependientes de esta meta final. <br />¿Esta seguro de que quiere continuar?</p>
+                    {children}
                 </div>
                 <div className='buttons-modal-delete'>
                     <ButtonAcceptDelete click={handleDelete} />
-                    <ButtonCancelDelete close={close} activeOnMouseLeave={activeOnMouseLeave} />
+                    <ButtonCancelDelete close={close} />
                 </div>
             </div>
         </div>

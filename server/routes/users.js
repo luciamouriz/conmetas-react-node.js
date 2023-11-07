@@ -59,7 +59,7 @@ module.exports = function (io) {
             }
             // Genera un token JWT
             const token = jwt.sign({ user: user }, 'lucia', { expiresIn: '1h' });
-            res.cookie('miToken', token, {
+            res.cookie('myToken', token, {
                 httpOnly: true,
                 domain: "localhost",
                 path: '/', // Reemplaza con la ruta deseada
@@ -68,8 +68,7 @@ module.exports = function (io) {
            
             res.status(200).json({
                 id: userToCheck._id,
-                user: userToCheck.user,
-                token: token
+                user: userToCheck.user
             });
 
         } catch (error) {

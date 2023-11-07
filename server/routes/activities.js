@@ -22,7 +22,7 @@ module.exports = function (io) {
     });
 
 
-    router.post('/activities', authMiddleware, async (req, res) => {
+    router.post('/activities',  async (req, res) => {
         const activity = await activitiessSchema(req.body)
         activity
             .save()
@@ -47,7 +47,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    router.delete('/activities/:id', authMiddleware, (req, res) => {
+    router.delete('/activities/:id',  (req, res) => {
         const { id } = req.params;
         activitiessSchema
             .findByIdAndDelete(id)

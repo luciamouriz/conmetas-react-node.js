@@ -32,19 +32,24 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     /*Tab*/
     const handleTabClick = (tab) => {
         setActiveTab(tab);
-        if (activeTab === 1) {
-            setInputDesc("");
-            setValidation("");
-            setValidationActivity("");
-            setOpenActivities([]);
-            //Si es editar no cambiara el tamaño de la ventana modal
-            !edit && parent.current.parentNode.classList.remove("height")
+
+        if (!edit) {
+            if (activeTab === 1) {
+                setInputDesc("");
+                setValidation("");
+                setValidationActivity("");
+                setOpenActivities([]);
+                //Si es editar no cambiara el tamaño de la ventana modal
+                /*     !edit && parent.current.parentNode.classList.remove("height") */
+            } else {
+                setInputDesc("");
+                setValidation("");
+                setValidationActivity("");
+                setOpenActivities([]);
+                /*   !edit && parent.current.parentNode.classList.remove("height") */
+            }
         } else {
-            setInputDesc("");
-            setValidation("");
-            setValidationActivity("");
-            setOpenActivities([]);
-            !edit && parent.current.parentNode.classList.remove("height")
+
         }
     };
 
@@ -248,8 +253,9 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
 
     useEffect(() => {
-        //si editamos el objetivo obtendremos otro tamaño de height 
-        edit && parent.current.parentNode.classList.add("height")
+
+        //Funciones del TAB al editar
+        edit && idGoal.url === 'long-goals' ? setActiveTab(1) : setActiveTab(2);
 
         //Obtenemos campos desde base de datos de las metas, tanto short como Long
         edit && idGoal && getApi(idGoal.id, idGoal.url).then(response => {
@@ -285,15 +291,20 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     }, [edit && idGoal.id]);
 
-    
+
     return (
 
         <div ref={parent} className="form-goals">
             <button className='info-goals' onClick={(e) => setShowInfo(true)} onMouseLeave={(e) => setShowInfo(false)}>&#9432;</button>
             {showInfo && <div className='show-info'><p>Para crear una meta a corto plazo tienes que <span>crear primero metas a largo plazo</span> que van a depende de esta.</p></div>}
             <div className='tab-content'>
-                <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a largo plazo</button>
-                <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a corto plazo</button>
+                {edit && activeTab === 1 &&
+                    <button onClick={() => handleTabClick(1)} className={'tab-active2'}>Meta a largo plazo</button>}
+                {edit && activeTab === 2 &&
+                    <button onClick={() => handleTabClick(2)} className={'tab-active2'}>Meta a corto plazo</button>}
+
+                {!edit && <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a largo plazo</button>}
+                {!edit && <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a corto plazo</button>}
             </div>
             {activeTab === 2 || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>

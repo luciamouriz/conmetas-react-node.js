@@ -21,7 +21,7 @@ export const ButtonAdd = ({ day, month, year }) => {
 
   return (
     <React.Fragment>
-      <button className="button-add" onClick={handleClickAdd}>+</button>
+      <button className="btn-add" onClick={handleClickAdd}>&#x002B;</button>
       <MyProvider day={day} month={month} year={year}>
         <Modal show={showComponent} close={handleClickClose} editOrCreate={"CREATE"}> {/* close: Cerramos ventana modal */}
           <FormGoals edit={false} closeAccept={handleClickClose} /> {/* closeAccept: Cerramos ventana modal despues de aceptar */}

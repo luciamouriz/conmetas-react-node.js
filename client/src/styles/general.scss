@@ -19,7 +19,7 @@ body {
 
 p {
     font-size: 1rem;
-    /*    line-height: 1rem; */
+    line-height: 1rem;
     margin: 0;
 }
 
@@ -27,13 +27,13 @@ h1 {
     text-transform: uppercase;
     font-weight: 400;
     font-size: 2rem;
-    /* line-height: 0.5rem; */
+    line-height: 0.5rem;
 }
 
 h2 {
     font-weight: 400;
     font-size: 1.5rem;
-    /*  line-height: 0.5rem; */
+    line-height: 0.5rem;
 }
 
 h3 {
@@ -286,10 +286,10 @@ main {
                 justify-self: center;
 
                 .legal-profile {
-                   
+
                     width: 70%;
                     right: 5%;
-                   
+
                 }
             }
 

@@ -37,7 +37,7 @@ app.get('/', (req, res) => {
 })
 
 app.use(cors(corsOptions))
-app.use(cookieParser())
+app.use(cookieParser()) //Para obtener cookies del cliente axios
 app.use(express.json())
 app.use('/api/', routeGoals)
 app.use('/api/', routesActivities)

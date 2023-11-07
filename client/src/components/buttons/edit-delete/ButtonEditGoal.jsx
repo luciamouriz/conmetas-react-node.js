@@ -5,14 +5,13 @@ import { MyProvider } from "../../MyProvider";
 import { FormGoals } from "../../modals/goals-activities/FormGoals";
 
 
-export const ButtonEditGoal = ({ day, month, year, idGoal, activeOnMouseLeave}) => {
+export const ButtonEditGoal = ({ day, month, year, idGoal}) => {
 
     const [showComponent, setshowComponent] = useState(false);
 
     /* Cerramos Modal*/
     const handleClickClose = () => {
         setshowComponent(false);
-      /*   activeOnMouseLeave() //Cerramos botones editar y eliminar */
     }
 
     /*Abrimos Modal*/

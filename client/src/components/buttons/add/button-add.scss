@@ -1,12 +1,12 @@
 @use "../../../styles/config.scss" as conf;
 
-.button-add {
+.btn-add {
     background-color: var(--primary-color);
     color: var(--white-color);
     width: 35px;
-    height: 30px;
+    height: 35px;
     border: 0;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     border-radius: var(--border-radius-small);
     cursor: pointer;
     margin: 16px;
@@ -14,13 +14,13 @@
 }
 
 
-.button-add-disabled {
+.btn-add-disabled {
     background-color: var(--gray-dark);
     color: var(--white-color);
     width: 35px;
-    height: 30px;
+    height: 35px;
     border: 0;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     border-radius: var(--border-radius-small);
     margin: 16px;
 }

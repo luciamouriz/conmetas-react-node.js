@@ -6,7 +6,7 @@
 .btn-delete-goal {
     cursor: pointer;
     filter: brightness(32);
-
+    
     img {
         width: 30px;
     }
@@ -22,7 +22,7 @@
     height: 47px;
     background-color: var(--primary-color);
     font-weight: 400;
-    font-size: 17px;
+    font-size: 1rem;
     line-height: 21px;
     text-align: center;
     color: var(--white-color);
@@ -38,7 +38,7 @@
     border: 1px solid var(--gray-dark);
     border-radius: 3px;
     font-weight: 300;
-    font-size: 17px;
+    font-size: 1rem;
     line-height: 21px;
     text-align: center;
     font-family: var(--font-montserratAlter);

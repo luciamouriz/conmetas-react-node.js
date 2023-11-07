@@ -1,0 +1,233 @@
+/*Card del calendario completo*/
+.card-rectangle {
+    position: relative;
+    margin-top: 25px;
+    width: 100%;
+    min-height: 70%;
+    max-height: 100%;
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    border: var(--border-box);
+    padding-bottom: 25px;
+
+    .data {
+        position: relative;
+        display: flex;
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: start;
+        gap: 7px;
+
+        .btn-edit-delete-goal {
+            position: absolute;
+            right: 1%;
+            margin-top: 10px;
+        }
+
+        .goal-description {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius-small);
+            margin-top: 10px;
+        }
+
+        .long-goals {
+            display: flex;
+            flex-direction: column;
+            padding: 11px;
+            gap: 30px;
+            border: transparent solid 3px;
+            margin-left: 5px;
+            border-radius: var(--border-radius-small);
+            //Para que no funcione la etiqueta a en este tipo de calendario
+            pointer-events: none;
+            cursor: not-allowed;
+            color: var(--black-color);
+            text-decoration: none;
+
+            span {
+                font-weight: 500;
+            }
+
+
+            .activities {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                .activity {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    background-color: var(--white-color);
+                    border-radius: var(--border-radius-small);
+
+                    button {
+                        cursor: pointer;
+                        padding: 6px 4px;
+
+                        img {
+                            width: 55%;
+                        }
+
+                        &:hover {
+                            background-color: var(--primary-color);
+
+                            img {
+                                filter: brightness(100);
+
+                            }
+                        }
+                    }
+
+                    a {
+                        padding: 7.9px 5px;
+
+                        img {
+                            width: 85%;
+                        }
+
+                        &:hover {
+                            background-color: var(--primary-color);
+
+                            img {
+                                filter: brightness(100);
+
+                            }
+                        }
+                    }
+                }
+
+
+            }
+        }
+
+        .short-goals {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 11px;
+            border: transparent solid 3px;
+            margin-left: 5px;
+            border-radius: var(--border-radius-small);
+
+            //Para que no funcione la etiqueta a en este tipo de calendario
+            pointer-events: none;
+            cursor: not-allowed;
+            color: var(--black-color);
+            text-decoration: none;
+
+            span {
+                font-weight: 500;
+            }
+
+            .activities {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                .activity {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    border: solid 1px var(--primary-color);
+                    background-color: var(--white-color);
+                    border-radius: var(--border-radius-small);
+
+
+                    button {
+                        cursor: pointer;
+                        padding: 6px 4px;
+
+                        img {
+                            width: 65%;
+                        }
+
+                        &:hover {
+                            background-color: var(--primary-color);
+
+                            img {
+                                filter: brightness(100);
+
+                            }
+                        }
+                    }
+
+                    a {
+                        padding: 7.9px 5px;
+
+                        img {
+                            width: 65%;
+                        }
+
+                        &:hover {
+                            background-color: var(--primary-color);
+
+                            img {
+                                filter: brightness(100);
+
+                            }
+                        }
+                    }
+                }
+
+
+            }
+        }
+    }
+
+    .card-rectangle-day {
+        width: 100px;
+        min-height: 100px;
+        border-radius: var(--border-radius-small);
+        background-color: var(--secondary-color-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+
+    }
+}
+
+.card-rectangle.activated {
+    background-color: var(--primary-color-light);
+    border: 1px solid var(--primary-color);
+}
+
+.card-rectangle.disabled {
+    background-color: var(--gray-light);
+    border: var(--border-box);
+
+    .data {
+        .long-goals {
+            cursor: default;
+
+            &:hover {
+                border: 1px transparent solid;
+            }
+        }
+
+        .short-goals {
+            cursor: default;
+
+            &:hover {
+                border: 1px transparent solid;
+            }
+        }
+    }
+
+    .day {
+        background-color: var(--gray-light);
+    }
+}
