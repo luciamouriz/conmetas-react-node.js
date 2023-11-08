@@ -4,6 +4,7 @@ import iconedit from "../../../assets/iconedit.svg";
 import { MyContext } from "../../MyProvider";
 import ReactDOM from 'react-dom';
 import { months } from "../../../generic";
+import { ButtonClose } from "../../buttons/ButtonClose";
 
 export const Modal = ({ children, show, close, editOrCreate }) => {
 
@@ -26,7 +27,7 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
                                 <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div> :
                                 <div className="icon-edit"><img src={iconedit} alt="Add" /><p>Editar</p></div>}
                             <p>{day} {months[month]} {year}</p>
-                            <button className="btn-close" onClick={close}>✕</button>
+                            <ButtonClose handleClick={close}/>
                         </div>
                         {children}
                     </div>

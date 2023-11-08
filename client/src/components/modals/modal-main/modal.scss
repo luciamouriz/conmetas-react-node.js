@@ -47,6 +47,10 @@
             display: flex;
             gap: 10px;
             font-size: var(--font-size-big);
+
+            img {
+                width: 20px;
+            }
         }
 
         button {

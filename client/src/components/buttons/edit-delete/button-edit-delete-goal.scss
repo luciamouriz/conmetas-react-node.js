@@ -6,46 +6,13 @@
 .btn-delete-goal {
     cursor: pointer;
     filter: brightness(32);
-    
+
     img {
-        width: 30px;
+        width: 35px;
     }
 
     &:hover {
-        filter: none;
+        filter: hue-rotate(356deg) saturate(3.5);
+        transform: scale(1.4);
     }
-}
-
-
-.btn-accept-delete {
-    width: 121px;
-    height: 47px;
-    background-color: var(--primary-color);
-    font-weight: 400;
-    font-size: 1rem;
-    line-height: 21px;
-    text-align: center;
-    color: var(--white-color);
-    border-radius: 3px;
-    font-family: var(--font-montserratAlter);
-    cursor: pointer;
-    @include conf.btn-primary-hover;
-}
-
-.btn-cancel-delete {
-    width: 103px;
-    height: 47px;
-    border: 1px solid var(--gray-dark);
-    border-radius: 3px;
-    font-weight: 300;
-    font-size: 1rem;
-    line-height: 21px;
-    text-align: center;
-    font-family: var(--font-montserratAlter);
-    cursor: pointer;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
 }

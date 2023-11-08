@@ -1,6 +1,8 @@
 import { ButtonAdd } from '../../buttons/add/ButtonAdd';
 import { CardList } from './CardList';
 import { ButtonAddDisabled } from '../../buttons/add/ButtonAddDisabled'
+
+
 export const CardRectangle = ({ day, month, year, data, dayweek, classname }) => {
 
     /**

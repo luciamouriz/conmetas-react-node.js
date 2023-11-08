@@ -11,8 +11,8 @@ import { ActivityContext, FormActivities } from './FormActivities';
 import { getApi } from '../../../data/getApi';
 import { deleteApi } from '../../../data/deleteApi';
 import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
-
-
+import { ButtonClose } from '../../buttons/ButtonClose';
+import { ModalWarning } from '../modal-warning/ModalWarning';
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     const [inputHour1, setInputHour1] = useState('');
@@ -28,6 +28,8 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const parent = useRef(null)
     const [activeTab, setActiveTab] = useState(1);
     const [showInfo, setShowInfo] = useState(false);
+    const [showWarning, setShowWarning] = useState(false);
+
 
     /*Tab*/
     const handleTabClick = (tab) => {
@@ -292,6 +294,8 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     }, [edit && idGoal.id]);
 
 
+
+
     return (
 
         <div ref={parent} className="form-goals">
@@ -302,7 +306,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <button onClick={() => handleTabClick(1)} className={'tab-active2'}>Meta a largo plazo</button>}
                 {edit && activeTab === 2 &&
                     <button onClick={() => handleTabClick(2)} className={'tab-active2'}>Meta a corto plazo</button>}
-
                 {!edit && <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a largo plazo</button>}
                 {!edit && <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a corto plazo</button>}
             </div>
@@ -326,7 +329,10 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             <>
                                 <div className="line"></div>
                                 <div key={index} className="box-activity">
-                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>✕</button>
+                                    <ButtonClose classname={'btn-remove-activity'} handleClick={(e) => setShowWarning(true)} />
+                                    {showWarning && <ModalWarning handleDelete={() => handleRemoveActivities(index)} close={(e) => setShowWarning(false)}>
+                                        <p>¿Estas seguro de que desea eliminar esta actividad? <br /><br />  Se <b>eliminara al darle a aceptar.</b>.</p>
+                                    </ModalWarning>}
                                     <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>
                             </>
@@ -337,7 +343,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <button className={`btn-add-activity`} onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Meta"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Meta"} />}
-
                 </React.Fragment>
 
                 :
@@ -353,7 +358,10 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             <>
                                 <div className="line"></div>
                                 <div key={index} className="box-activity">
-                                    <button className="button-remove-activity" onClick={() => handleRemoveActivities(index)}>✕</button>
+                                    <ButtonClose classname={'btn-remove-activity'} handleClick={(e) => setShowWarning(true)} />
+                                    {showWarning && <ModalWarning handleDelete={() => handleRemoveActivities(index)} close={(e) => setShowWarning(false)}>
+                                        <p>¿Estas seguro de que desea eliminar esta actividad? <br /><br />  Se <b>eliminara al darle a aceptar.</b>.</p>
+                                    </ModalWarning>}
                                     <FormActivities index={index} editActivity={activityData[index]} />
                                 </div>
                             </>
@@ -364,7 +372,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <button className="btn-add-activity" onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Meta"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Meta"} />}
-
                 </React.Fragment>}
 
         </div>

@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react'
 import { FormLogin } from './FormLogin'
 import { pathLogin, pathResendConfirmationEmail } from '../../generic'
 import { addApi } from '../../data/addApi'
-import Cookies from 'js-cookie';
 import { Footer } from '../../components/footer/Footer'
 
 export const Login = () => {

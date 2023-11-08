@@ -58,14 +58,15 @@ module.exports = function (io) {
                 return res.status(401).json({ message: 'Contraseña incorrecta' });
             }
             // Genera un token JWT
-            const token = jwt.sign({ user: user }, 'lucia', { expiresIn: '1h' });
+            const expInSeconds = Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60);
+            const token = jwt.sign({ user: user }, 'lucia', { expiresIn: expInSeconds });
             res.cookie('myToken', token, {
                 httpOnly: true,
                 domain: "localhost",
                 path: '/', // Reemplaza con la ruta deseada
-              });
+            });
 
-           
+
             res.status(200).json({
                 id: userToCheck._id,
                 user: userToCheck.user
@@ -77,7 +78,7 @@ module.exports = function (io) {
     });
 
 
-    router.post('/users',  async (req, res) => {
+    router.post('/users', async (req, res) => {
         const { user, email, name, surname, password, date, ref_links, ref_img, ref_panel, phrase_motivational } = req.body;
 
         try {

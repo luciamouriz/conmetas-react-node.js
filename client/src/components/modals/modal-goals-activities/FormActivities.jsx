@@ -65,7 +65,6 @@ export const FormActivities = ({ index, editActivity }) => {
       <input type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" className="input" onChange={(e) => handleInputChange('file', e.target.files[0])} />
       <p className="text-small">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
 
-
       <label>Enlace </label>
       <Input onChange={(e) => handleInputChange('link', e.target.value)} value={editActivity && activityData.link} />
       <p className="text-small">Enlace externo donde has realizado tu actividad.</p>
