@@ -17,6 +17,7 @@ export const editGoals = (dataGoal, dataActivity, url, idGoal) => {
                  * Sino solo se actualiza la actividad
                  */
                 if (activity.file !== undefined) {
+                    
                     try {
                         const response = deleteApi("file/upload", activity.ref_file)
                         return response.data
@@ -38,7 +39,8 @@ export const editGoals = (dataGoal, dataActivity, url, idGoal) => {
                 }
 
 
-            } else {
+            } else if (activity.file) { //Si tiene un archivo haremos esto y si no...
+
                 const formData = new FormData();
                 formData.append('file', activity.file);
 
@@ -48,6 +50,11 @@ export const editGoals = (dataGoal, dataActivity, url, idGoal) => {
                     activity.date = res.data.date;
                     addApi(activity, pathActivities)
                 });
+
+            } else {
+                activity.date = res.data.date;
+                activity.ref_goal = idGoal;
+                addApi(activity, pathActivities)
             }
         })
 

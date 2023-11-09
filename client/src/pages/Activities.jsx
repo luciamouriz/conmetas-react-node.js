@@ -5,7 +5,6 @@ import { getShortGoals } from "../data/getShortGoals"
 import triangle from "../assets/triangle.svg";
 import { Combobox } from "../components/combobox/Combobox";
 import { Input } from "../components/inputs/Input";
-import imgSearch from "../assets/search.svg";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -17,52 +16,25 @@ export const Activities = () => {
     const userID = localStorage.getItem('user_id')
 
     //UI
-    const [comboboxLongGoals, setComboboxLongGoals] = useState('0');
-    const [comboboxShortGoals, setComboboxShortGoals] = useState('0');
+    const [comboboxLongGoals, setComboboxLongGoals] = useState(0);
+    const [comboboxShortGoals, setComboboxShortGoals] = useState(0);
     const [inputDate, setInputDate] = useState('');
     const [inputSearch, setInputSearch] = useState('');
 
-    //FILTROS
-    const [filterAllShortGoals, setFilterAllShortGoals] = useState([]);
-    const [filterAllLongGoals, setFilterAllLongGoals] = useState([]);
+    const [dataFilterActivities, setDataFilterActivities] = useState([]);
 
 
+    const handleComboLongGoals = (e) => {
+        setComboboxLongGoals(e.target.value);
+        setComboboxShortGoals(0);
+    };
 
-    const selectFilteredShortGoals = dataShortGoals.filter((goal) => {
-        return (dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID) &&
-            comboboxLongGoals === goal.ref_long_goals);
-    });
+    const handleComboShortGoals = (e) => {
+        setComboboxShortGoals(e.target.value);
+        setComboboxLongGoals(0);
+    };
 
-    const selectFilteredLongGoals = dataLongGoals.filter((goal) => {
-        return (dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID))
-    });
-
-
-    const filteredLongGoals = dataLongGoals.filter((goal) => {
-        return goal._id === comboboxLongGoals
-    });
-
-    const filteredShortGoals = dataShortGoals.filter((goal) => {
-        return goal._id === comboboxShortGoals
-    });
-
-
-    useEffect(() => {
-
-        if (comboboxLongGoals !== "0" && comboboxLongGoals !== "") {
-            setFilterAllShortGoals(filteredShortGoals)
-            setFilterAllLongGoals(filteredLongGoals)
-
-        } else {
-            setFilterAllShortGoals(dataShortGoals)
-            setFilterAllLongGoals(dataLongGoals)
-        }
-
-
-
-    }, [comboboxShortGoals, comboboxLongGoals, inputDate, inputSearch, dataLongGoals, dataShortGoals])
-
-
+    //Sacamos las metas que tienen actividades
     const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
         return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
     });
@@ -71,11 +43,57 @@ export const Activities = () => {
         return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
     });
 
+    //Las unimos 
     const goalsMix = filteredShortGoalsActivities.concat(filteredLongGoalsActivities)
 
+    //Sacamos las actividades 
     const filteredActivitiesActivities = dataActivities.filter((activity) => {
         return goalsMix.some((goal) => activity.ref_goal === goal._id && goal.ref_user === userID);
     });
+
+
+    const filterGoals = () => {
+
+
+        if (comboboxShortGoals === 0 && comboboxLongGoals === 0 && inputDate === '' && inputDate === '') {
+            setDataFilterActivities(filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
+        }
+
+        if (comboboxShortGoals !== 0) {
+            const filterComboShort = filteredActivitiesActivities.filter((activity) => activity.ref_goal == comboboxShortGoals)
+            setDataFilterActivities(filterComboShort.sort((a, b) => new Date(b.date) - new Date(a.date)))
+        }
+
+        if (comboboxLongGoals !== 0) {
+            const filterComboLong = filteredActivitiesActivities.filter((activity) => activity.ref_goal == comboboxLongGoals)
+            console.log(comboboxLongGoals)
+            console.log(filteredActivitiesActivities)
+            setDataFilterActivities(filterComboLong.sort((a, b) => new Date(b.date) - new Date(a.date)))
+        }
+
+
+        if (inputDate !== '') {
+            const filterDateActivities = filteredActivitiesActivities.filter((activity) => activity.date === inputDate)
+            setDataFilterActivities(filterDateActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
+        }
+
+
+        if (inputSearch !== '') {
+            const filterSearchActivities = filteredActivitiesActivities.filter((goal) => goal.title.toLowerCase().includes(inputSearch.toLowerCase()))
+            setDataFilterActivities(filterSearchActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
+        }
+
+    }
+
+
+
+    useEffect(() => {
+        filterGoals()
+
+    }, [comboboxShortGoals, comboboxLongGoals, inputDate, inputSearch, dataLongGoals, dataShortGoals])
+
+
+
 
     return (
         <main>
@@ -84,8 +102,8 @@ export const Activities = () => {
                 <div className="filter-flex">
                     <div className="filter-search">
                         <div>
-                            <label>Buscar</label>
-                            <Input placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
+                            <label>Buscar por titulo</label>
+                            <Input placeholder={"Palabra clave de titulo"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
                             {/* <img src={imgSearch} /> */}
                         </div>
                         <div>
@@ -95,22 +113,22 @@ export const Activities = () => {
                     </div>
                     <div className="filter-goals">
                         <div>
-                            <label>Metas a largo plazo</label>
-                            <Combobox name={"Seleccionar meta a largo plazo"} data={dataLongGoals} onChange={(e) => setComboboxLongGoals(e.target.value)} />
+                            <label>Metas a largo plazo que tienen actividad/s</label>
+                            <Combobox value={comboboxLongGoals} name={"Seleccionar meta a largo plazo"} data={filteredLongGoalsActivities} onChange={handleComboLongGoals} />
                         </div>
                         <div>
-                            <label>Metas a corto plazo</label>
-                            <Combobox name={"Seleccionar meta a corto plazo"} data={dataShortGoals} onChange={(e) => setComboboxShortGoals(e.target.value)} />
+                            <label>Metas a corto plazo que tienen actividad/s</label>
+                            <Combobox value={comboboxShortGoals} name={"Seleccionar meta a corto plazo"} data={filteredShortGoalsActivities} onChange={handleComboShortGoals} />
                         </div>
                     </div>
                 </div>
-                {filteredActivitiesActivities.length > 0 ?
+                {dataFilterActivities.length > 0 ?
                     <div className="all-activities">
-                        {filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
+                        {dataFilterActivities.sort((a, b) => new Date(b.date) - new Date(a.date)).map((activity) => {
                             const goal = goalsMix.find((goal) => goal._id === activity.ref_goal);
                             return (<CardActivity goal={goal} activity={activity} />)
                         })}
-                    </div> : <p className="no-activities">NO HAY NINGUNA ACTIVIDAD. <br/>AÑADE UNA ACTIVIDAD ASOCIADA A UNA META EN <Link to={"/calendar"}>CALENDARIO</Link></p>}
+                    </div> : <p className="no-activities">NO HAY NINGUNA ACTIVIDAD. <br />AÑADE UNA ACTIVIDAD ASOCIADA A UNA META EN <Link to={"/calendar"}>CALENDARIO</Link></p>}
             </div>
         </main>
     )

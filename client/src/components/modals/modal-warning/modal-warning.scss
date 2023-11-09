@@ -3,10 +3,9 @@
 
 
 .modal-warning {
-    position: fixed;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: sticky;
+    top: 10%;
+    left: 17%;
     width: 496px;
     height: 400px;
     z-index: 300;

@@ -29,11 +29,10 @@ export const ButtonDeleteGoal = ({ idGoal }) => {
     const handleDelete = () => {
         deleteOneGoal(idGoal.id, idGoal.url, relatedShortGoals)
         getApi(idGoal.id, pathActivities).then((response) => {
-            console.log(response.data)
             response.data.map((activity) => {
                 console.log(activity)
                 deleteApi(pathActivities, activity._id)
-                deleteApi(pathUpload, activity.ref_file)
+                activity.ref_file && deleteApi(pathUpload, activity.ref_file)
             })
 
         })

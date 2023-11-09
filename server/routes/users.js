@@ -32,6 +32,11 @@ const transporter = nodemailer.createTransport({
 
 module.exports = function (io) {
 
+    router.get('/logout', (req, res) => {
+        res.clearCookie('myToken'); 
+        res.redirect('/');
+    });
+
     router.post('/login', async (req, res) => {
         const { user, email, password } = req.body;
 

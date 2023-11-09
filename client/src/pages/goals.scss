@@ -13,10 +13,13 @@
     margin-top: 70px;
     gap: 30px;
 
+    .combobox {
+        max-width: 70%;
+    }
+
     input,
     select {
         margin-top: 5px;
-
     }
 
     .filter-search,
@@ -49,10 +52,22 @@
         margin-top: 90px;
         margin-bottom: 50px;
         gap: 100px;
-        align-items: flex-start;
+
+        .long-arrow-right {
+            justify-self: center;
+            margin-left: 8rem;
+            opacity: 1;
+            border-top: 1px solid var(--primary-color);
+            border-left: 1px solid var(--primary-color);
+        }
+
+        .long-arrow-right::after {
+            background-color: var(--primary-color);
+        }
 
         span {
-            font-weight: 300;
+            font-size: 1.3rem;
+            font-weight: 400;
             color: var(--primary-color);
         }
 
@@ -64,28 +79,19 @@
         gap: 10px;
         margin-top: 40px;
 
-        .line-goals {
-            border: none;
-            border-top: 1px solid var(--primary-color);
-            align-self: center;
-            justify-self: center;
-            transform: rotate(90deg);
-            width: 15%;
-
-        }
-
-        /* .goals-long-goals {
-            outline: 3px solid var(--primary-color-transparent)
-        } */
-        .goals-long-goals{
+        .goals-long-goals {
             width: 245px;
         }
+
         .goals-short-goals {
-            height: 105px;
+            height: 108px;
+
         }
+
         .goals-long-goals,
         .goals-short-goals {
-            min-width: 150px;
+            justify-self: start;
+            /*  min-width: 150px; */
             text-align: center;
             margin: 10px 0;
             box-shadow: var(--shadow);
@@ -98,6 +104,7 @@
                 border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
             }
 
+
             .description,
             .description-short {
                 padding: 18px;
@@ -108,4 +115,27 @@
 
         }
     }
+
+
+}
+
+
+.long-arrow-right {
+    opacity: 0.8;
+    align-self: center;
+    justify-self: end;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid var(--secondary-color);
+    border-left: 1px solid var(--secondary-color);
+    transform: rotate(135deg);
+}
+
+.long-arrow-right::after {
+    content: "";
+    display: flex;
+    width: 1px;
+    height: 12rem;
+    background-color: var(--secondary-color);
+    transform: rotate(-45deg) translate(76px, 30px);
 }

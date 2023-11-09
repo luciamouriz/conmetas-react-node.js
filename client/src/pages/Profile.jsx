@@ -55,32 +55,34 @@ export const Profile = () => {
   const [showModalLegal, setShowModalLegal] = useState(false);
   const [showModalPrivacy, setShowModalPrivacy] = useState(false);
 
-  //Obtenemos datos del usuario
-  getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-    response.data.ref_img !== '' ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
-    setRefImg(response.data.ref_img)
-    setInputUser(response.data.user)
-    setInputSurname(response.data.surname)
-    setInputName(response.data.name)
-    setInputEmail(response.data.email)
-    setTextAreaMotivational(response.data.phrase_motivational)
-  })
+  useEffect(() => {
 
-  //Obtenemos enlaces del usuario
-  getApi(localStorage.getItem('user_id'), pathUserLinks).then((response) => {
-    if (response.data[0]) {
-      setInputFacebook(response.data[0].facebook)
-      setInputInstagram(response.data[0].instagram)
-      setInputLinkedin(response.data[0].linkedin)
-      setInputPinterest(response.data[0].pinterest)
-      setInputNotion(response.data[0].notion)
-      setInputGithub(response.data[0].github)
-      setInputYoutube(response.data[0].youtube)
-      setInputTwitter(response.data[0].twitter)
-      setInputCodePen(response.data[0].codepen)
-    }
-  })
+    //Obtenemos datos del usuario
+    getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+      response.data.ref_img !== '' ? setSelectedImage(`${urlView}${response.data.ref_img}`) : setSelectedImage(userPhoto)
+      setRefImg(response.data.ref_img)
+      setInputUser(response.data.user)
+      setInputSurname(response.data.surname)
+      setInputName(response.data.name)
+      setInputEmail(response.data.email)
+      setTextAreaMotivational(response.data.phrase_motivational)
+    })
 
+    //Obtenemos enlaces del usuario
+    getApi(localStorage.getItem('user_id'), pathUserLinks).then((response) => {
+      if (response.data[0]) {
+        setInputFacebook(response.data[0].facebook)
+        setInputInstagram(response.data[0].instagram)
+        setInputLinkedin(response.data[0].linkedin)
+        setInputPinterest(response.data[0].pinterest)
+        setInputNotion(response.data[0].notion)
+        setInputGithub(response.data[0].github)
+        setInputYoutube(response.data[0].youtube)
+        setInputTwitter(response.data[0].twitter)
+        setInputCodePen(response.data[0].codepen)
+      }
+    })
+  }, [])
 
   const handleShowModalLegal = () => {
     setShowModalLegal(false)
@@ -182,7 +184,9 @@ export const Profile = () => {
        * sino solo se actualizara
       */
       getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
-        if (res.data.ref_links === "") {
+        const areAnyValuesEmpty = Object.values(dataLinks).some(value => value !== '');
+
+        if (res.data.ref_links === '' && areAnyValuesEmpty) {
           addApi(dataLinks, pathUserLinks).then((reslinks) => {
             updateApi({ ref_links: reslinks.data._id }, pathUsers, localStorage.getItem('user_id'))
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id'))
@@ -199,7 +203,7 @@ export const Profile = () => {
 
         } else {
           //Si hemos cargado una imagen nueva
-          if (selectedFile || refImg === "") {
+          if (selectedFile || refImg === '') {
             refImg !== '' && deleteApi("file/upload", refImg) //Borramos la que teniamos 
             axios.post('file/upload', formData).then((response) => { //y generamos otra nueva en uploads.files
               dataUser.ref_img = response.data.id //Añadimos el nuevo id de la imagen

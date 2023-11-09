@@ -13,6 +13,8 @@ import { deleteApi } from '../../../data/deleteApi';
 import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
 import { ButtonClose } from '../../buttons/ButtonClose';
 import { ModalWarning } from '../modal-warning/ModalWarning';
+
+
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     const [inputHour1, setInputHour1] = useState('');
@@ -26,7 +28,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [openActivities, setOpenActivities] = useState([]);
     const [activityData, setActivityData] = useState([]);
     const parent = useRef(null)
-    const [activeTab, setActiveTab] = useState(1);
+    const [activeTab, setActiveTab] = useState(2); //2 META A LARGO PLAZO Y 1 META A CORTO PLAZO
     const [showInfo, setShowInfo] = useState(false);
     const [showWarning, setShowWarning] = useState(false);
 
@@ -50,8 +52,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 setOpenActivities([]);
                 /*   !edit && parent.current.parentNode.classList.remove("height") */
             }
-        } else {
-
         }
     };
 
@@ -62,13 +62,12 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
         updatedActivities[index] = false;
         setOpenActivities(updatedActivities);
         setValidationActivity("");
+        setShowWarning(false)
     }
 
     const handleAddActivities = () => {
         //Añadimos true cada vez que hacemos click en el boton de AddActivities
         setOpenActivities([...openActivities, true]);
-        //Para que se agrande el modal al añadir una actividad
-        parent.current.parentNode.classList.add("height")
 
     };
 
@@ -85,11 +84,11 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
 
     const labelValidation = () => {
-        if (activeTab === 2) {
+        if (activeTab === 1) {
             /**
              * Validamos los campos de las actividades, como cuando editamos el objetivo con sus actividades ya obtenemos datos, tambien
              * a la vez podemos añadir mas actividades , aqui se controla tanto los campos nuevos como los que ya estaban
-             * En este caso cuando editamos el obligatorio es titulo y cuando añadimos los obligatorios son file y title
+             * En este caso cuando editamos el obligatorio es titulo 
              */
             const validateActivities = dataActivity.some((activity) => {
                 if (activity) {
@@ -98,17 +97,10 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             setValidationActivity("* Titulo es obligatorio");
                             return true; // Salimos de la iteración interna
                         }
-                    } else if (activity.title === '' || activity.title === undefined || activity.file === '' || activity.file === undefined) {
-                        console.log(activity)
-                        setValidationActivity("* Campos obligatorios vacios");
-                        return true; // Salimos de la iteración interna
                     }
-
                 } else {
-
-                    setValidationActivity("* Campos obligatorios vacios");
+                    setValidationActivity("* Titulo es obligatorio");
                     return true;
-
                 }
 
                 return false;
@@ -118,6 +110,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 setValidation("* Campos obligatorios vacios");
                 return false;
             }
+
             if (inputHour1 === "" && inputHour2 !== "") {
                 setValidation("Hora no valida: Añade las dos o la primera")
                 return false;
@@ -130,6 +123,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             setValidationActivity("");
             setValidation("");
             return true;
+
         } else {
             /**
              * Validamos los campos de las actividades, como cuando editamos el objetivo con sus actividades ya obtenemos datos, tambien
@@ -139,22 +133,15 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             const validateActivities = dataActivity.some((activity) => {
 
                 if (activity) {
-                    if (activity.id) {
+                    if (activity.id) { //Cuando editamos 
                         if (activity.title === '' || activity.title === undefined) {
                             setValidationActivity("* Titulo es obligatorio");
                             return true; // Salimos de la iteración interna
                         }
-                    } else if (activity.title === '' || activity.title === undefined || activity.file === '' || activity.file === undefined) {
-                        console.log(activity)
-                        setValidationActivity("* Campos obligatorios vacios");
-                        return true; // Salimos de la iteración interna
                     }
-
-                } else {
-
-                    setValidationActivity("* Campos obligatorios vacios");
+                } else {//Cuando creamos
+                    setValidationActivity("* Titulo es obligatorio");
                     return true;
-
                 }
 
                 return false;
@@ -257,7 +244,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     useEffect(() => {
 
         //Funciones del TAB al editar
-        edit && idGoal.url === 'long-goals' ? setActiveTab(1) : setActiveTab(2);
+        edit && idGoal.url === 'long-goals' ? setActiveTab(2) : setActiveTab(1);
 
         //Obtenemos campos desde base de datos de las metas, tanto short como Long
         edit && idGoal && getApi(idGoal.id, idGoal.url).then(response => {
@@ -294,22 +281,20 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     }, [edit && idGoal.id]);
 
 
-
-
     return (
 
         <div ref={parent} className="form-goals">
             <button className='info-goals' onClick={(e) => setShowInfo(true)} onMouseLeave={(e) => setShowInfo(false)}>&#9432;</button>
             {showInfo && <div className='show-info'><p>Para crear una meta a corto plazo tienes que <span>crear primero metas a largo plazo</span> que van a depende de esta.</p></div>}
             <div className='tab-content'>
-                {edit && activeTab === 1 &&
-                    <button onClick={() => handleTabClick(1)} className={'tab-active2'}>Meta a largo plazo</button>}
                 {edit && activeTab === 2 &&
-                    <button onClick={() => handleTabClick(2)} className={'tab-active2'}>Meta a corto plazo</button>}
-                {!edit && <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a largo plazo</button>}
-                {!edit && <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a corto plazo</button>}
+                    <button onClick={() => handleTabClick(2)}>Meta a largo plazo</button>}
+                {edit && activeTab === 1 &&
+                    <button onClick={() => handleTabClick(1)}>Meta a corto plazo</button>}
+                {!edit && <button onClick={() => handleTabClick(2)} className={activeTab === 2 ? 'tab-active' : ''}>Meta a largo plazo</button>}
+                {!edit && <button onClick={() => handleTabClick(1)} className={activeTab === 1 ? 'tab-active' : ''}>Meta a corto plazo</button>}
             </div>
-            {activeTab === 2 || idGoal && idGoal.url == pathShortGoal ?
+            {activeTab === 1 || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
                         <label>Descripción <span>*</span></label>
@@ -350,7 +335,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="inputs-long-goals">
                         <h4>Objetivo Final</h4>
                         <label>Descripción <span>*</span></label>
-                        <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <Input maxength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                         <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>

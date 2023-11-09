@@ -96,7 +96,7 @@ main {
     top: 0%;
     left: 0%;
     bottom: 0%;
-    z-index: 309;
+    z-index: 200;
     background-color: rgba(167, 75, 229, 0.131)
 }
 
@@ -155,6 +155,7 @@ main {
 
         .goals-bg-blue {
             .goals-goals {
+                /* grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); */
                 grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
                 gap: 40px;
 

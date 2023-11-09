@@ -44,7 +44,7 @@ export const Header = ({ isDesktop }) => {
         //Obtenemos datos del usuario
         //Añadimos el localStorage.getItem() porque cuando nos logeamos no se actualiza desde generic y asi pasa cuando queremos mostrar cosas en pantalla 
         getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
-            response.data.ref_img !== '' ? setImage(`${urlDownload}${response.data.ref_img}`) : setImage(userPhoto)
+            response.data.ref_img && response.data.ref_img !== '' ? setImage(`${urlDownload}${response.data.ref_img}`) : setImage(userPhoto)
         })
 
 

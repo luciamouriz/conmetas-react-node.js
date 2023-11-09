@@ -25,12 +25,6 @@
         text-align: start;
         gap: 7px;
 
-        .btn-edit-delete-goal {
-            position: absolute;
-            right: 1%;
-            margin-top: 10px;
-        }
-
         .long-goals.link {
             //Para que no funcione la etiqueta a en este tipo de calendario
             pointer-events: none;
@@ -80,12 +74,13 @@
                 .activity {
                     display: flex;
                     align-items: center;
-                    gap: 10px;
+                    border: solid 1px var(--primary-color);
                     background-color: var(--white-color);
                     border-radius: var(--border-radius-small);
 
                     .title-activity {
                         margin-left: 20px;
+                        padding: 10px;
                     }
 
                     a {

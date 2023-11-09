@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { CalendarList } from "../components/calendar/CalendarList"
 import { months, monthToday, yearsDate, yearToday } from "../generic";
 import Slider from "react-slick";
@@ -9,6 +9,21 @@ export const Calendar = ({ isDesktop }) => {
     const [monthId, setMonthId] = useState(monthToday);
     const [yearValue, setYearValue] = useState(yearToday);
     const [showBg, setShowBg] = useState(false);
+    const [selectYear, setSelectYear] = useState(0);
+
+    let settings = {
+        dots: false,
+        infinite: false,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        accessibility: true,
+        draggable: true,
+        touchMove: true,
+        swipeToSlide: true,
+        initialSlide: selectYear
+    };
+
 
     const handleClickMonth = event => {
         removeActiveClass("btn-months")
@@ -20,9 +35,10 @@ export const Calendar = ({ isDesktop }) => {
 
 
     const handleClickYear = event => {
-        removeActiveClass("btn-years")
-        event.currentTarget.classList.add("active")
-        setYearValue(event.currentTarget.id)
+        /* removeActiveClass("btn-years")
+        event.currentTarget.classList.add("active") */
+        setYearValue(event.currentTarget.innerText)
+        setSelectYear(event.currentTarget.id)
     }
 
     const handleClickUIDate = () => {
@@ -44,22 +60,14 @@ export const Calendar = ({ isDesktop }) => {
         }
     };
 
-    let settings = {
-        dots: false,
-        infinite: false,
-        speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        accessibility: true,
-        draggable: true,
-        touchMove: true,
-        swipeToSlide: true,
-    };
 
-    const handleHideBackgroundAndModal = () =>{
+
+    const handleHideBackgroundAndModal = () => {
         setShowBg(false)
         setShowModalCalendar(false)
     }
+
+
 
     return (
         <main>
@@ -87,11 +95,11 @@ export const Calendar = ({ isDesktop }) => {
                         <p>D</p>
                     </div>}
                 {showModalCalendar && <div className="modal-mini-calendar">
-                 {/*    <div className="btn-close" onClick={(e) => setShowModalCalendar(false)}>X</div> */}
+                    {/*    <div className="btn-close" onClick={(e) => setShowModalCalendar(false)}>X</div> */}
                     <div className="buttons" id="btn-years">
                         <Slider {...settings}>
-                            {yearsDate().map((year) => (
-                                <p id={year} className={year == yearValue && "active"} onClick={handleClickYear}>{year}</p>
+                            {yearsDate().map((year, index) => (
+                                <p id={index} className={year == yearValue && "active"} onClick={handleClickYear}>{year}</p>
                             ))}
                         </Slider>
                     </div>

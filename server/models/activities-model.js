@@ -15,8 +15,7 @@ const activitiessSchema = mongoose.Schema({
         type: String
     },
     ref_file: {
-        type: String,
-        required: true
+        type: String
     },
     ref_goal: {
         type: String

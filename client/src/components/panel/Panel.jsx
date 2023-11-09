@@ -47,7 +47,6 @@ export const Panel = () => {
         const formData = new FormData();
         formData.append('file', file);
 
-
         /*Si ref_panel esta vacio, crearemos uno con el id de la imagen que nos a proporcionado el servidor (file/upload-panel) 
         * y la posicion donde debe de estar en el array en la base de datos que eso lo sacamos del id del elemento HTML
         * y en la coleccion users lo actualizaremos con el id del panel que nos a dado desde el POST, para que esten asociados        
@@ -69,13 +68,13 @@ export const Panel = () => {
 
     }
 
-    const handleDescriptionChange = (e, index) => {
+    const handleDescriptionChange = async (e, index) => {
         // Actualiza el estado local para reflejar el cambio en el input.
         const updatedDescriptions = [...descriptions];
         updatedDescriptions[index] = e.target.value;
         setDescriptions(updatedDescriptions);
 
-        getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
+        await getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
             if (res.data.ref_panel === "") {
                 addApi({ descriptions: e.target.value, position: e.target.id }, pathPanel).then((resPanel) => {
                     updateApi({ ref_panel: resPanel.data._id }, pathUsers, localStorage.getItem('user_id'))

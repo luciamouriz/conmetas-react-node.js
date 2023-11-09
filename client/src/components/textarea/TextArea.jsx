@@ -2,6 +2,6 @@ import React from 'react'
 
 export const TextArea = ({ onChange, value, length }) => {
     return (
-        <textarea maxlength={length} onChange={onChange} value={value}></textarea>
+        <textarea maxLength={length} onChange={onChange} value={value}></textarea>
     )
 }

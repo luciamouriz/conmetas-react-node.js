@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import imgedit from "../../../assets/edit.svg";
 import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
-import { FormGoals } from "../../modals/goals-activities/FormGoals";
+import { FormGoals } from "../../modals/modal-goals-activities/FormGoals";
 
 
 export const ButtonEditGoal = ({ day, month, year, idGoal}) => {

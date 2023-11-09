@@ -1,16 +1,18 @@
 .card-activity {
     width: 280px;
-    
+
     .date {
         padding: 20px;
         font-weight: 400;
-        font-size: 0.9rem;
+        font-size: 1rem;
+        margin-top: 10px;
         text-transform: uppercase;
     }
 
     .card-activity-title {
         font-size: 0.8rem;
-        font-weight: 200;
+        font-weight: 300;
+        text-transform: uppercase;
     }
 
     .goal {
@@ -18,10 +20,7 @@
         border-radius: var(--border-radius-medium);
         display: flex;
         box-shadow: var(--shadow);
-        border: var(--border-box);
         flex-direction: column;
-
-
 
         .goal-description {
             padding: 10px 20px;
@@ -58,6 +57,19 @@
 
                     img {
                         width: 90%;
+                    }
+
+                    &:active {
+                        background-color: var(--primary-color);
+
+                        img {
+                            filter: brightness(100);
+                        }
+                    }
+
+
+                    &:hover {
+                        background-color: var(--primary-color-light);
                     }
                 }
             }

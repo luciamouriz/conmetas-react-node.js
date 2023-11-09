@@ -43,32 +43,30 @@ export const FormActivities = ({ index, editActivity }) => {
 
   useEffect(() => { //Cada vez que se añada una actividad nueva se actualizara la funcion
     handleAddActivitiesData(activityData, index);
-    editActivity && getFilename()
+    editActivity && editActivity.ref_file && getFilename() //Si existe un archivo y estamos editando
   }, [activityData, index]);
 
 
   return (
     <div className="form-activities">
-
       <label>Titulo <span>*</span></label>
       <Input maxlength={80} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
 
       <label>Descripción</label>
       <TextArea maxlength={200} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description} />
       
-      {editActivity && <div className="current-file">
+      {editActivity && editActivity.ref_file && <div className="current-file">
         <label>Archivo actual</label>
         <p>{filename}</p>
       </div>}
 
-      {editActivity ? <label>Reemplazar</label> : <label>Adjuntar <span>*</span></label>}
+      {editActivity && editActivity.ref_file ? <label>Reemplazar</label> : <label>Adjuntar</label>}
       <input type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" className="input" onChange={(e) => handleInputChange('file', e.target.files[0])} />
       <p className="text-small">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
 
       <label>Enlace </label>
       <Input onChange={(e) => handleInputChange('link', e.target.value)} value={editActivity && activityData.link} />
       <p className="text-small">Enlace externo donde has realizado tu actividad.</p>
-
     </div>
   )
 }

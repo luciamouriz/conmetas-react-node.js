@@ -10,7 +10,7 @@ export const CardGoals = ({ day, month, year, classname, data }) => {
     return (
         <Card day={day} classname={classname}>
             <p className='card-goals-week'>{dayOfWeek}</p>
-            {CardList(day, month, year, data, false, true)}
+            {CardList(day, month, year, data, true, false)}
         </Card>
     )
 }

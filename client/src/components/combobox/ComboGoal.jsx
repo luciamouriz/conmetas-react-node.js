@@ -19,7 +19,7 @@ export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
         }}>
 
             {/* Sacamos solo las metas largas con fecha mayor a meta corta.  */}
-            <option value="0">{name}</option>
+            <option value={0}>{name}</option>
             {data.map((data, index) => {
                 const date = validateNewDate(data.date);//Convertimos la fecha en DATE para sacar dia y mes
                 return (
