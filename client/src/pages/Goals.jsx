@@ -8,7 +8,6 @@ import { Input } from "../components/inputs/Input";
 import { getShortGoals } from "../data/getShortGoals";
 import { Link } from "react-router-dom";
 import { Combobox } from "../components/combobox/Combobox";
-import { PrimaryButton } from "../components/buttons/PrimaryButton";
 
 export const Goals = () => {
 

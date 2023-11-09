@@ -47,5 +47,16 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
+    router.delete('/user-links/user/:ref_user', (req, res) => {
+        const { ref_user } = req.params;
+        userLinksSchema
+            .deleteMany({ ref_user: ref_user })
+            .then(() => {
+                console.log("Redes sociales con id " + ref_user + " ha sido eliminada.");
+                res.json({ message: 'Successfully delete.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
     return router
 }

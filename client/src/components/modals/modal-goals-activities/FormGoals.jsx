@@ -13,6 +13,7 @@ import { deleteApi } from '../../../data/deleteApi';
 import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
 import { ButtonClose } from '../../buttons/ButtonClose';
 import { ModalWarning } from '../modal-warning/ModalWarning';
+import { getLongGoals } from '../../../data/getLongGoals';
 
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
@@ -31,7 +32,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [activeTab, setActiveTab] = useState(2); //2 META A LARGO PLAZO Y 1 META A CORTO PLAZO
     const [showInfo, setShowInfo] = useState(false);
     const [showWarning, setShowWarning] = useState(false);
-
+    const dataLongGoals = getLongGoals();
 
     /*Tab*/
     const handleTabClick = (tab) => {
@@ -197,10 +198,22 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 
     const handleAddGoal = async (longGoal) => {
 
-        const randomcolor = randomColor({
+        let randomcolor = randomColor({
             luminosity: 'light',
-            hue: 'random'
+            hue: 'random',
+            alpha: 1
         });
+
+        
+        const filterComboLong = dataLongGoals.filter((goal) => goal.color == randomcolor)
+
+        if (filterComboLong) {
+            randomcolor = randomColor({
+                luminosity: 'light',
+                hue: 'random',
+                alpha: 1
+            });
+        }
 
         const numMonth = (Number(month) + 1).toString().padStart(2, "0");
 

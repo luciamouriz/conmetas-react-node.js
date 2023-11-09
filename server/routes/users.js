@@ -33,7 +33,7 @@ const transporter = nodemailer.createTransport({
 module.exports = function (io) {
 
     router.get('/logout', (req, res) => {
-        res.clearCookie('myToken'); 
+        res.clearCookie('myToken');
         res.redirect('/');
     });
 
@@ -691,10 +691,20 @@ module.exports = function (io) {
         }
 
 
-
-
     });
 
+    router.delete('/users/:id', (req, res) => {
+        const { id } = req.params;
+        userSchema
+            .findByIdAndDelete(id)
+            .then(() => {
+                console.log("Usuario con id " + id + " ha sido eliminada.");
+                res.json({ message: 'Successfully deletedDDD.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
+    
     /* router.get('/users/:email', (req, res) => {
             const { email } = req.params;
             userSchema

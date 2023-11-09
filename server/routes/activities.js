@@ -22,7 +22,7 @@ module.exports = function (io) {
     });
 
 
-    router.post('/activities',  async (req, res) => {
+    router.post('/activities', async (req, res) => {
         const activity = await activitiessSchema(req.body)
         activity
             .save()
@@ -47,7 +47,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    router.delete('/activities/:id',  (req, res) => {
+    router.delete('/activities/:id', (req, res) => {
         const { id } = req.params;
         activitiessSchema
             .findByIdAndDelete(id)
@@ -59,6 +59,17 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
+    router.delete('/activities/user/:ref_user', (req, res) => {
+        const { ref_user } = req.params;
+        activitiessSchema
+            .deleteMany({ ref_user: ref_user })
+            .then(() => {
+                io.emit('activitiesDelete', ref_user)
+                console.log("Actividad con id " + ref_user + " ha sido eliminada.");
+                res.json({ message: 'Successfully deletedDDD.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
 
     return router
 }

@@ -51,7 +51,7 @@ function setupRoutes(io, gfs) {
 
 
   // Ruta para subir archivos
-  router.post('/upload-panel', upload.single('file'),  async (req, res) => {
+  router.post('/upload-panel', upload.single('file'), async (req, res) => {
     const id = req.file.id;
     res.json({ id });
 
@@ -73,6 +73,7 @@ function setupRoutes(io, gfs) {
       res.status(500).send('Error interno del servidor');
     }
   })
+
 
   //Borrar la imagen pasando el ID
   router.delete('/upload/:id', authMiddleware, async (req, res) => {
@@ -156,7 +157,22 @@ function setupRoutes(io, gfs) {
     }
   });
 
+  router.get('/upload', async (req, res) => {
+   
+    try {
+      const files = await file.find();
 
+      if (!files || files.length === 0) {
+        return res.json({ exists: false });
+      }
+
+      return res.json(files);
+
+    } catch (err) {
+      console.error(err);
+      res.status(500).send('Error interno del servidor');
+    }
+  });
   /* // Ruta para descargar archivos
   router.get('/download/filename/:filename', async (req, res) => {
 

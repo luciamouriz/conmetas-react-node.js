@@ -13,18 +13,18 @@ import success from "../assets/success.svg"
 import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { getApi } from '../data/getApi';
-import { pathLogin, pathUserLinks, pathUsers, phraseMotivational, urlView } from '../generic';
+import { pathActivitiesUser, pathLogin, pathLongGoalUser, pathPanel, pathShortGoalUser, pathUpload, pathUserLinks, pathUserLinksUser, pathUsers, phraseMotivational, urlView } from '../generic';
 import { updateApi } from '../data/updateApi';
 import axios from "../axios";
 import { deleteApi } from '../data/deleteApi';
 import { validateEmail } from '../validations';
-import { Link } from 'react-router-dom';
 import { addApi } from '../data/addApi'
 import { SecondaryButton } from '../components/buttons/SecondaryButton'
-import { TertiaryButton } from '../components/buttons/TertiaryButton'
 import { TextArea } from '../components/textarea/TextArea'
 import { Legal } from './login/Legal'
 import { PrivacyPolicy } from './login/PrivacyPolicy'
+import { ModalWarning } from '../components/modals/modal-warning/ModalWarning'
+import { getActivities } from '../data/getActivities'
 
 export const Profile = () => {
 
@@ -54,6 +54,8 @@ export const Profile = () => {
   const inputRef = useRef(null);
   const [showModalLegal, setShowModalLegal] = useState(false);
   const [showModalPrivacy, setShowModalPrivacy] = useState(false);
+  const dataActivities = getActivities()
+
 
   useEffect(() => {
 
@@ -144,11 +146,37 @@ export const Profile = () => {
 
 
   const handleDeleteUser = () => {
-    deleteApi(pathUsers, localStorage.getItem("user_id"))
-    /*FALTA BORRAR LAS METAS LINKS ETC..*/
+
+    getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
+      axios.get(pathUpload).then((res) => {
+        const filterGoals1 = res.data.filter((file) => {
+          return dataActivities.some((activity) => file._id == activity.ref_file);
+        });
+
+        filterGoals1.map((file) => {
+          deleteApi(pathUpload, file._id)
+        })
+
+      })
+
+      deleteApi(pathActivitiesUser, localStorage.getItem("user_id"))
+      deleteApi(pathShortGoalUser, localStorage.getItem("user_id"))
+      deleteApi(pathLongGoalUser, localStorage.getItem("user_id"))
+      deleteApi(pathUserLinksUser, localStorage.getItem("user_id"))
+      response.ref_panel && deleteApi(pathPanel, response.ref_panel)
+      response.ref_img && deleteApi(pathUpload, response.ref_img)
+
+      deleteApi(pathUsers, localStorage.getItem("user_id"))
+
+
+    })
+
+
     setValidate("Cuenta borrada con exito")
     localStorage.clear();
+    axios.get('/logout');
     location.href = "/";
+    //ELIMINAR COOKIE
   }
 
 
@@ -266,20 +294,11 @@ export const Profile = () => {
 
   return (
     <main>
-      {/* <p className='user'>
-        <span>Mi Usuario</span><br />
-        {inputUser}
-      </p> */}
-      {showModalDeleteUser && <div className='bg-block-main'></div>}
-      {showModalDeleteUser && <div className='modal-delete-user'>
-        <div className='title'>Eliminar Cuenta</div>
-        <p>¿Esta seguro de que desea eliminar su cuenta?</p>
-        <p>Se eliminaran todas las metas, actividades y datos personales.</p>
-        <div className='buttons'>
-          <TertiaryButton name={"Aceptar"} handleClick={handleDeleteUser} />
-          <SecondaryButton name={"Cancelar"} handleClick={(e) => setShowModalDeleteUser(false)} />
-        </div>
-      </div>}
+      {showModalDeleteUser &&
+        <ModalWarning handleDelete={handleDeleteUser} close={(e) => setShowModalDeleteUser(false)}>
+          <p>¿Esta seguro de que desea eliminar su cuenta?</p><br />
+          <p>Se eliminaran todas las metas, actividades y datos personales.</p>
+        </ModalWarning>}
 
       <div className='page-profile'>
         {validate && <div className='validate'>{validate}</div>}

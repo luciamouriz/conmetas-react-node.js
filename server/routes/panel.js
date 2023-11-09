@@ -5,7 +5,7 @@ const authMiddleware = require('../authMiddleware');
 
 module.exports = function (io) {
 
-    router.post('/panel-pics',  async (req, res) => {
+    router.post('/panel-pics', async (req, res) => {
         const { ref_pics, position, descriptions } = req.body;
 
         try {
@@ -96,5 +96,19 @@ module.exports = function (io) {
             })
             .catch((error) => res.json({ message: error }));
     });
+
+    router.delete('/panel-pics/:id', (req, res) => {
+        const { id } = req.params;
+        panelSchema
+            .findByIdAndDelete(id)
+            .then(() => {
+                console.log("Panel con id " + id + " ha sido eliminada.");
+                res.json({ message: 'Successfully deletedDDD.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
     return router
+
+
 }

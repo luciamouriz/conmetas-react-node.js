@@ -1,3 +1,5 @@
+@use "../../styles/config.scss" as conf;
+
 header {
     position: relative;
     grid-column: 1 / 3;
@@ -14,20 +16,19 @@ header {
         gap: 9px;
         cursor: pointer;
         padding: 10px;
-        border-radius: var(--border-radius-medium);
+        border-radius: var(--border-radius-small);
 
         span {
             width: 35px;
             height: 2px;
-            border-radius: var(--border-radius-small);
             background-color: var(--primary-color);
         }
 
-        span.close {
-            width: 35px;
-            height: 2px;
-            background-color: var(--white-color);
+        &:hover {
+            background-color: var(--primary-color-light);
         }
+
+        /* @include conf.btn-primary-hover; */
     }
 
     .header-logo {
@@ -55,6 +56,6 @@ header {
         border-radius: var(--border-radius-medium);
         z-index: 300;
 
-        
+
     }
 }

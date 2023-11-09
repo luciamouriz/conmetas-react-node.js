@@ -57,6 +57,18 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
+    router.delete('/long-goals/user/:ref_user', authMiddleware, (req, res) => {
+        const { ref_user } = req.params;
+        longGoalsSchema
+            .deleteMany({ ref_user: ref_user })
+            .then(() => {
+                io.emit('longGoalDelete', ref_user)
+                console.log("Meta Long con id " + ref_user + " ha sido eliminada.");
+                res.json({ message: 'Successfully deletedDDD.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
     router.patch('/long-goals/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
         const { description } = longGoalsSchema(req.body);
@@ -116,6 +128,18 @@ module.exports = function (io) {
             .then(() => {
                 io.emit('shortGoalDelete', id)
                 console.log("Meta Short con id " + id + " ha sido eliminada.");
+                res.json({ message: 'Successfully deleted.' })
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
+    router.delete('/short-goals/user/:ref_user', authMiddleware, (req, res) => {
+        const { ref_user } = req.params;
+        shortGoalsSchema
+            .deleteMany({ ref_user: ref_user })
+            .then(() => {
+                io.emit('shortGoalDelete', ref_user)
+                console.log("Meta Short con id " + ref_user + " ha sido eliminada.");
                 res.json({ message: 'Successfully deleted.' })
             })
             .catch((error) => res.json({ message: error }));

@@ -1,7 +1,6 @@
 
 import logo from "../../assets/logo.svg"
 import userPhoto from "../../assets/user.svg"
-import { useLocation } from 'react-router-dom'
 import { pathUsers, urlDownload } from "../../generic"
 import { useEffect, useState } from "react"
 import { ButtonConfig } from "../buttons/profile/ButtonConfig"
@@ -11,24 +10,13 @@ import { Aside } from "../aside/Aside"
 
 export const Header = ({ isDesktop }) => {
 
-    const location = useLocation();
+
     const [showButtons, setShowButtons] = useState(false);
     const [showAside, setShowAside] = useState(isDesktop)
     const [image, setImage] = useState('');
-    const [visible, setVisible] = useState(true);
-    const [classColor, setClassColor] = useState();
 
 
     const handleClickColor = () => {
-        /*  close(); */ //Actualizamos en App.jsx el contenedor-Grid principal
-        /*Cambiamos la clase del boton que cierra y abre el aside*/
-        /* if (classColor == "close") {
-            setVisible(true)
-            setClassColor("")
-        } else {
-            setVisible(false)
-            setClassColor("close");
-        } */
         const mainElement = document.querySelector('main');
         if (showAside === true) {
             setShowAside(false)
@@ -47,24 +35,24 @@ export const Header = ({ isDesktop }) => {
             response.data.ref_img && response.data.ref_img !== '' ? setImage(`${urlDownload}${response.data.ref_img}`) : setImage(userPhoto)
         })
 
-
-    }, [localStorage.getItem('user_id')]);
+    }, []);
 
 
     const handleClick = () => {
         showButtons === true ? setShowButtons(false) : setShowButtons(true)
     }
+
     const handleCloseAside = () => {
         setShowAside(false);
-      /*   activeOnMouseLeave() //Cerramos botones editar y eliminar */
     }
+    
     return (
         <>
             <header>
                 <button onClick={handleClickColor} className="hamburger-button">
-                    <span className={`${classColor}`}></span>
-                    <span className={`${classColor}`}></span>
-                    <span className={`${classColor}`}></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
                 <img className="header-logo" src={logo} />
                 <div className="header-buttons">
