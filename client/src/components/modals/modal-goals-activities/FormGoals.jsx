@@ -24,6 +24,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [selectCombo, setSelectCombo] = useState('');
     const [validation, setValidation] = useState('');
     const [validationActivity, setValidationActivity] = useState('');
+
     const { day, month, year } = useContext(MyContext);
     const [dataActivity, setDataActivity] = useState([]);
     const [openActivities, setOpenActivities] = useState([]);
@@ -311,7 +312,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 <React.Fragment>
                     <div className="inputs-short-goals">
                         <label>Descripción <span>*</span></label>
-                        <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <Input maxlength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                         <label>Depende de <span>*</span></label>
                         <ComboGoal day={day} month={month} year={year} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona una meta a largo plazo-"} longGoal={true} />
                         <label>Hora &nbsp;</label>
@@ -348,7 +349,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="inputs-long-goals">
                         <h4>Objetivo Final</h4>
                         <label>Descripción <span>*</span></label>
-                        <Input maxength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <Input maxength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                         <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>

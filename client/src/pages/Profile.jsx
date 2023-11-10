@@ -145,7 +145,7 @@ export const Profile = () => {
 
 
 
-  const handleDeleteUser = () => {
+  const handleDeleteUser = async() => {
 
     getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
       axios.get(pathUpload).then((res) => {
@@ -174,9 +174,8 @@ export const Profile = () => {
 
     setValidate("Cuenta borrada con exito")
     localStorage.clear();
-    axios.get('/logout');
     location.href = "/";
-    //ELIMINAR COOKIE
+    await axios.get('/logout');
   }
 
 

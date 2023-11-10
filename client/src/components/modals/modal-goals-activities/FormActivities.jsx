@@ -50,10 +50,10 @@ export const FormActivities = ({ index, editActivity }) => {
   return (
     <div className="form-activities">
       <label>Titulo <span>*</span></label>
-      <Input maxlength={80} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
+      <Input maxlength={30} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
 
       <label>Descripción</label>
-      <TextArea maxlength={200} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description} />
+      <TextArea maxlength={80} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description} />
       
       {editActivity && editActivity.ref_file && <div className="current-file">
         <label>Archivo actual</label>

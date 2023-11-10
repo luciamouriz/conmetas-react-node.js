@@ -10,9 +10,6 @@ html {
     font-size: 16px;
 }
 
-* {
-    box-sizing: border-box;
-}
 
 body {
     margin: 0;
@@ -206,7 +203,7 @@ main {
         }
 
 
-        .myday-grid-blue {
+        .myday-grid-blue, .myday-activity {
             .myday-days {
                 width: 234px;
                 height: 224px;

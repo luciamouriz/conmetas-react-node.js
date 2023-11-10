@@ -54,20 +54,17 @@ export const Activities = () => {
 
     const filterGoals = () => {
 
-
-        if (comboboxShortGoals === 0 && comboboxLongGoals === 0 && inputDate === '' && inputDate === '') {
+        if (comboboxShortGoals == 0 && comboboxLongGoals == 0 && inputDate === '' && inputDate === '') {
             setDataFilterActivities(filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 
-        if (comboboxShortGoals !== 0) {
+        if (Number(comboboxShortGoals) !== 0) {
             const filterComboShort = filteredActivitiesActivities.filter((activity) => activity.ref_goal == comboboxShortGoals)
             setDataFilterActivities(filterComboShort.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 
-        if (comboboxLongGoals !== 0) {
+        if (Number(comboboxLongGoals) !== 0) {
             const filterComboLong = filteredActivitiesActivities.filter((activity) => activity.ref_goal == comboboxLongGoals)
-            console.log(comboboxLongGoals)
-            console.log(filteredActivitiesActivities)
             setDataFilterActivities(filterComboLong.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 

@@ -56,11 +56,11 @@ export const Goals = () => {
     const filterGoals = () => {
 
 
-        if (comboboxShortGoals === 0 && comboboxLongGoals === 0 && inputDate === '' && inputDate === '') {
+        if (comboboxShortGoals == 0 && comboboxLongGoals == 0 && inputDate === '' && inputDate === '') {
             setDataLongGoal(dataLongGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 
-        if (comboboxShortGoals != 0) {
+        if (Number(comboboxShortGoals) !== 0) {
             const filterShortGoals = dataShortGoals.filter((goal) => goal._id === comboboxShortGoals)
             const filterGoals1 = dataLongGoals.filter((goallong) => {
                 return filterShortGoals.some((goal) => goallong._id === goal.ref_long_goals);
@@ -69,7 +69,7 @@ export const Goals = () => {
             setDataLongGoal(filterGoals1.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 
-        if (comboboxLongGoals != 0) {
+        if (Number(comboboxLongGoals) !== 0) {
             const filterLongGoals = dataLongGoals.filter((goal) => goal._id === comboboxLongGoals)
             setDataLongGoal(filterLongGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }

@@ -10,24 +10,24 @@ const authMiddleware = require('../authMiddleware');
 /* const emailFrom = "administracion@conmetas.es"
 const URL = "http://www.conmetas.es"; */
 
-const emailFrom = "luciamouriz91@gmail.com"
-const URL = "http://localhost:5000";
+/* const emailFrom = "luciamouriz91@gmail.com"
+const URL = "http://localhost:5000"; */
 
 // Configura el transporter de nodemailer para enviar correos electrónicos
 const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    /* service: 'gmail',
     auth: {
         user: 'luciamouriz91@gmail.com', // Reemplaza con tus credenciales de correo electrónico
         pass: 'fgcb nypw aqka uaam' // Reemplaza con tu contraseña de correo electrónico
-    }
-    /* service: 'smtp', // Puedes usar 'smtp' o 'sendmail' según tu configuración
+    } */
+    service: 'smtp', // Puedes usar 'smtp' o 'sendmail' según tu configuración
     host: 'smtp.ionos.es', // Reemplaza con la dirección de tu servidor SMTP
     port: 587, // El puerto SMTP, suele ser 587 o 465 para TLS o SSL
     secure: false, // Cambia a true si estás utilizando SSL
     auth: {
         user: 'administracion@conmetas.es', // Reemplaza con tu dirección de correo
         pass: 'Pclucia150491.', // Reemplaza con tu contraseña
-    }, */
+    },
 });
 
 module.exports = function (io) {
@@ -64,11 +64,11 @@ module.exports = function (io) {
             }
             // Genera un token JWT
             const expInSeconds = Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60);
-            const token = jwt.sign({ user: user }, 'lucia', { expiresIn: expInSeconds });
+            const token = jwt.sign({ user: user }, '150491191195', { expiresIn: expInSeconds });
             res.cookie('myToken', token, {
                 httpOnly: true,
-                domain: "localhost",
-                path: '/', // Reemplaza con la ruta deseada
+               /*  domain: "localhost",
+                path: '/', // Reemplaza con la ruta deseada */
             });
 
 

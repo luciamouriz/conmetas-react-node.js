@@ -10,7 +10,7 @@ const http = require('http').createServer(app);
 const io = require('socket.io')(http, {
   cors: {
     origin: "http://localhost:5173",
-    /* origin: "http://www.conmetas.es/", */
+/*     origin: "http://www.conmetas.es/", */
     methods: ["GET", "POST", "DELETE", "PATCH"]
   }
 });
@@ -25,7 +25,8 @@ const routeGridfs = require("./routes/gridfs")(io)
 const port = process.env.PORT || 5000;
 
 const corsOptions = {
-  origin: 'http://localhost:5173', // Reemplaza con el origen de tu cliente (el dominio de tu sitio web)
+/*   origin: "http://www.conmetas.es/", */
+  origin: 'http://localhost:5173', 
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   credentials: true, // Permite el intercambio de cookies
 };
@@ -37,8 +38,9 @@ app.get('/', (req, res) => {
 })
 
 app.use(cors(corsOptions))
-app.use(cookieParser()) //Para obtener cookies del cliente axios
 app.use(express.json())
+app.use(cookieParser()) //Para obtener cookies del cliente axios
+
 app.use('/api/', routeGoals)
 app.use('/api/', routesActivities)
 app.use('/api/', routesRRSS)
