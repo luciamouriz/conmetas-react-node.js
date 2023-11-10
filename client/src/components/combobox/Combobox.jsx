@@ -1,6 +1,6 @@
 
 import arrow from "../../assets/arrow-combo.svg"
-import { dayToday, monthToday, validateNewDate } from "../../generic";
+import { dayToday, monthToday, validateNewDate, yearToday } from "../../generic";
 
 export const Combobox = ({ onChange, value, name, data }) => {
 
@@ -17,12 +17,12 @@ export const Combobox = ({ onChange, value, name, data }) => {
             {data.map((data, index) => {
                 const date = validateNewDate(data.date);//Convertimos la fecha en DATE para sacar dia y mes
                 return (
-                    dayToday < date.getDate().toString() && monthToday <= date.getMonth() &&
-                    <option key={index} value={data._id}>{data.description}</option>
-                )
-            })}
+                    dayToday < date.getDate().toString() && monthToday <= date.getMonth() && yearToday <= date.getFullYear() &&
+                    <option option key = { index } value = { data._id } > { data.description }</option>
+    )
+})}
 
-        </select>
+        </select >
 
 
     )

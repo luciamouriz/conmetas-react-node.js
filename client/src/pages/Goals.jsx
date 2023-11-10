@@ -205,10 +205,11 @@ export const Goals = () => {
                             {dataShortGoals.map((goal2) => (
                                 goal2.ref_long_goals === goal._id &&
                                 <>
-                                    <span className="long-arrow-right"></span>
+                                    <span className="long-arrow"></span>
                                     <div className="goals-short-goals">
-                                        <div className="description-short" style={{ backgroundColor: goal2.color }}>{goal2.description}</div>
                                         <p className="date-short" style={{ backgroundColor: "white" }}>{validateDate(goal2.date)}</p>
+                                        <div className="description-short" style={{ backgroundColor: goal2.color }}>{goal2.description}</div>
+
                                     </div>
                                 </>
 

@@ -1,6 +1,6 @@
 import download from "../../../assets/download.svg";
 import link from "../../../assets/link.svg";
-import { dayToday, downloadDocument, monthToday } from "../../../generic";
+import { dayToday, downloadDocument, monthToday, yearToday } from "../../../generic";
 import { ButtonEditGoal } from '../../buttons/edit-delete/ButtonEditGoal';
 import { ButtonDeleteGoal } from '../../buttons/edit-delete/ButtonDeleteGoal';
 
@@ -16,7 +16,7 @@ export const CardList = (day, month, year, data, miniCalendar, calendarMobile) =
     });
 
     const styleGoals = (goal2) => {
-        if (day < dayToday && month == monthToday || month < monthToday) {
+        if (day < dayToday && month == monthToday && year == yearToday || month < monthToday && year < yearToday) {
             return 'var(--gray-dark)'
         } else {
             return goal2.color
@@ -40,7 +40,7 @@ export const CardList = (day, month, year, data, miniCalendar, calendarMobile) =
                             {!miniCalendar ?
                                 <div className='long-goals' style={{ backgroundColor: styleGoals(goal2) }}>
                                     <div className='goal-description'>
-                                        <p><span>Meta Final - </span>{goal2.description}</p>
+                                        <div className="description"><span>Meta Final - </span>{goal2.description}</div>
                                         <div className='btn-edit-delete-goal'>
                                             <ButtonEditGoal day={day} month={month} year={year} idGoal={{ id: goal2._id, url: 'long-goals' }} />
                                             <ButtonDeleteGoal idGoal={{ id: goal2._id, url: 'long-goals' }} />
@@ -81,7 +81,7 @@ export const CardList = (day, month, year, data, miniCalendar, calendarMobile) =
                                                 {goal1.start_time != "" && goal1.end_time != "" ?
                                                     `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                                                 <div className='goal-description'>
-                                                    <span>{goal1.description}</span>
+                                                    <div className="description">{goal1.description}</div>
                                                     <div className='btn-edit-delete-goal'>
                                                         <ButtonEditGoal day={day} month={month} year={year} idGoal={{ id: goal1._id, url: 'short-goals' }} />
                                                         <ButtonDeleteGoal idGoal={{ id: goal1._id, url: 'short-goals' }} />

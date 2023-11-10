@@ -313,7 +313,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                         <label>Descripción <span>*</span></label>
                         <Input maxlength={100} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                         <label>Depende de <span>*</span></label>
-                        <ComboGoal day={day} month={month} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona una meta a largo plazo-"} longGoal={true} />
+                        <ComboGoal day={day} month={month} year={year} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona una meta a largo plazo-"} longGoal={true} />
                         <label>Hora &nbsp;</label>
                         <div className="inputs-time-goals">
                             <InputTime onChange={(e) => setInputHour1(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />

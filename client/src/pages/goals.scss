@@ -10,11 +10,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin-top: 70px;
+    margin-top: 30px;
     gap: 30px;
 
     .combobox {
-        max-width: 70%;
+        max-width: 94%;
     }
 
     input,
@@ -46,14 +46,26 @@
     padding: 30px;
     margin-top: 50px;
     background-color: var(--secondary-color-light);
+    /*   display: flex;
+    flex-direction: column;
+    align-items: center; */
+
+    .title {
+        align-self: flex-start;
+    }
 
     .goals-title {
-        display: flex;
-        margin-top: 90px;
+        display: none;
+        margin-top: 60px;
         margin-bottom: 50px;
         gap: 100px;
+        
+        span.short-goals {
+            margin-left: 91px;
+        }
 
         .long-arrow-right {
+            display: none;
             justify-self: center;
             margin-left: 8rem;
             opacity: 1;
@@ -74,24 +86,22 @@
     }
 
     .goals-goals {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        display: flex;
+        flex-wrap: wrap;
         gap: 10px;
         margin-top: 40px;
 
-        .goals-long-goals {
-            width: 245px;
-        }
-
-        .goals-short-goals {
-            height: 108px;
-
+        .long-arrow {
+            border-bottom: 2px solid var(--secondary-color);
+            width: 80px;
+            height: 30px;
+            align-self: center;
         }
 
         .goals-long-goals,
         .goals-short-goals {
             justify-self: start;
-            /*  min-width: 150px; */
+            width: 200px;
             text-align: center;
             margin: 10px 0;
             box-shadow: var(--shadow);
@@ -101,15 +111,17 @@
             .date-short {
                 padding: 16px 15px;
                 border-bottom: white 1px solid;
-                border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+                border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
             }
 
 
             .description,
             .description-short {
+                word-wrap: break-word;
                 padding: 18px;
                 font-weight: 500;
-                border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+                border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+
             }
 
 
@@ -139,3 +151,4 @@
     background-color: var(--secondary-color);
     transform: rotate(-45deg) translate(76px, 30px);
 }
+

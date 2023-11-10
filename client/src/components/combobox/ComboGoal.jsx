@@ -1,10 +1,10 @@
 import arrow from "../../assets/arrow-combo.svg"
 import { getLongGoals } from '../../data/getLongGoals'
 import { getShortGoals } from "../../data/getShortGoals";
-import { validateNewDate } from "../../generic";
+import { validateNewDate, yearToday } from "../../generic";
 
 
-export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
+export const ComboGoal = ({ day, month, year, onChange, value, name, longGoal }) => {
 
     let data = longGoal ? getLongGoals() : getShortGoals();
 
@@ -23,7 +23,7 @@ export const ComboGoal = ({ day, month, onChange, value, name, longGoal }) => {
             {data.map((data, index) => {
                 const date = validateNewDate(data.date);//Convertimos la fecha en DATE para sacar dia y mes
                 return (
-                    day < date.getDate().toString() && month <= date.getMonth() &&
+                    day < date.getDate().toString() && month <= date.getMonth() && year <= date.getFullYear() &&
                     <option key={index} value={data._id}>{data.description}</option>
                 )
             })}

@@ -5,6 +5,10 @@
     position: relative;
     padding: 0 20px;
 
+    .combobox{
+        width: 30%;
+    }
+    
     .name-week {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
@@ -19,7 +23,7 @@
         padding: 10px;
 
         button {
-            font-size: 1rem;
+            font-size: 1.3rem;
             text-transform: uppercase;
             background-color: var(--primary-color);
             color: var(--white-color);
@@ -42,8 +46,8 @@
 
 
     .modal-mini-calendar {
-        position: absolute;
-        top: 80px;
+        position: fixed;
+        top: 20%;
         left: 4%;
         background-color: var(--white-color);
         box-shadow: var(--shadow);
@@ -52,6 +56,7 @@
         gap: 20px;
         padding: 10px;
         z-index: 300;
+        flex-wrap: wrap;
 
         p {
             font-size: 0.8rem;

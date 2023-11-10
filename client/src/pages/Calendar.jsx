@@ -74,6 +74,21 @@ export const Calendar = ({ isDesktop }) => {
             {showBg && <div onClick={handleHideBackgroundAndModal} className="bg-block-main"></div>}
             <div className="calendar" id="up">
                 <h3 className="title-h3">CALENDARIO / <button onClick={handleClickUIDate}>{monthId != "" ? `${months[monthId]} ${yearValue}` : `${months[monthToday]} ${yearToday}`}</button></h3>
+                {showModalCalendar && <div className="modal-mini-calendar">
+                    {/*    <div className="btn-close" onClick={(e) => setShowModalCalendar(false)}>X</div> */}
+                    <div className="buttons" id="btn-years">
+                        <Slider {...settings}>
+                            {yearsDate().map((year, index) => (
+                                <p id={index} className={year == yearValue && "active"} onClick={handleClickYear}>{year}</p>
+                            ))}
+                        </Slider>
+                    </div>
+                    <div className="buttons" id="btn-months">
+                        {months.map((month, index) => (
+                            <button id={index} className={month === months[monthId] && "active"} onClick={handleClickMonth}>{month}</button>
+                        ))}
+                    </div>
+                </div>}
                 {isDesktop ?
                     <div className="name-week">
                         <p>Lunes</p>
@@ -94,21 +109,7 @@ export const Calendar = ({ isDesktop }) => {
                         <p>S</p>
                         <p>D</p>
                     </div>}
-                {showModalCalendar && <div className="modal-mini-calendar">
-                    {/*    <div className="btn-close" onClick={(e) => setShowModalCalendar(false)}>X</div> */}
-                    <div className="buttons" id="btn-years">
-                        <Slider {...settings}>
-                            {yearsDate().map((year, index) => (
-                                <p id={index} className={year == yearValue && "active"} onClick={handleClickYear}>{year}</p>
-                            ))}
-                        </Slider>
-                    </div>
-                    <div className="buttons" id="btn-months">
-                        {months.map((month, index) => (
-                            <button id={index} className={month === months[monthId] && "active"} onClick={handleClickMonth}>{month}</button>
-                        ))}
-                    </div>
-                </div>}
+
                 <CalendarList selectMonth={Number(monthId)} selectYear={Number(yearValue)} calendarMobile={isDesktop ? false : true} />
             </div>
         </main>

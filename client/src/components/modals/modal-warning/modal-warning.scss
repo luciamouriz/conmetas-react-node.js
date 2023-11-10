@@ -5,9 +5,11 @@
 .modal-warning {
     position: sticky;
     top: 10%;
-    left: 17%;
+   /*  left: 17%;
     width: 496px;
-    height: 400px;
+    height: 400px; */
+    left: 10%;
+    width: 80%;
     z-index: 300;
     background-color: var(--white-color);
     box-shadow: var(--shadow);
@@ -53,7 +55,7 @@
         margin-top: 20px;
 
         button {
-            width: 200px;
+            max-width: 80%;
         }
     }
 }

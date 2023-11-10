@@ -10,6 +10,10 @@ html {
     font-size: 16px;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -104,7 +108,35 @@ main {
 @media screen and (min-width: 576px) and (max-width: 767px) {}
 
 /* Estilos para dispositivos móviles pequeños */
-@media screen and (max-width: 575px) {}
+@media screen and (max-width: 575px) {
+    .goals-goals {
+        flex-direction: column;
+        align-items: center;
+
+        .long-arrow {
+            transform: rotate(90deg);
+            width: 70px !important;
+        }
+    }
+
+    main {
+        .myday-date-today {
+            .season {
+                display: flex;
+                position: relative;
+
+                img {
+                    position: absolute;
+                    right: 40%;
+                    bottom: 100%;
+                    width: 20%;
+                    align-self: flex-end;
+                }
+            }
+        }
+    }
+
+}
 
 /* Estilos para tabletas y dispositivos móviles medianos */
 @media screen and (min-width: 768px) and (max-width: 991px) {
@@ -155,15 +187,22 @@ main {
 
         .goals-bg-blue {
             .goals-goals {
-                /* grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); */
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                gap: 40px;
+                gap: 10px;
 
-                .line-goals {
-                    transform: none;
-                    width: 100%;
+                .goals-long-goals,
+                .goals-short-goals {
+                    width: 300px;
                 }
             }
+
+            .goals-title {
+                display: flex;
+
+                .long-arrow-right {
+                    display: flex;
+                }
+            }
+
         }
 
 
@@ -212,14 +251,6 @@ main {
 
             .no-activity {
                 padding: 10rem;
-            }
-        }
-
-        .myday-date-today {
-            .season {
-                img {
-                    display: flex;
-                }
             }
         }
 
@@ -328,6 +359,11 @@ main {
                 }
             }
 
+            .modal-mini-calendar {
+                top: 24%;
+                left: 20%;
+            }
+
             //Ventana añadir y editar
             .modal-wrapper {
                 width: 800px;
@@ -338,9 +374,10 @@ main {
 
     .card-day {
 
-        .button-add,
-        .button-add-disabled {
-            height: 35px;
+        .btn-add,
+        .btn-add-disabled {
+            font-size: 1.5rem;
+            height: 40px;
         }
     }
 
@@ -352,9 +389,31 @@ main {
                 width: 85%;
             }
 
-            .button-add,
-            .button-add-disabled {
-                height: 35px;
+            .data .long-goals .goal-description {
+
+                .btn-edit-goal,
+                .btn-delete-goal {
+
+                    img {
+                        width: 35px;
+                    }
+                }
+            }
+
+            .data .short-goals .goal-description {
+
+                .btn-edit-goal,
+                .btn-delete-goal {
+
+                    img {
+                        width: 35px;
+                    }
+                }
+            }
+
+            .btn-add,
+            .btn-add-disabled {
+                height: 45px;
             }
         }
     }
@@ -430,4 +489,7 @@ main {
             }
         }
     }
+
+
+
 }

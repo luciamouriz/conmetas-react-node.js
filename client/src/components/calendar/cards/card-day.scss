@@ -8,7 +8,9 @@
 
 .card-day {
     position: relative;
-    width: 100%;
+    /* width: 100%;
+    height: 210px; */
+    max-width: 100%;
     height: 210px;
     background: var(--white-color);
     box-shadow: var(--shadow);

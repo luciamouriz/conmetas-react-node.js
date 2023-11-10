@@ -3,7 +3,6 @@
     grid-template-columns: repeat(7, 1fr);
     justify-content: center;
     gap: 20px;
-
 }
 
 .calendar-rectangle {
@@ -20,6 +19,10 @@
     grid-template-columns: repeat(7, 1fr);
     text-align: center;
 
+    .mobile-day a {
+        font-size: 1.3rem;
+    }
+
     .mobile-day {
         padding: 10px;
     }
@@ -27,6 +30,7 @@
     .mobile-day-off {
         color: var(--gray-dark);
         padding: 10px;
+        font-size: 1.3rem;
     }
 
     .mobile-data {
@@ -75,5 +79,12 @@
         color: var(--white-color);
     }
 
+}
+
+.calendar-filter {
+    margin-top: 60px;
+    width: 90%;
+    padding-left: 10px;
+    margin-left: 0.4rem;
 
 }

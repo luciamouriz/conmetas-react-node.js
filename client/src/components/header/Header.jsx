@@ -7,6 +7,7 @@ import { ButtonConfig } from "../buttons/profile/ButtonConfig"
 import { ButtonSignOff } from "../buttons/profile/ButtonSignOff"
 import { getApi } from "../../data/getApi"
 import { Aside } from "../aside/Aside"
+import { Link } from "react-router-dom"
 
 export const Header = ({ isDesktop }) => {
 
@@ -45,7 +46,7 @@ export const Header = ({ isDesktop }) => {
     const handleCloseAside = () => {
         setShowAside(false);
     }
-    
+
     return (
         <>
             <header>
@@ -54,7 +55,7 @@ export const Header = ({ isDesktop }) => {
                     <span></span>
                     <span></span>
                 </button>
-                <img className="header-logo" src={logo} />
+                <Link to={'/myday'}><img className="header-logo" src={logo} /></Link>
                 <div className="header-buttons">
                     <button onClick={handleClick} className="header-img-user">
                         <img src={image} />
@@ -66,7 +67,7 @@ export const Header = ({ isDesktop }) => {
                     </div>}
                 </div>
             </header>
-            {showAside && <Aside closeAside={handleCloseAside} isDesktop={isDesktop}/>}
+            {showAside && <Aside closeAside={handleCloseAside} isDesktop={isDesktop} />}
 
         </>
     )

@@ -7,16 +7,26 @@
     max-height: 100%;
     border-radius: var(--border-radius-medium);
     box-shadow: var(--shadow);
-    display: flex;
-    justify-content: space-between;
-    align-items: start;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 2;
+    align-items: center;
     border: var(--border-box);
     padding-bottom: 25px;
 
+    .btn-add,.btn-add-disabled {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        margin-right: 20px;
+    }
+
     .data {
+        grid-column: 1 / 4;
+        grid-row: 2;
+        /* margin: 0 39px; */
+        margin: 0 15px;
         position: relative;
-        display: flex;
-        width: 80%;
         display: flex;
         flex-direction: column;
         justify-content: start;
@@ -42,24 +52,36 @@
         }
 
         .goal-description {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
             border-radius: var(--border-radius-small);
-            margin-top: 10px;
+
+            .description {
+                margin-left: 10px;
+                width: 50%;
+                grid-row: 2;
+                word-wrap: break-word;
+            }
+
+            .btn-edit-delete-goal {
+                grid-row: 1;
+                justify-self: end;
+                position: absolute;
+            }
         }
+
+
 
         .long-goals {
             display: flex;
             flex-direction: column;
-            padding: 11px;
-            gap: 30px;
+            padding: 0 5px;
+            padding-top: 20px;
+            padding-bottom: 10px;
             border: transparent solid 3px;
-            margin-left: 5px;
             border-radius: var(--border-radius-small);
-
 
             span {
                 font-weight: 500;
@@ -115,9 +137,10 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding: 11px;
+            padding: 0 5px;
+            padding-top: 20px;
+            padding-bottom: 10px;
             border: transparent solid 3px;
-            margin-left: 5px;
             border-radius: var(--border-radius-small);
 
             span {
@@ -170,6 +193,8 @@
     }
 
     .card-rectangle-day {
+        grid-column: 1;
+        grid-row: 1;
         width: 100px;
         min-height: 100px;
         border-radius: var(--border-radius-small);
