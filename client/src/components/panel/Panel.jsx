@@ -137,7 +137,7 @@ export const Panel = () => {
                     <button className="plus" onClick={() => handleClick(index)}>{!images[index] && "+"}</button>
                     {showButton === index && <button className="delete-pic" onClick={() => handleDeletePic(index)}>✕</button>}
                     <input id={`file-${index}`} type="file" onChange={(event) => handleImageUpload(event, index)} />
-                    {images[index] && <img src={images[index]} alt={`Uploaded image ${index}`} />}
+                    {images[index] && <img className='photo' src={images[index]} alt={`Uploaded image ${index}`} />}
                 </div>
             ))}
         </div>

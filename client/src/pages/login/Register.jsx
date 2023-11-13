@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { dateString, pathUsers, phraseMotivational } from '../../generic'
 import { validateEmail, validatePassword } from '../../validations'
 import success from "../../assets/success.svg"
+import eye from "../../assets/eye.svg"
 import { PrivacyPolicy } from './PrivacyPolicy'
 import { Legal } from './Legal'
 import { Footer } from '../../components/footer/Footer'
@@ -27,7 +28,8 @@ export const Register = () => {
     const [showModalPrivacy, setShowModalPrivacy] = useState(false);
     const [validate, setValidate] = useState('');
     const [successRegister, setSuccessRegister] = useState(false);
-
+    const [showPassword, setShowPassword] = useState("password");
+    const [showPasswordR, setShowPasswordR] = useState("password");
 
     const handleShowModalLegal = () => {
         setShowModalLegal(false)
@@ -78,6 +80,7 @@ export const Register = () => {
 
         validateInput() &&
             addApi(data, pathUsers).then(() => {
+                window.scrollTo(0, 0);
                 setSuccessRegister(true)
                 setInputUser('')
                 setInputPassword('')
@@ -93,7 +96,12 @@ export const Register = () => {
 
     }
 
-
+    const handleShowPassword = () => {
+        showPassword === 'password' ? setShowPassword("text") : setShowPassword("password")
+    }
+    const handleShowPasswordR = () => {
+        showPasswordR === 'password' ? setShowPasswordR("text") : setShowPasswordR("password")
+    }
     return (
         <FormLogin>
             <div className='register-wrapper'>
@@ -120,28 +128,31 @@ export const Register = () => {
                 </div>
                 <div className='password-register'>
                     <label>Contraseña <span>*</span></label>
-                    <Input value={inputPassword} type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
+                    <Input value={inputPassword} type={showPassword} onChange={(e) => setInputPassword(e.target.value)} />
+                    <div className={showPassword === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPassword}><img src={eye} alt="Ver contraseña" /></div>
+                    <p className='rules-password'>La contraseña debe tener al menos 8 caracteres, una letra mayúscula y al menos un número.</p>
                 </div>
                 <div className='rpassword-register'>
                     <label>Repite Contraseña <span>*</span></label>
-                    <Input value={inputRPassword} type={"password"} onChange={(e) => setInputRPassword(e.target.value)} />
+                    <Input value={inputRPassword} type={showPasswordR} onChange={(e) => setInputRPassword(e.target.value)} />
+                    <div className={showPasswordR === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPasswordR}><img src={eye} alt="Ver contraseña" /></div>
                 </div>
                 <div className='privacy-register'>
                     <input type="checkbox" id="privacy" className='checkbox' checked={isChecked} onChange={(e) => setIsChecked(!isChecked)} />
-                    <label htmlFor='privacy'>Acepto la  <span onClick={(e) => setShowModalPrivacy(true)}  className='legal'>Política de Privacidad</span>  y los <span onClick={(e) => setShowModalLegal(true)}  className='legal'>Aviso Legal</span></label>
+                    <label htmlFor='privacy'>Acepto la  <span onClick={(e) => setShowModalPrivacy(true)} className='legal'>Política de Privacidad</span>  y los <span onClick={(e) => setShowModalLegal(true)} className='legal'>Aviso Legal</span></label>
                 </div>
 
                 <div className={validate && 'error-login'}>{validate}</div>
                 <div className='btn-login'>
                     <PrimaryButton name={"Aceptar"} handleClick={handleAcceptClick} />
                     <Link to="/">
-                        <SecondaryButton name={"<- Volver a Inicio de sesion"} />
+                        <SecondaryButton name={"Volver a inicio de sesión"} />
                     </Link>
                 </div>
             </div>
-            {showModalPrivacy && <PrivacyPolicy close={handleShowModalPrivacy} classname={'legal-register'}/>}
-            {showModalLegal && <Legal close={handleShowModalLegal} classname={'legal-register'}/>}
-            <Footer />
+            {showModalPrivacy && <PrivacyPolicy close={handleShowModalPrivacy} classname={'legal-register'} />}
+            {showModalLegal && <Legal close={handleShowModalLegal} classname={'legal-register'} />}
+            
         </FormLogin>
     )
 }

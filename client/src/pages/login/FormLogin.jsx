@@ -1,4 +1,5 @@
 import imgLogin from "../../assets/logo-login.svg"
+import { Footer } from "../../components/footer/Footer"
 
 export const FormLogin = ({ children }) => {
 
@@ -10,7 +11,7 @@ export const FormLogin = ({ children }) => {
             <form>
                 {children}
             </form>
-
+            <Footer />
         </div>
 
     )

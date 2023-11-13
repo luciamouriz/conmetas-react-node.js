@@ -311,15 +311,15 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
             {activeTab === 1 || idGoal && idGoal.url == pathShortGoal ?
                 <React.Fragment>
                     <div className="inputs-short-goals">
-                        <label>Descripción <span>*</span></label>
-                        <Input maxlength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
-                        <label>Depende de <span>*</span></label>
-                        <ComboGoal day={day} month={month} year={year} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona una meta a largo plazo-"} longGoal={true} />
-                        <label>Hora &nbsp;</label>
+                        <label htmlFor='description'>Descripción <span>*</span></label>
+                        <Input id={'description'} maxlength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <label htmlFor='depends'>Depende de <span>*</span></label>
+                        <ComboGoal id={'depends'} day={day} month={month} year={year} onChange={(e) => setSelectCombo(e.target.value)} value={selectCombo} name={"-Selecciona una meta a largo plazo-"} longGoal={true} />
+                        <label htmlFor='hours1'>Hora &nbsp;</label>
                         <div className="inputs-time-goals">
-                            <InputTime onChange={(e) => setInputHour1(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
+                            <InputTime id={'hours1'} onChange={(e) => setInputHour1(e.target.value)} value={inputHour1} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                             <span> a </span>
-                            <InputTime onChange={(e) => setInputHour2(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
+                            <InputTime id={'hours2'} onChange={(e) => setInputHour2(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
                         <div className="validation">{validation}</div>
                     </div>
@@ -348,8 +348,8 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 <React.Fragment>
                     <div className="inputs-long-goals">
                         <h4>Objetivo Final</h4>
-                        <label>Descripción <span>*</span></label>
-                        <Input maxength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
+                        <label htmlFor='description2'>Descripción <span>*</span></label>
+                        <Input id={'description2'} maxlength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
                         <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>

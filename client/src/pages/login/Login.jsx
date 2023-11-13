@@ -105,7 +105,6 @@ export const Login = () => {
                     </Link>
                 </div>
                 <p className='recover-password'>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
-                <Footer />
             </div>
 
         </FormLogin>

@@ -49,23 +49,23 @@ export const FormActivities = ({ index, editActivity }) => {
 
   return (
     <div className="form-activities">
-      <label>Titulo <span>*</span></label>
-      <Input maxlength={30} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
+      <label htmlFor="title">Titulo <span>*</span></label>
+      <Input id={'title'} maxlength={30} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
 
-      <label>Descripción</label>
-      <TextArea maxlength={80} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description} />
-      
+      <label htmlFor="descriptionAct">Descripción</label>
+      <TextArea id={'descriptionAct'} maxlength={80} onChange={(e) => handleInputChange('description', e.target.value)} value={editActivity && activityData.description} />
+
       {editActivity && editActivity.ref_file && <div className="current-file">
         <label>Archivo actual</label>
         <p>{filename}</p>
       </div>}
 
-      {editActivity && editActivity.ref_file ? <label>Reemplazar</label> : <label>Adjuntar</label>}
-      <input type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" className="input" onChange={(e) => handleInputChange('file', e.target.files[0])} />
+      {editActivity && editActivity.ref_file ? <label htmlFor="file">Reemplazar</label> : <label htmlFor="file">Adjuntar</label>}
+      <input id={'file'} type="file" accept=".jpg,.jpeg,.pdf,.doc,.docx,.png" className="input" onChange={(e) => handleInputChange('file', e.target.files[0])} />
       <p className="text-small">Puedes adjuntar jpg, pdf, word y png hasta 20mb.</p>
 
-      <label>Enlace </label>
-      <Input onChange={(e) => handleInputChange('link', e.target.value)} value={editActivity && activityData.link} />
+      <label htmlFor="link">Enlace </label>
+      <Input id={'link'} onChange={(e) => handleInputChange('link', e.target.value)} value={editActivity && activityData.link} />
       <p className="text-small">Enlace externo donde has realizado tu actividad.</p>
     </div>
   )

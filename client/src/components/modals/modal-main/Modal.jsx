@@ -26,7 +26,7 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
                             {editOrCreate === "CREATE" ?
                                 <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div> :
                                 <div className="icon-edit"><img src={iconedit} alt="Add" /><p>Editar</p></div>}
-                            <p>{day} {months[month]} {year}</p>
+                            <p>{day} {months[month].substring(0,3)} {year}</p>
                             <ButtonClose handleClick={close}/>
                         </div>
                         {children}

@@ -1,5 +1,5 @@
 export const URL = "http://localhost:5000";
-/* export const URL="http://www.conmetas.es"; */
+/* export const URL="https://conmetas.es"; */
 
 export const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const week = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']

@@ -4,12 +4,12 @@ import { getShortGoals } from "../../data/getShortGoals";
 import { validateNewDate, yearToday } from "../../generic";
 
 
-export const ComboGoal = ({ day, month, year, onChange, value, name, longGoal }) => {
+export const ComboGoal = ({ id, day, month, year, onChange, value, name, longGoal }) => {
 
     let data = longGoal ? getLongGoals() : getShortGoals();
 
     return (
-        <select onChange={onChange} value={value} className='combobox' style={{
+        <select id={id} onChange={onChange} value={value} className='combobox' style={{
             WebkitAppearance: 'none',
             MozAppearance: 'none',
             appearance: 'none',

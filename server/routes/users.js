@@ -7,8 +7,8 @@ const router = express.Router();
 const userSchema = require("../models/user-model")
 const authMiddleware = require('../authMiddleware');
 
-/* const emailFrom = "administracion@conmetas.es"
-const URL = "http://www.conmetas.es"; */
+const emailFrom = "administracion@conmetas.es"
+const URL = "http://www.conmetas.es";
 
 /* const emailFrom = "luciamouriz91@gmail.com"
 const URL = "http://localhost:5000"; */

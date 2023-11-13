@@ -16,29 +16,23 @@ export default function App() {
     const location = useLocation();
     const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
     let user = localStorage.getItem('user_id')
-    
+
     return (
 
         <>
-
             {!urls.includes(location.pathname) && <Header isDesktop={isDesktop} />}
-            {/* {!urls.includes(location.pathname) &&
-                <Aside close={closeAside} />}  */}
             <Routes>
                 <Route index path="/" element={<Login />} />
-        {/*         <Route index path="/landing" element={<Login />} /> */}
+                <Route path="/register" element={<Register />} />
+                <Route path="/password" element={<RecoverPassword />} />
                 <Route element={<ProtectedRoute isAllowed={user} />}>
                     <Route path="/profile" element={<Profile />} />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/password" element={<RecoverPassword />} />
                     <Route path="/calendar" element={<Calendar isDesktop={isDesktop} />} />
                     <Route path="/goals" element={<Goals />} />
                     <Route path="/myday" element={<MyDay isDesktop={isDesktop} />} />
                     <Route path="/activities" element={<Activities />} />
                 </Route>
-
             </Routes>
-            {/* <Footer/> */}
         </>
 
 

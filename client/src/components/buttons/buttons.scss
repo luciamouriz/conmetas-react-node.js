@@ -12,7 +12,6 @@
     font-family: var(--font-montserratAlter);
     border: 1px solid transparent;
     cursor: pointer;
-    @include conf.btn-primary-hover;
 }
 
 .btn-secondary {
@@ -30,7 +29,6 @@
     justify-content: center;
     align-items: center;
     gap: 10px;
-    @include conf.btn-secondary-hover;
 }
 
 .btn-tertiary {
@@ -45,7 +43,6 @@
     font-family: var(--font-montserratAlter);
     border: 1px solid transparent;
     cursor: pointer;
-    @include conf.btn-primary-hover;
 }
 
 .btn-close {
@@ -55,5 +52,4 @@
     border: 1px solid transparent;
     border-radius: var(--border-radius-small);
     color: var(--white-color);
-    @include conf.btn-primary-hover;
 }

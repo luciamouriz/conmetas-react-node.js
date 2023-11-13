@@ -16,6 +16,7 @@ body {
     padding: 0;
     font-family: var(--font-montserrat);
     font-size: 1rem; //Hace referencia a los 13px de html
+
 }
 
 p {
@@ -27,7 +28,7 @@ p {
 h1 {
     text-transform: uppercase;
     font-weight: 400;
-    font-size: 2rem;
+    font-size: 1.8rem;
     line-height: 0.5rem;
 }
 
@@ -133,6 +134,14 @@ main {
         }
     }
 
+    .myday-panel {
+        .panel {
+
+            div {
+                height: 400px;
+            }
+        }
+    }
 }
 
 /* Estilos para tabletas y dispositivos móviles medianos */
@@ -149,12 +158,15 @@ main {
         .header-logo {
             width: 230px;
         }
+
     }
 
 }
 
 /* Estilos para pantallas de escritorio (Large) */
 @media screen and (min-width: 1200px) {
+
+    //SOLO HOVERS EN ESCRITORIO
 
     /* Agrega tus estilos específicos para esta resolución aquí */
     html {
@@ -177,10 +189,32 @@ main {
             .header-logo {
                 width: 170px;
             }
+
+            .header-img-user {
+                p {
+                    display: flex;
+                }
+            }
         }
     }
 
     main {
+
+        .btn-primary {
+            @include conf.btn-primary-hover;
+        }
+
+        .btn-secondary {
+            @include conf.btn-secondary-hover;
+        }
+
+        .btn-tertiary {
+            @include conf.btn-primary-hover;
+        }
+
+        .btn-close {
+            @include conf.btn-primary-hover;
+        }
 
         .goals-bg-blue {
             .goals-goals {
@@ -203,7 +237,8 @@ main {
         }
 
 
-        .myday-grid-blue, .myday-activity {
+        .myday-grid-blue,
+        .myday-activity {
             .myday-days {
                 width: 234px;
                 height: 224px;
@@ -211,6 +246,7 @@ main {
 
             .slick-prev:before,
             .slick-next:before {
+                display: block;
                 font-size: 40px;
                 color: var(--primary-color);
 
@@ -218,6 +254,7 @@ main {
 
             .slick-prev,
             .slick-next {
+                display: block;
                 z-index: 500;
             }
 
@@ -365,6 +402,14 @@ main {
             .modal-wrapper {
                 width: 800px;
                 height: 700px;
+
+                .icon-add,
+                .icon-edit {
+
+                    img {
+                        width: 20px;
+                    }
+                }
             }
         }
     }

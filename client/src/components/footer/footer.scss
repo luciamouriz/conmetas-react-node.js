@@ -1,11 +1,7 @@
 footer {
-    position: absolute;
-    width: 100%;
-    bottom: 0;
-    z-index: 500;
     color: var(--primary-color);
-
-    .footer-copy {
-        text-align: center;
-    }
+    text-align: center;
+    justify-self: center;
+    max-width: 80%;
+    margin: 20px auto;
 }

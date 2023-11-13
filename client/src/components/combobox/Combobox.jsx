@@ -2,10 +2,10 @@
 import arrow from "../../assets/arrow-combo.svg"
 import { dayToday, monthToday, validateNewDate, yearToday } from "../../generic";
 
-export const Combobox = ({ onChange, value, name, data }) => {
+export const Combobox = ({ id, onChange, value, name, data }) => {
 
     return (
-        <select onChange={onChange} value={value} className='combobox' style={{
+        <select id={id} onChange={onChange} value={value} className='combobox' style={{
             WebkitAppearance: 'none',
             MozAppearance: 'none',
             appearance: 'none',
