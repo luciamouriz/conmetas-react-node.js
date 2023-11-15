@@ -49,6 +49,7 @@ export const FormActivities = ({ index, editActivity }) => {
 
   return (
     <div className="form-activities">
+      
       <label htmlFor="title">Titulo <span>*</span></label>
       <Input id={'title'} maxlength={30} onChange={(e) => handleInputChange('title', e.target.value)} value={editActivity && activityData.title} />
 

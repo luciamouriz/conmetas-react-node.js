@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CardRectangle } from "./cards/CardRectangle";
 import { ComboFilter } from "../combobox/ComboFilter";
 import { CardDay } from "./cards/CardDay";
@@ -13,7 +13,7 @@ export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
     const dataLongGoals = getLongGoals();
     const dataShortGoals = getShortGoals();
     const dataActivities = getActivities();
-    const [valueFilter, setValueFilter] = useState(0)
+    const [valueFilter, setValueFilter] = useState(2);
     const [showArrow, setShowArrow] = useState(false);
     let days = [];
     
@@ -118,7 +118,7 @@ export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
                 }
                 )}
             </div>
-            {selectMonth === monthToday && selectYear === yearToday && <ComboFilter handleChange={handleChange} />}
+            {selectMonth === monthToday && selectYear === yearToday && <ComboFilter value={valueFilter} handleChange={handleChange} />}
             {/*     Calendario completo, una vista completa de tus objetivos.
             Si el dia es mayor que el dia de hoy y el mes que hemos seleccionado es igual al mes que corresponde los dias que vamos a añadir
             tendremos nuestro calendario apartir del dia de hoy, si no un calendario de los dias de los meses completo */}
@@ -165,7 +165,7 @@ export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
                 )}
             </div>
             {showArrow && <div className="calendar-arrow">
-                <a href="#up">&#x2b9d;</a>
+                <a href="#up">&#94;</a>
             </div>}
         </React.Fragment>
     )

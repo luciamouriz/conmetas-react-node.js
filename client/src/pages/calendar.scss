@@ -42,8 +42,8 @@
 
 
     .modal-mini-calendar {
-        position: fixed;
-        top: 20%;
+        position: absolute;
+        top: 1%;
         left: 4%;
         background-color: var(--white-color);
         box-shadow: var(--shadow);
@@ -51,7 +51,7 @@
         flex-direction: column;
         gap: 20px;
         padding: 10px;
-        z-index: 300;
+        z-index: 700;
         flex-wrap: wrap;
 
         p {

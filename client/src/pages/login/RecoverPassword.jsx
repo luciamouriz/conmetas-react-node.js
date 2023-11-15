@@ -37,7 +37,7 @@ export const RecoverPassword = () => {
                 <div className='btn-login'>
                     <PrimaryButton name={"Restablecer contraseña"} handleClick={handleRecoverPassword} />
                     <Link to="/">
-                        <SecondaryButton name={"Volver"} />
+                        <SecondaryButton name={"Volver a inicio sesión"} />
                     </Link>
                 </div>
             </div>

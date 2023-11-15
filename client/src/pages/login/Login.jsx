@@ -7,6 +7,8 @@ import { FormLogin } from './FormLogin'
 import { pathLogin, pathResendConfirmationEmail } from '../../generic'
 import { addApi } from '../../data/addApi'
 import eye from "../../assets/eye.svg"
+import emailError from "../../assets/email-error.svg"
+import emailResend from "../../assets/email-resend.svg"
 
 export const Login = () => {
 
@@ -49,12 +51,14 @@ export const Login = () => {
         }).catch(error => {
 
             const validationMessage = (
-                <>
+                <div className='verify-email'>
+                    <img src={emailError} alt="Icono email" />
                     <p>Correo electrónico no verificado.</p>
-                    <button className="btn-resend-email" onClick={handleResendEmail}>Haz clic aquí para reenviar el correo de confirmación si no te a llegado.</button>
-                </>
+                    <p>¿No recibiste el correo de confirmación? </p>
+                    <button className="btn-resend-email" onClick={handleResendEmail}>Reenviar el correo de confirmación.</button>
+                </div>
             );
-
+            setConfirmation('')
             setValidate(error.response.data.resendLink === true ? validationMessage : error.response.data.message);
 
         });
@@ -78,7 +82,10 @@ export const Login = () => {
     return (
         <FormLogin>
             <div className='login-wrapper'>
-                {confirmation && <div className={'confirmation-login'}>{confirmation}</div>}
+                {confirmation && <div className={'confirmation-login'}>
+                    <img src={emailResend} alt="Icono reenviar email" />
+                    <p>{confirmation}</p>
+                </div>}
                 <div className='email-login'>
                     <label>Email / Usuario</label>
                     <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />

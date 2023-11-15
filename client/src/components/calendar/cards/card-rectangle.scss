@@ -14,7 +14,8 @@
     border: var(--border-box);
     padding-bottom: 25px;
 
-    .btn-add,.btn-add-disabled {
+    .btn-add,
+    .btn-add-disabled {
         grid-column: 3;
         grid-row: 1;
         justify-self: end;
@@ -217,22 +218,12 @@
     background-color: var(--gray-light);
     border: var(--border-box);
 
-    .data {
-        .long-goals {
-            cursor: default;
+    .btn-edit-delete-goal {
+        display: none;
+    }
 
-            &:hover {
-                border: 1px transparent solid;
-            }
-        }
-
-        .short-goals {
-            cursor: default;
-
-            &:hover {
-                border: 1px transparent solid;
-            }
-        }
+    .card-rectangle-day {
+        background-color: #dadada;
     }
 
     .day {

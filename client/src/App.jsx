@@ -10,6 +10,7 @@ import { Profile } from "./pages/Profile";
 import { Goals } from "./pages/Goals";
 import { Activities } from "./pages/Activities";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { UserProvider } from "./components/UserProvider";
 
 export default function App() {
 
@@ -17,9 +18,10 @@ export default function App() {
     const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
     let user = localStorage.getItem('user_id')
 
+
     return (
 
-        <>
+        <UserProvider>
             {!urls.includes(location.pathname) && <Header isDesktop={isDesktop} />}
             <Routes>
                 <Route index path="/" element={<Login />} />
@@ -33,7 +35,7 @@ export default function App() {
                     <Route path="/activities" element={<Activities />} />
                 </Route>
             </Routes>
-        </>
+        </UserProvider>
 
 
 

@@ -6,10 +6,9 @@ import ReactDOM from 'react-dom';
 import { months } from "../../../generic";
 import { ButtonClose } from "../../buttons/ButtonClose";
 
-export const Modal = ({ children, show, close, editOrCreate }) => {
+export const Modal = ({ children, show, close, editOrCreate, calendarMobile }) => {
 
     const { day, month, year } = useContext(MyContext);
-
 
 
     /**
@@ -26,8 +25,8 @@ export const Modal = ({ children, show, close, editOrCreate }) => {
                             {editOrCreate === "CREATE" ?
                                 <div className="icon-add"><img src={iconadd} alt="Add" /><p>Crear</p></div> :
                                 <div className="icon-edit"><img src={iconedit} alt="Add" /><p>Editar</p></div>}
-                            <p>{day} {months[month].substring(0,3)} {year}</p>
-                            <ButtonClose handleClick={close}/>
+                            {calendarMobile === undefined ? <p>{day} {months[month].substring(0, 3)} {year}</p> : <p>{day} {months[month]} {year}</p>}
+                            <ButtonClose handleClick={close} />
                         </div>
                         {children}
                     </div>

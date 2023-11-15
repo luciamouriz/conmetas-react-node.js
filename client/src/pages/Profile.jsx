@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import userPhoto from "../assets/user.svg"
+import userPhoto from "../assets/user-default.svg"
 import facebook from "../assets/facebook.svg"
 import instagram from "../assets/instagram.svg"
 import linkedin from "../assets/linkedin.svg"
@@ -26,6 +26,7 @@ import { Legal } from './login/Legal'
 import { PrivacyPolicy } from './login/PrivacyPolicy'
 import { ModalWarning } from '../components/modals/modal-warning/ModalWarning'
 import { getActivities } from '../data/getActivities'
+import { useUser } from '../components/UserProvider'
 
 
 export const Profile = () => {
@@ -60,7 +61,7 @@ export const Profile = () => {
   const [showPassword, setShowPassword] = useState("password");
   const [showPasswordR, setShowPasswordR] = useState("password");
   const [showPasswordCurrent, setShowPasswordcurrent] = useState("password");
-
+  const { updateUserProfile } = useUser();
 
   const handleShowPassword = () => {
     showPassword === 'password' ? setShowPassword("text") : setShowPassword("password")
@@ -99,7 +100,7 @@ export const Profile = () => {
       }
     })
 
-    /*     selectedFile && handleSave() */
+
 
   }, [])
 
@@ -238,7 +239,8 @@ export const Profile = () => {
           })
 
           //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
-          /* window.scrollTo(0, 0); */
+          window.scrollTo(0, 0);
+          updateUserProfile(selectedImage);
           setConfirmation(true)
           setValidate('');
           setInputPassword('')
@@ -257,6 +259,7 @@ export const Profile = () => {
 
               //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
               window.scrollTo(0, 0);
+              updateUserProfile(selectedImage);
               setConfirmation(true)
               setValidate('');
               setInputPassword('')
@@ -273,6 +276,7 @@ export const Profile = () => {
 
             //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
             window.scrollTo(0, 0);
+            updateUserProfile(selectedImage);
             setConfirmation(true);
             setValidate('');
             setInputPassword('')
@@ -306,7 +310,6 @@ export const Profile = () => {
         </ModalWarning>}
 
       <div className='page-profile'>
-        <PrimaryButton name={"Guardar"} handleClick={handleSave} />
         {validate && <div className='validate'>{validate}</div>}
         {confirmation && <div className='save-success'><img src={success} /> Guardado</div>}
         <h2>Usuario/{inputUser}</h2>
@@ -400,8 +403,10 @@ export const Profile = () => {
           <h2>Eliminar cuenta</h2>
           <button onClick={(e) => setShowModalDeleteUser(true)}>Eliminar cuenta</button>
         </div>
+        <div className='btn-sticky'>
+          <PrimaryButton name={"Guardar"} handleClick={handleSave} />
 
-        <PrimaryButton name={"Guardar"} handleClick={handleSave} />
+        </div>
       </div>
     </main>
   )

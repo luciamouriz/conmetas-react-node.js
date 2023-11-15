@@ -74,42 +74,66 @@
         }
 
         .confirmation-login {
-            border: 1px solid #71D581;
-            padding: 10px;
-            font-size: 1rem;
+            border: 1.5px solid #71D581;
+            padding: 20px;
             text-align: center;
-            border-radius: var(--border-radius-medium);
+            border-radius: var(--border-radius-small);
+            font-weight: 500;
+            color: #585858;
 
             p {
                 line-height: 30px;
+                font-weight: 400;
             }
 
 
             img {
-                width: 10%;
+                width: 50px;
+                margin-bottom: 10px;
             }
         }
 
         .error-login {
             font-weight: 500;
             text-align: center;
-            border: 1px solid red;
-            padding: 10px;
-            color: red;
-            margin: 20px 0;
+            border: 1.5px solid var(--color-error);
+            padding: 20px 0;
             border-radius: var(--border-radius-small);
+            color: var(--color-error);
 
-            .btn-resend-email {
-                font-family: var(--font-montserrat);
-                font-weight: 500;
-                text-align: center;
-                margin-top: 10px;
-                cursor: pointer;
+            .verify-email {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
 
-                &:hover {
-                    color: var(--primary-color)
+                img {
+                    margin-top: 10px;
+                    width: 50px;
+                }
+
+                p {
+                    font-weight: 400;
+                }
+
+                .btn-resend-email {
+                    font-family: var(--font-montserrat);
+                    font-weight: 500;
+                    text-align: center;
+                    margin-top: 10px;
+                    color: var(--primary-color);
+                    margin-bottom: 10px;
+                    text-decoration: underline;
+                    text-transform: uppercase;
+                    cursor: pointer;
+
+
+                    &:hover {
+                        color: var(--secondary-color)
+                    }
                 }
             }
+
         }
 
         //LOGIN
@@ -118,7 +142,7 @@
             flex-direction: column;
             padding: 30px;
             gap: 20px;
-            max-width: 260px;
+            width: 270px;
             box-shadow: var(--shadow);
             background-color: var(--white-color);
             z-index: 200;
@@ -127,7 +151,7 @@
 
             .password-login {
                 position: relative;
-                
+
                 .eye-password {
                     position: absolute;
                     font-size: 1.5rem;
@@ -141,7 +165,7 @@
                 .closed-eye-password {
                     position: absolute;
                     font-size: 1.5rem;
-                    top: 40%;
+                    top: 73%;
                     align-self: flex-end;
                     transform: translate(-50%, -50%);
                     color: var(--color-gray-inputs);
@@ -183,7 +207,7 @@
             flex-direction: column;
             padding: 30px;
             gap: 20px;
-            max-width: 260px;
+            width: 270px;
             box-shadow: var(--shadow);
             background-color: var(--white-color);
             z-index: 200;
@@ -320,7 +344,7 @@
 
         //RECORDAR CONTRASEÑA
         .recover-password-wrapper {
-            max-width: 260px;
+            width: 270px;
             display: flex;
             flex-direction: column;
             padding: 30px;
@@ -345,11 +369,11 @@
     height: 750px;
     background-color: var(--gray-light);
     padding: 30px;
-    z-index: 500;
+    z-index: 700;
     border-radius: var(--border-radius-medium);
     overflow-y: auto;
     box-shadow: var(--shadow);
-    
+
     .btn-close-privacy {
         position: absolute;
         font-size: 2rem;

@@ -21,10 +21,10 @@ export const ComboGoal = ({ id, day, month, year, onChange, value, name, longGoa
             {/* Sacamos solo las metas largas con fecha mayor a meta corta.  */}
             <option value={0}>{name}</option>
             {data.map((data, index) => {
-                const date = validateNewDate(data.date);//Convertimos la fecha en DATE para sacar dia y mes
+                const dayDate = new Date(data.date);
                 return (
-                    day < date.getDate().toString() && month <= date.getMonth() && year <= date.getFullYear() &&
-                    <option key={index} value={data._id}>{data.description}</option>
+                    day < dayDate.getDate().toString() /* && month <= date.getMonth() && year <= date.getFullYear() */ &&
+                    <option key={index} value={data._id}>{data.date} {data.description}</option>
                 )
             })}
 

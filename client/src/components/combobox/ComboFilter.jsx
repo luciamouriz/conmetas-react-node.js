@@ -3,11 +3,11 @@ import arrow from "../../assets/arrow-combo.svg"
 
 
 
-export const ComboFilter = ({ handleChange }) => {
+export const ComboFilter = ({ handleChange, value }) => {
 
 
   return (
-    <select onChange={handleChange} className='combobox calendar-filter' style={{
+    <select onChange={handleChange} value={value} className='combobox calendar-filter' style={{
       WebkitAppearance: 'none',
       MozAppearance: 'none',
       appearance: 'none',

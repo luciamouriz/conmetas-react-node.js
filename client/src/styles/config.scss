@@ -12,7 +12,7 @@
     --gray-light: #EEEEEE;
     --gray-bg-textfield: #F0F0F0;
     --gray-br-textfield: #C8D5E8;
-    --color-error: #a74444;
+    --color-error: #AF5555;
     --color-success: #e5fee1;
     --color-error-hover: #8f3636;
     --white-color: #FFFFFF;
@@ -26,6 +26,7 @@
 
     /*Shadows*/
     --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-reverse: 0 -2px 4px rgba(0, 0, 0, 0.1);
 
     /*Border-radius*/
     --border-radius-medium: 10px;
@@ -48,7 +49,7 @@
     &:hover {
         background-color: var(--primary-color-light);
         color: var(--primary-color);
-        border: 1px solid var(--primary-color);
+        border: 0.5px solid var(--primary-color);
     }
 
 }
@@ -65,7 +66,7 @@
 
     &:hover {
         background-color: var(--white-color);
-        border: 1px solid var(--gray-dark);
+        border: 0.5px solid var(--gray-dark);
         color: var(--gray-dark)
     }
 

@@ -7,8 +7,6 @@ import { getLongGoals } from "../data/getLongGoals";
 import { Input } from "../components/inputs/Input";
 import { getShortGoals } from "../data/getShortGoals";
 import { Link } from "react-router-dom";
-import { Combobox } from "../components/combobox/Combobox";
-import { PrimaryButton } from "../components/buttons/PrimaryButton";
 import { SecondaryButton } from "../components/buttons/SecondaryButton";
 import { TertiaryButton } from "../components/buttons/TertiaryButton";
 
@@ -33,13 +31,12 @@ export const Goals = () => {
 
     //DATOS
     const [dataLongGoal, setDataLongGoal] = useState([]);
-    const [dataShortGoal, setDataShortGoal] = useState([]);
     const dataLongGoals = getLongGoals()
     const dataShortGoals = getShortGoals()
 
     const [inputDate, setInputDate] = useState('');
     const [inputSearch, setInputSearch] = useState('');
-
+    const [sortBy, setSortBy] = useState(false);
 
 
 
@@ -47,7 +44,9 @@ export const Goals = () => {
 
 
         if (inputDate === '' && inputDate === '') {
-            setDataLongGoal(dataLongGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
+            setDataLongGoal(dataLongGoals.sort((a, b) => {
+                return sortBy ? new Date(b.date) - new Date(a.date) : new Date(a.date) - new Date(b.date);
+            }));
         }
 
         if (inputDate !== '') {
@@ -79,7 +78,6 @@ export const Goals = () => {
 
 
     useEffect(() => {
-
 
         filterGoals()
 
@@ -134,7 +132,6 @@ export const Goals = () => {
             return weekDays.includes(parseInt(dayDate.getDate())) == true;
         });
 
-        setDataShortGoal(dataShortGoals.sort((a, b) => new Date(b.date) - new Date(a.date)))
         setPercentageYear(prevState => ({ ...prevState, shortGoal: shortGoalsYears.length }));
         setPercentageMonth(prevState => ({ ...prevState, shortGoal: shortGoalsMonth.length }));
         setPercentageWeek(prevState => ({ ...prevState, shortGoal: shortGoalsWeek.length }))
@@ -143,11 +140,15 @@ export const Goals = () => {
         setPercentageYearTotal(percentage => percentage + shortGoalsYears.length)
         setPercentageWeekTotal(percentage => percentage + shortGoalsWeek.length)
 
-    }, [inputDate, inputSearch, dataLongGoals, dataShortGoals])
+    }, [inputDate, inputSearch, sortBy, dataLongGoals, dataShortGoals])
 
     const handleClear = () => {
         setInputDate('')
         setInputSearch('')
+    }
+
+    const handleSortBy = () => {
+        sortBy === true ? setSortBy(false) : setSortBy(true)
     }
 
     return (
@@ -159,21 +160,21 @@ export const Goals = () => {
                 <Circle strokeDashoffset={strokeDashoffsetWeek} percentage={percentageWeek} text={"SEMANA"} />
             </div>
             <div className='goals-bg-blue'>
-                <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas tus Metas</h3>
-                <div className="filter-flex">
-                    <div className="filter-search">
-                        <div>
-                            <label>Buscar por meta a largo plazo</label>
-                            <Input value={inputSearch} placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
-                        </div>
-                        <div>
-                            <label>Fecha de meta a largo plazo</label>
-                            <Input type={"date"} value={inputDate} onChange={(e) => setInputDate(e.target.value)} />
-                        </div>
-                        <p className="info-goals">Las metas a corto plazo apareceran con sus respectivas metas a largo plazo ya que depende de estas.</p>
+                <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas tus Metas <br /> <p className="info-goals">Las metas a corto plazo apareceran con sus respectivas metas a largo plazo ya que depende de estas.</p></h3>
+                <div className="filter-search">
+                    <div>
+                        <label>Buscar por meta a largo plazo</label>
+                        <Input value={inputSearch} placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
+                    </div>
+                    <div>
+                        <label>Fecha de meta a largo plazo</label>
+                        <Input type={"date"} value={inputDate} onChange={(e) => setInputDate(e.target.value)} />
                     </div>
                     <TertiaryButton name={"Limpiar Campos"} handleClick={handleClear} />
                 </div>
+                <SecondaryButton name={"Ordenar"} handleClick={handleSortBy}>
+                    <p>&#8693;</p>
+                </SecondaryButton>
                 <div className="goals-title">
                     <span>Metas a largo plazo</span>
                     <span className="short-goals">Metas a corto plazo dependientes</span>

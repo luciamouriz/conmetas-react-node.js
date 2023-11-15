@@ -98,7 +98,7 @@ main {
     top: 0%;
     left: 0%;
     bottom: 0%;
-    z-index: 200;
+    z-index: 700;
     background-color: rgba(167, 75, 229, 0.131)
 }
 
@@ -183,10 +183,38 @@ main {
     }
 
     .slick-slider {
-        width: 1518px;
+        width: 93%
     }
 
+
     .container-wrapper {
+        display: grid;
+        grid-template-columns: 15% 85%;
+        grid-template-rows: 2fr;
+        /* grid-template-areas: "header header"
+            "aside main"; */
+
+        .form-login {
+            form {
+
+                .login-wrapper,
+                .register-wrapper,
+                .recover-password-wrapper {
+                    width: 380px;
+
+                    .password-register {
+                        .eye-password {
+                            top: 46% !important;
+                        }
+
+                        .closed-eye-password {
+                            top: 46% !important;
+                        }
+                    }
+                }
+            }
+        }
+
         header {
             padding: 20px 60px;
 
@@ -224,10 +252,54 @@ main {
     }
 
     main {
+        .modal-warning {
+            width: 40%;
+            margin: 20px auto;
+        }
+
+        .page-activities,
+        .goals-bg-blue {
+            .filter-search {
+                display: flex;
+                flex-direction: row;
+                justify-content: start;
+                align-items: flex-end;
+                margin-top: 70px;
+                gap: 60px;
+
+                .btn-tertiary {
+                    width: 200px;
+                }
+
+                input {
+                    margin-top: 10px;
+                    width: 100%;
+                }
+
+            }
+
+            .btn-secondary {
+                width: 150px;
+                margin-top: 50px;
+            }
+
+            .info-goals {
+
+                font-size: 0.9rem;
+                margin-top: 10px;
+                color: var(--gray-dark);
+
+            }
+
+        }
 
         .goals-bg-blue {
             .goals-goals {
                 gap: 10px;
+
+                .title-goals {
+                    display: none;
+                }
 
                 .goals-long-goals,
                 .goals-short-goals {
@@ -248,6 +320,14 @@ main {
 
         .myday-grid-blue,
         .myday-activity {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+
+            .title {
+                width: 82%;
+            }
+
             .myday-days {
                 width: 234px;
                 height: 224px;
@@ -270,16 +350,25 @@ main {
         }
 
         .myday-links {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+
+            .title {
+                width: 82%;
+            }
+
             .img-links {
                 display: flex;
                 gap: 20px;
+                width: 82%;
 
                 img {
                     width: 75px;
                 }
 
                 .no-links {
-                    width: 100%;
+                    width: 100%
                 }
             }
 
@@ -293,34 +382,44 @@ main {
             }
 
             .no-activity {
-                padding: 10rem;
+                padding: 10rem 0;
+                width: 95%;
             }
         }
 
 
         .myday-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
             padding: 30px;
 
             .title {
                 padding: 0;
+                width: 82%;
             }
 
             .panel {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 10px;
+                grid-template-columns: repeat(4, 24%);
                 border: var(--border-box);
-                padding: 40px;
+                align-items: center;
+                justify-content: center;
+                padding: 30px;
+                gap: 20px;
+                width: 92%;
 
                 div {
-                    width: 320px;
-                    height: 440px;
+                    width: 95%;
+                    height: 450px;
 
                     .description {
                         .pin {
+                            right: 5%;
                             width: 38px;
                         }
 
                         .input-description {
+                            width: 97%;
                             height: 37px;
                         }
                     }
@@ -333,6 +432,20 @@ main {
             grid-template-columns: repeat(4, 1fr);
             gap: 80px;
 
+            .btn-sticky {
+                position: relative;
+                bottom: 0;
+                padding: 0;
+                align-self: normal;
+                background-color: var(--white-color);
+                box-shadow: 0;
+                grid-column: 2 /3;
+
+                .btn-primary {
+                    width: 280px;
+                }
+            }
+
             h2 {
                 grid-column: 1;
             }
@@ -342,6 +455,31 @@ main {
                 display: grid;
                 grid-template-columns: repeat(3, minmax(200px, 1fr));
                 margin-top: -30px;
+
+                .profile-02 {
+                    .password-new {
+                        .eye-password {
+                            top: 53% !important;
+                        }
+
+                        .closed-eye-password {
+                            top: 53% !important;
+                        }
+
+                        /* .rules-password {
+                            display: none;
+                        } */
+
+                        .rules-password {
+                            position: absolute;
+                            left: 100%;
+                            width: 100%;
+                            top: 0;
+                            padding: 20px;
+
+                        }
+                    }
+                }
             }
 
             .links {
@@ -373,10 +511,6 @@ main {
                 justify-self: center;
             }
 
-            .btn-primary {
-                grid-column: 2;
-                justify-self: end;
-            }
 
             .phrase-motivation {
                 grid-column: 1;
@@ -388,7 +522,8 @@ main {
                 font-size: 1.5rem;
             }
 
-            .calendar-filter {
+            .combobox.calendar-filter {
+                width: 20% !important;
                 margin-left: 9rem;
             }
 
@@ -398,18 +533,15 @@ main {
                 left: 93%;
 
                 a {
-                    font-size: 2.5rem;
+                    font-size: 3.5rem;
                 }
             }
 
-            .modal-mini-calendar {
-                top: 24%;
-                left: 20%;
-            }
+
 
             //Ventana añadir y editar
             .modal-wrapper {
-                width: 800px;
+                width: 605px;
                 height: 700px;
 
                 .icon-add,
@@ -469,13 +601,7 @@ main {
         }
     }
 
-    .container-wrapper {
-        display: grid;
-        grid-template-columns: 15% 1fr;
-        grid-template-rows: 2fr;
-        /* grid-template-areas: "header header"
-            "aside main"; */
-    }
+
 
     .percentages-goals {
         .circle {
@@ -490,52 +616,34 @@ main {
         }
     }
 
-    .goals-bg-blue,
     .page-activities {
-        .filter-flex {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            margin-top: 70px;
-            gap: 60px;
-
-            input,
-            select {
-                margin-top: 10px;
-
-            }
-
-            .filter-search,
-            .filter-goals {
-                display: flex;
-                flex-direction: column;
-                align-self: flex-end;
-                gap: 30px;
-
+        .all-activities {
+            .card-activity {
+                width: 20%;
             }
         }
     }
 
-    .container-wrapper {
-        .form-login {
-            form {
 
-                .login-wrapper,
-                .register-wrapper,
-                .recover-password-wrapper {
-                    max-width: 380px;
-                }
-            }
-        }
-    }
+
 
     .modal-wrapper .form-goals {
+        .box-activity {
+            .btn-remove-activity {
+                width: 0;
+                cursor: pointer;
+            }
+
+
+        }
+
         .tab-content {
             width: 530px;
             gap: 30px;
 
             button {
                 padding: 20px;
+                font-size: 1rem;
             }
         }
     }

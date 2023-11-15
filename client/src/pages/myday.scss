@@ -37,79 +37,6 @@
     }
 }
 
-
-
-.myday-panel {
-
-    h3 {
-        padding: 20px;
-
-        p {
-            font-size: 0.8rem;
-            margin-top: 10px;
-            color: var(--gray-dark);
-        }
-    }
-
-}
-
-.myday-links {
-    padding: 20px;
-
-    .img-links {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-
-        img {
-            width: 4rem;
-        }
-
-        .no-links {
-            grid-column: 1 / 5;
-            width: 90%;
-            border: 1px solid var(--gray-dark);
-            padding: 50px;
-            text-align: center;
-            border-radius: var(--border-radius-medium);
-            color: var(--gray-dark);
-
-            a {
-
-                font-weight: 500;
-                color: var(--primary-color)
-            }
-        }
-    }
-}
-
-
-
-.myday-activity {
-    padding: 20px;
-    margin-top: 22px;
-
-    .no-activity {
-        border: 1px solid var(--gray-dark);
-        padding: 4rem;
-        text-align: center;
-        border-radius: var(--border-radius-medium);
-        color: var(--gray-dark)
-    }
-
-    .slick-track {
-        width: 14132px !important;
-    }
-
-    .slick-slide {
-        margin-right: 22px;
-        justify-content: flex-start;
-        display: flex;
-        width: 2% !important;
-    }
-
-}
-
 .myday-grid-blue {
     padding: 10px 20px;
     padding-bottom: 30px;
@@ -148,7 +75,7 @@
         border: 0;
 
         .num-day {
-            font-size: 2rem;
+            font-size: 1.6rem;
         }
 
         .card-goals-week {
@@ -170,6 +97,73 @@
                 &:hover {
                     border: 3px transparent solid;
                 }
+            }
+        }
+    }
+
+}
+
+.myday-activity {
+    padding: 20px;
+    margin-top: 22px;
+
+    .no-activity {
+        border: 1px solid var(--gray-dark);
+        padding: 4rem;
+        text-align: center;
+        border-radius: var(--border-radius-medium);
+        color: var(--gray-dark)
+    }
+
+    .slick-track {
+        width: 14132px !important;
+    }
+
+    .slick-slide {
+        margin-right: 22px;
+        justify-content: flex-start;
+        display: flex;
+        width: 2% !important;
+    }
+
+}
+
+.myday-panel {
+
+    h3 {
+        p {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: var(--gray-dark);
+        }
+    }
+
+}
+
+.myday-links {
+    padding: 30px;
+
+    .img-links {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+
+        img {
+            width: 4rem;
+        }
+
+        .no-links {
+            grid-column: 1 / 5;
+            width: 90%;
+            border: 1px solid var(--gray-dark);
+            padding: 50px;
+            text-align: center;
+            border-radius: var(--border-radius-medium);
+            color: var(--gray-dark);
+
+            a {
+                font-weight: 500;
+                color: var(--primary-color)
             }
         }
     }

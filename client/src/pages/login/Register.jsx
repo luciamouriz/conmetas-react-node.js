@@ -107,7 +107,7 @@ export const Register = () => {
                 {successRegister &&
                     <div className='success-register'>
                         <img src={success} />
-                        <p>Para completar el registro tiene que verificar el email que le hemos enviado a su correo.</p>
+                        <p>Confirme el email que le hemos enviado a su correo para completar el registro.</p>
                     </div>}
                 <div className='user-register'>
                     <label>Usuario <span>*</span></label>

@@ -6,31 +6,29 @@
     gap: 30px;
 }
 
-.filter-flex {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-top: 60px;
-    gap: 30px;
-
-    .info-goals {
-        color: var(--gray-dark);
-        font-size: 0.8rem;
-
-    }
-
-    input,
-    select {
-        margin-top: 5px;
-        max-width: 94%;
-    }
-
-    .filter-search,
-    .filter-goals {
+.page-activities,
+.goals-bg-blue {
+    .filter-search {
         display: flex;
         flex-direction: column;
+        margin-top: 70px;
         gap: 30px;
 
+        input {
+            margin-top: 10px;
+            width: 98%;
+        }
+
+    }
+
+    .btn-secondary {
+        margin-top: 20px;
+    }
+
+    .info-goals {
+        font-size: 0.9rem;
+        margin-top: 10px;
+        color: var(--gray-dark);
     }
 }
 

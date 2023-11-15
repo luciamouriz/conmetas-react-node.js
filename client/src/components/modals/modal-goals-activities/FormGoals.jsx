@@ -24,7 +24,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
     const [selectCombo, setSelectCombo] = useState('');
     const [validation, setValidation] = useState('');
     const [validationActivity, setValidationActivity] = useState('');
-
     const { day, month, year } = useContext(MyContext);
     const [dataActivity, setDataActivity] = useState([]);
     const [openActivities, setOpenActivities] = useState([]);
@@ -96,14 +95,11 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 if (activity) {
                     if (activity.id) {
                         if (activity.title === '' || activity.title === undefined) {
-                            setValidationActivity("* Titulo es obligatorio");
+                            setValidationActivity("* Titulo de la actividad es obligatorio");
                             return true; // Salimos de la iteración interna
                         }
                     }
-                } else {
-                    setValidationActivity("* Titulo es obligatorio");
-                    return true;
-                }
+                } 
 
                 return false;
             });
@@ -137,20 +133,17 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                 if (activity) {
                     if (activity.id) { //Cuando editamos 
                         if (activity.title === '' || activity.title === undefined) {
-                            setValidationActivity("* Titulo es obligatorio");
+                            setValidationActivity("* Titulo de la actividad es obligatorio");
                             return true; // Salimos de la iteración interna
                         }
                     }
-                } else {//Cuando creamos
-                    setValidationActivity("* Titulo es obligatorio");
-                    return true;
-                }
+                } 
 
                 return false;
             });
 
             if (inputDesc === "") {
-                setValidation("* Descripción vacia");
+                setValidation("* Descripción de la meta vacia");
                 return false;
             }
 
@@ -321,7 +314,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                             <span> a </span>
                             <InputTime id={'hours2'} onChange={(e) => setInputHour2(e.target.value)} value={inputHour2} hour={{ hour1: inputHour1, hour2: inputHour2 }} />
                         </div>
-                        <div className="validation">{validation}</div>
+                       
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
@@ -340,6 +333,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className={`btn-add-activity`} onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
+                    <div className="validation">{validation}</div>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(false)} name={"Editar Meta"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(false)} name={"Crear Meta"} />}
                 </React.Fragment>
@@ -350,7 +344,6 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                         <h4>Objetivo Final</h4>
                         <label htmlFor='description2'>Descripción <span>*</span></label>
                         <Input id={'description2'} maxlength={40} onChange={(e) => setInputDesc(e.target.value)} value={inputDesc} />
-                        <div className="validation">{validation}</div>
                     </div>
                     <ActivityContext.Provider value={{ handleAddActivitiesData }}>
                         {openActivities.map((isOpen, index) => isOpen && (
@@ -369,6 +362,7 @@ export const FormGoals = ({ idGoal, edit, closeAccept }) => {
                     <div className="validation">{validationActivity}</div>
                     {/* Al añadir una actividad openActivities tendra el valor de true, entonces aparecera el FormActivities para meter los datos */}
                     <button className="btn-add-activity" onClick={handleAddActivities}><p><span>+</span> Añadir una actividad</p></button>
+                    <div className="validation">{validation}</div>
                     {edit ? <PrimaryButton handleClick={() => handleEditGoal(true)} name={"Editar Meta"} /> :
                         <PrimaryButton handleClick={() => handleAddGoal(true)} name={"Crear Meta"} />}
                 </React.Fragment>}

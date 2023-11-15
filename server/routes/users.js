@@ -7,8 +7,10 @@ const router = express.Router();
 const userSchema = require("../models/user-model")
 const authMiddleware = require('../authMiddleware');
 
-const emailFrom = "administracion@conmetas.es"
+const emailFrom = '"conmetas" <administracion@conmetas.es>'
 const URL = "https://conmetas.es";
+/* const URL = "http://localhost:5000";  */
+
 
 /* const emailFrom = "luciamouriz91@gmail.com"
 const URL = "http://localhost:5000"; */
@@ -67,8 +69,8 @@ module.exports = function (io) {
             const token = jwt.sign({ user: user }, '150491191195', { expiresIn: expInSeconds });
             res.cookie('myToken', token, {
                 httpOnly: true,
-               /*  domain: "localhost",
-                path: '/', // Reemplaza con la ruta deseada */
+                /*  domain: "localhost",
+                 path: '/', // Reemplaza con la ruta deseada */
             });
 
 
@@ -121,7 +123,7 @@ module.exports = function (io) {
             await newUser.save();
 
             // Genera el token de confirmación
-            const token = jwt.sign({ email: email }, 'secret', { expiresIn: '24h' });
+            const token = jwt.sign({ email: email }, '150491191195', { expiresIn: '24h' });
             const htmlContent = `
             <html>
 
@@ -286,10 +288,10 @@ module.exports = function (io) {
 
             if (emailData) {
                 // Genera un nuevo token de confirmación
-                token = jwt.sign({ email: email }, 'secret', { expiresIn: '24h' });
+                token = jwt.sign({ email: email }, '150491191195', { expiresIn: '24h' });
             } else {
                 // Genera un nuevo token de confirmación
-                token = jwt.sign({ email: userData.email }, 'secret', { expiresIn: '24h' });
+                token = jwt.sign({ email: userData.email }, '150491191195', { expiresIn: '24h' });
 
             }
 
@@ -419,7 +421,7 @@ module.exports = function (io) {
                 }
             });
 
-            res.status(200).json({ message: 'Correo de confirmación reenviado con éxito. Mira en la bandeja de entrada.' });
+            res.status(200).json({ message: 'Correo de confirmación reenviado con éxito.' });
         } catch (error) {
             console.log('Error al reenviar el correo de confirmación:', error);
             res.status(500).send('Error al reenviar el correo de confirmación.');
@@ -427,10 +429,10 @@ module.exports = function (io) {
     });
 
 
-    router.get('/verify-email/:token', (req, res) => {
+    router.get('/verify-email/:token',  (req, res) => {
         const token = req.params.token;
 
-        jwt.verify(token, 'secret', async (err, decoded) => {
+        jwt.verify(token, '150491191195', async (err, decoded) => {
             if (err) {
                 console.log('Error al verificar el token de confirmación: ' + err);
                 res.status(403).send('Token de confirmación no válido.');
@@ -597,10 +599,10 @@ module.exports = function (io) {
     });
 
 
-    router.get('/verify-email/:token', (req, res) => {
+    router.get('/verify-email/:token', authMiddleware, (req, res) => {
         const token = req.params.token;
 
-        jwt.verify(token, 'secret', async (err, decoded) => {
+        jwt.verify(token, '150491191195', async (err, decoded) => {
             if (err) {
                 console.log('Error al verificar el token de confirmación: ' + err);
                 res.status(403).send('Token de confirmación no válido.');
@@ -704,7 +706,7 @@ module.exports = function (io) {
             .catch((error) => res.json({ message: error }));
     });
 
-    
+
     /* router.get('/users/:email', (req, res) => {
             const { email } = req.params;
             userSchema

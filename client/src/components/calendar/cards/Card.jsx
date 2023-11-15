@@ -1,6 +1,6 @@
 
 export const Card = ({ day, classname, children }) => {
-
+    
     return (
 
         <div className={`card-day ${classname}`}>

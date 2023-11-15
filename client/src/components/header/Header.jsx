@@ -1,6 +1,6 @@
 
 import logo from "../../assets/logo.svg"
-import userPhoto from "../../assets/user.svg"
+import userPhoto from "../../assets/user-default.svg"
 import { pathUsers, urlDownload } from "../../generic"
 import { useEffect, useState } from "react"
 import { ButtonConfig } from "../buttons/profile/ButtonConfig"
@@ -8,6 +8,7 @@ import { ButtonSignOff } from "../buttons/profile/ButtonSignOff"
 import { getApi } from "../../data/getApi"
 import { Aside } from "../aside/Aside"
 import { Link } from "react-router-dom"
+import { useUser } from "../UserProvider"
 
 export const Header = ({ isDesktop }) => {
 
@@ -15,7 +16,7 @@ export const Header = ({ isDesktop }) => {
     const [showButtons, setShowButtons] = useState(false);
     const [showAside, setShowAside] = useState(isDesktop)
     const [image, setImage] = useState('');
-
+    const { userProfile } = useUser();
 
     const handleClickColor = () => {
         const mainElement = document.querySelector('main');
@@ -46,6 +47,10 @@ export const Header = ({ isDesktop }) => {
     const handleCloseAside = () => {
         setShowAside(false);
     }
+    const handleCloseButtons = () => {
+        setShowButtons(false);
+    }
+
 
     return (
         <>
@@ -58,12 +63,12 @@ export const Header = ({ isDesktop }) => {
                 <Link to={'/myday'}><img className="header-logo" src={logo} /></Link>
                 <div className="header-buttons">
                     <button onClick={handleClick} className="header-img-user">
-                        <img src={image} />
+                        <img src={userProfile.length > 0 ? userProfile : image} />
                         <p>@{localStorage.getItem('user_name')}</p>
                     </button>
                     {showButtons && <div className="header-buttons-profile" onMouseLeave={() => setShowButtons(false)} >
-                        <ButtonConfig />
-                        <ButtonSignOff />
+                        <ButtonConfig close={handleCloseButtons} />
+                        <ButtonSignOff close={handleCloseButtons} />
                     </div>}
                 </div>
             </header>

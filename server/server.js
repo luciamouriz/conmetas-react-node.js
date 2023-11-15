@@ -10,7 +10,7 @@ const http = require('http').createServer(app);
 const io = require('socket.io')(http, {
   cors: {
     origin: "http://localhost:5173",
-   /*  origin: "https://conmetas.es/", */
+    /* origin: "https://conmetas.es/", */
     methods: ["GET", "POST", "DELETE", "PATCH"]
   }
 });
@@ -25,7 +25,7 @@ const routeGridfs = require("./routes/gridfs")(io)
 const port = process.env.PORT || 5000;
 
 const corsOptions = {
-/*   origin: "https://conmetas.es/", */
+ /*  origin: "https://conmetas.es/", */
    origin: 'http://localhost:5173', 
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   credentials: true, // Permite el intercambio de cookies

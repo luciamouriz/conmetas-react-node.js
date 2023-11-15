@@ -4,7 +4,7 @@ import { Card } from './Card';
 import { CardList } from './CardList';
 
 export const CardDay = ({ day, month, year, classname, data, calendarMobile }) => {
-
+    
     return (
 
         <>
@@ -15,7 +15,7 @@ export const CardDay = ({ day, month, year, classname, data, calendarMobile }) =
 
                 :
                 <Card day={day} classname={classname}>
-                    {classname === "disabled" ? <ButtonAddDisabled /> : <ButtonAdd day={day} month={month} year={year} />}
+                    {classname === "disabled" ? <ButtonAddDisabled /> : <ButtonAdd day={day} month={month} year={year} calendarMobile={calendarMobile}/>}
 
                     {/* Metodo que cargara todas las metas a corto y largo plazo, le pasaremos el dia, mes y año, los datos de metas 
             cortas y largas , si es el mini calendario o no y si esta en pantalla PC o movil */}

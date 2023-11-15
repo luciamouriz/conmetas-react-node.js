@@ -32,7 +32,7 @@ export const MyDay = ({ isDesktop }) => {
 
 
   useEffect(() => {
-    
+
     getApi(localStorage.getItem("user_id"), pathUserLinks).then((response) => {
       setImageLinks(response.data[0]);
     })
