@@ -38,7 +38,7 @@ export const CardList = (day, month, year, data, miniCalendar, calendarMobile) =
                         calendarMobile ? <a href={`#${day}`} className="mobile-dot" style={{ backgroundColor: styleGoals(goal2) }}></a> : year + "-" + numMonth + "-" + numDay === goal2.date ?
                         <>
                             {!miniCalendar ?
-                                <div className='long-goals' style={{ backgroundColor: styleGoals(goal2) }}>
+                                <div id={day} className='long-goals' style={{ backgroundColor: styleGoals(goal2) }}>
                                     <div className='goal-description'>
                                         <div className="description"><span>Meta Final - </span>{goal2.description}</div>
                                         <div className='btn-edit-delete-goal'>
@@ -77,7 +77,7 @@ export const CardList = (day, month, year, data, miniCalendar, calendarMobile) =
                                     year + "-" + numMonth + "-" + numDay === goal1.date && goal2._id === goal1.ref_long_goals &&
                                     <>
                                         {!miniCalendar ?
-                                            <div className="short-goals" style={{ backgroundColor: styleGoals(goal2) }}>
+                                            <div id={day} className="short-goals" style={{ backgroundColor: styleGoals(goal2) }}>
                                                 {goal1.start_time != "" && goal1.end_time != "" ?
                                                     `${goal1.start_time} a ${goal1.end_time}` : goal1.start_time}
                                                 <div className='goal-description'>

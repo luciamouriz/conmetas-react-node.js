@@ -2,34 +2,26 @@ import { Input } from '../../components/inputs/Input'
 import { PrimaryButton } from '../../components/buttons/PrimaryButton'
 import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link, useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { FormLogin } from './FormLogin'
 import { pathLogin, pathResendConfirmationEmail } from '../../generic'
 import { addApi } from '../../data/addApi'
-import { Footer } from '../../components/footer/Footer'
+import eye from "../../assets/eye.svg"
 
 export const Login = () => {
-
-
 
     const [inputUser, setInputUser] = useState('');
     const [inputPassword, setInputPassword] = useState('');
     const [validate, setValidate] = useState('');
     const [confirmation, setConfirmation] = useState('');
+    const [showPassword, setShowPassword] = useState("password");
     const navigate = useNavigate();
 
-    
-    /* const handlePassword = () => {
-        setInputPassword(value);
-        value == '' && setValidation('')
+
+
+    const handleShowPassword = () => {
+        showPassword === 'password' ? setShowPassword("text") : setShowPassword("password")
     }
-
-    const handleUser = () => {
-        setInputUser(value);
-        value == '' && setValidation('')
-    } */
-
-
 
     const handleAcceptClick = (e) => {
         e.preventDefault()
@@ -50,8 +42,8 @@ export const Login = () => {
                 localStorage.setItem('user_name', userUser);
                 navigate("/myday");
             }
-            
-        
+
+
 
 
         }).catch(error => {
@@ -65,10 +57,7 @@ export const Login = () => {
 
             setValidate(error.response.data.resendLink === true ? validationMessage : error.response.data.message);
 
-
-
         });
-
 
     }
 
@@ -85,17 +74,19 @@ export const Login = () => {
         });
     }
 
+
     return (
         <FormLogin>
             <div className='login-wrapper'>
                 {confirmation && <div className={'confirmation-login'}>{confirmation}</div>}
                 <div className='email-login'>
-                    <label>Email/Usuario</label>
+                    <label>Email / Usuario</label>
                     <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />
                 </div>
                 <div className='password-login'>
                     <label>Contraseña</label>
-                    <Input type={"password"} onChange={(e) => setInputPassword(e.target.value)} />
+                    <Input type={showPassword} onChange={(e) => setInputPassword(e.target.value)} />
+                    <div className={showPassword === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPassword}><img src={eye} alt="Ver contraseña" /></div>
                 </div>
                 {validate && <div className={'error-login'}>{validate}</div>}
                 <div className='btn-login'>
@@ -106,7 +97,6 @@ export const Login = () => {
                 </div>
                 <p className='recover-password'>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
             </div>
-
         </FormLogin>
     )
 }

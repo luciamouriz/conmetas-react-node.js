@@ -80,20 +80,71 @@
         }
 
         .profile-01 {
-            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 25px;
 
-
+            input {
+                margin-top: 10px;
+            }
         }
 
         .profile-02 {
-            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 25px;
 
+            .password-new {
+                .eye-password {
+                    top: 30% !important;
+                }
+
+                .closed-eye-password {
+                    top: 30% !important;
+                }
+            }
+
+            .password-current,
+            .password-new,
+            .password-repeat {
+                position: relative;
+
+                input {
+                    margin-top: 10px;
+                }
+
+                .eye-password {
+                    position: absolute;
+                    font-size: 1.5rem;
+                    top: 52%;
+                    left: 90%;
+                    color: var(--color-gray-inputs);
+                }
+
+                .closed-eye-password {
+                    position: absolute;
+                    font-size: 1.5rem;
+                    top: 52%;
+                    left: 90%;
+                    color: var(--color-gray-inputs);
+                }
+
+                .closed-eye-password::before {
+                    content: "__";
+                    position: absolute;
+                    top: -23%;
+                    right: 25%;
+                    transform: rotate(-45deg);
+                    z-index: 90;
+                }
+
+                .rules-password {
+                    font-size: 0.8rem;
+                    color: var(--color-gray-inputs);
+                    font-weight: 500;
+                    margin-top: 10px;
+                }
+            }
         }
 
     }

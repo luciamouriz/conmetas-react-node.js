@@ -16,7 +16,7 @@ body {
     padding: 0;
     font-family: var(--font-montserrat);
     font-size: 1rem; //Hace referencia a los 13px de html
-
+    box-sizing: border-box;
 }
 
 p {
@@ -102,6 +102,8 @@ main {
     background-color: rgba(167, 75, 229, 0.131)
 }
 
+
+
 /* Estilos para dispositivos móviles pequeños en modo apaisado (Landscape) */
 @media screen and (min-width: 576px) and (max-width: 767px) {}
 
@@ -113,7 +115,9 @@ main {
 
         .long-arrow {
             transform: rotate(90deg);
-            width: 70px !important;
+            width: 100px !important;
+            height: 5px !important;
+            margin: 40px auto;
         }
     }
 
@@ -198,23 +202,28 @@ main {
         }
     }
 
+
+    .btn-primary {
+        @include conf.btn-primary-hover;
+    }
+
+    .btn-secondary {
+        @include conf.btn-secondary-hover;
+    }
+
+    .btn-tertiary {
+        @include conf.btn-primary-hover;
+    }
+
+    .btn-close {
+        @include conf.btn-primary-hover;
+    }
+
+    .btn-add-activity {
+        @include conf.btn-secondary-hover;
+    }
+
     main {
-
-        .btn-primary {
-            @include conf.btn-primary-hover;
-        }
-
-        .btn-secondary {
-            @include conf.btn-secondary-hover;
-        }
-
-        .btn-tertiary {
-            @include conf.btn-primary-hover;
-        }
-
-        .btn-close {
-            @include conf.btn-primary-hover;
-        }
 
         .goals-bg-blue {
             .goals-goals {
@@ -514,8 +523,7 @@ main {
                 .login-wrapper,
                 .register-wrapper,
                 .recover-password-wrapper {
-                    max-width: 400px;
-                    width: 400px;
+                    max-width: 380px;
                 }
             }
         }

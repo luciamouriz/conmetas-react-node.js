@@ -36,9 +36,9 @@ module.exports = function (io) {
 
     router.patch('/user-links/:id', authMiddleware, (req, res) => {
         const { id } = req.params;
-        const { facebook, instagram, lindedin, twitter, pinterest, youtube, github, codepen, notion } = userLinksSchema(req.body);
+        const { facebook, instagram, linkedin, twitter, pinterest, youtube, github, codepen, notion } = userLinksSchema(req.body);
         userLinksSchema
-            .findByIdAndUpdate(id, { facebook, instagram, lindedin, twitter, pinterest, youtube, github, codepen, notion })
+            .findByIdAndUpdate(id, { facebook, instagram, linkedin, twitter, pinterest, youtube, github, codepen, notion })
             .then((data) => {
                 /*  io.emit('longGoalPatch', { id: id, data: { user, name, surname } }); */
                 console.log("Enlaces de usuario id " + id + " ha sido actualizada.");

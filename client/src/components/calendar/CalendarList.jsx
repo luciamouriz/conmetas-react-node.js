@@ -14,7 +14,7 @@ export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
     const dataShortGoals = getShortGoals();
     const dataActivities = getActivities();
     const [valueFilter, setValueFilter] = useState(0)
-    const [showDiv, setShowDiv] = useState(false);
+    const [showArrow, setShowArrow] = useState(false);
     let days = [];
     
 
@@ -22,10 +22,10 @@ export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
 
         const handleScroll = () => {
             // Verifica si el scroll está más abajo de cierta posición (por ejemplo, 300px desde la parte superior)
-            if (window.scrollY > 2000) {
-                setShowDiv(true);
+            if (window.scrollY > 1500) {
+                setShowArrow(true);
             } else {
-                setShowDiv(false);
+                setShowArrow(false);
             }
         };
 
@@ -164,7 +164,7 @@ export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
                 }
                 )}
             </div>
-            {showDiv && <div className="calendar-arrow">
+            {showArrow && <div className="calendar-arrow">
                 <a href="#up">&#x2b9d;</a>
             </div>}
         </React.Fragment>

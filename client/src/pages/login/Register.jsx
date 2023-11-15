@@ -11,7 +11,6 @@ import success from "../../assets/success.svg"
 import eye from "../../assets/eye.svg"
 import { PrivacyPolicy } from './PrivacyPolicy'
 import { Legal } from './Legal'
-import { Footer } from '../../components/footer/Footer'
 
 
 export const Register = () => {

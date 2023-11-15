@@ -8,7 +8,7 @@ const userSchema = require("../models/user-model")
 const authMiddleware = require('../authMiddleware');
 
 const emailFrom = "administracion@conmetas.es"
-const URL = "http://www.conmetas.es";
+const URL = "https://conmetas.es";
 
 /* const emailFrom = "luciamouriz91@gmail.com"
 const URL = "http://localhost:5000"; */
@@ -91,10 +91,10 @@ module.exports = function (io) {
             const existingUser = await userSchema.findOne({ user });
             const existingEmail = await userSchema.findOne({ email });
 
-            if (existingUser) {
+            if (existingUser) { //El usuario ya existe
                 return res.status(400).json({ message: "errUser" });
             }
-            if (existingEmail) {
+            if (existingEmail) { //El email ya existe
                 return res.status(400).json({ message: "errEmail" });
             }
 

@@ -10,6 +10,7 @@ import twitter from "../assets/twitter.svg"
 import notion from "../assets/notion.svg"
 import pinterest from "../assets/pinterest.svg"
 import success from "../assets/success.svg"
+import eye from "../assets/eye.svg"
 import { Input } from '../components/inputs/Input'
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { getApi } from '../data/getApi';
@@ -25,6 +26,7 @@ import { Legal } from './login/Legal'
 import { PrivacyPolicy } from './login/PrivacyPolicy'
 import { ModalWarning } from '../components/modals/modal-warning/ModalWarning'
 import { getActivities } from '../data/getActivities'
+
 
 export const Profile = () => {
 
@@ -55,8 +57,20 @@ export const Profile = () => {
   const [showModalLegal, setShowModalLegal] = useState(false);
   const [showModalPrivacy, setShowModalPrivacy] = useState(false);
   const dataActivities = getActivities()
+  const [showPassword, setShowPassword] = useState("password");
+  const [showPasswordR, setShowPasswordR] = useState("password");
+  const [showPasswordCurrent, setShowPasswordcurrent] = useState("password");
 
 
+  const handleShowPassword = () => {
+    showPassword === 'password' ? setShowPassword("text") : setShowPassword("password")
+  }
+  const handleShowPasswordR = () => {
+    showPasswordR === 'password' ? setShowPasswordR("text") : setShowPasswordR("password")
+  }
+  const handleShowPasswordCurrent = () => {
+    showPasswordCurrent === 'password' ? setShowPasswordcurrent("text") : setShowPasswordcurrent("password")
+  }
   useEffect(() => {
 
     //Obtenemos datos del usuario
@@ -84,6 +98,9 @@ export const Profile = () => {
         setInputCodePen(response.data[0].codepen)
       }
     })
+
+    /*     selectedFile && handleSave() */
+
   }, [])
 
   const handleShowModalLegal = () => {
@@ -145,7 +162,7 @@ export const Profile = () => {
 
 
 
-  const handleDeleteUser = async() => {
+  const handleDeleteUser = async () => {
 
     getApi(localStorage.getItem('user_id'), pathUsers).then((response) => {
       axios.get(pathUpload).then((res) => {
@@ -185,7 +202,7 @@ export const Profile = () => {
       const formData = new FormData();
       formData.append('file', selectedFile);
 
-      const dataLinks = {
+      let dataLinks = {
         facebook: inputFacebook,
         instagram: inputInstagram,
         linkedin: inputLinkedin,
@@ -194,8 +211,7 @@ export const Profile = () => {
         youtube: inputYoutube,
         github: inputGithub,
         codepen: inputCodePen,
-        notion: inputNotion,
-        ref_user: localStorage.getItem("user_id")
+        notion: inputNotion
       }
 
       const dataUser = {
@@ -210,10 +226,11 @@ export const Profile = () => {
        * Obtenemos los campos del usuario, si ref_links es vacio entonces se añadiran los campos correspondientes
        * sino solo se actualizara
       */
-      getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
+      getApi(localStorage.getItem('user_id'), pathUsers).then((resUser) => {
         const areAnyValuesEmpty = Object.values(dataLinks).some(value => value !== '');
 
-        if (res.data.ref_links === '' && areAnyValuesEmpty) {
+        if (resUser.data.ref_links === '' && areAnyValuesEmpty) {
+          dataLinks.ref_user = localStorage.getItem("user_id")
           addApi(dataLinks, pathUserLinks).then((reslinks) => {
             updateApi({ ref_links: reslinks.data._id }, pathUsers, localStorage.getItem('user_id'))
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id'))
@@ -221,61 +238,50 @@ export const Profile = () => {
           })
 
           //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
-          window.scrollTo(0, 0);
+          /* window.scrollTo(0, 0); */
           setConfirmation(true)
           setValidate('');
           setInputPassword('')
           setInputRepeatPassword('')
           setInputCurrentPassword('')
+        }
 
-        } else {
-          //Si hemos cargado una imagen nueva
-          if (selectedFile || refImg === '') {
-            refImg !== '' && deleteApi("file/upload", refImg) //Borramos la que teniamos 
-            axios.post('file/upload', formData).then((response) => { //y generamos otra nueva en uploads.files
-              dataUser.ref_img = response.data.id //Añadimos el nuevo id de la imagen
-              updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
-                inputPassword && updateApi({ password: inputPassword }, pathUsers, localStorage.getItem('user_id'))
-                const dataLinks = {
-                  facebook: inputFacebook,
-                  instagram: inputInstagram,
-                  linkedin: inputLinkedin,
-                  twitter: inputTwitter,
-                  pinterest: inputPinterest,
-                  youtube: inputYoutube,
-                  github: inputGithub,
-                  codepen: inputCodePen,
-                  notion: inputNotion
-                }
-
-                updateApi(dataLinks, pathUserLinks, res.data.ref_links)
-
-                //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
-                window.scrollTo(0, 0);
-                setConfirmation(true)
-                setValidate('');
-                setInputPassword('')
-                setInputRepeatPassword('')
-                setInputCurrentPassword('')
-              })
-            })
-
-          } else {
-
+        //Si hemos cargado una imagen nueva
+        if (selectedFile || refImg === '') {
+          refImg !== '' && deleteApi("file/upload", refImg) //Borramos la que teniamos 
+          axios.post('file/upload', formData).then((response) => { //y generamos otra nueva en uploads.files
+            dataUser.ref_img = response.data.id //Añadimos el nuevo id de la imagen
             updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
               inputPassword && updateApi({ password: inputPassword }, pathUsers, localStorage.getItem('user_id'))
               updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+
               //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
               window.scrollTo(0, 0);
-              setConfirmation(true);
+              setConfirmation(true)
               setValidate('');
               setInputPassword('')
               setInputRepeatPassword('')
               setInputCurrentPassword('')
             })
+          })
 
-          }
+        } else {
+
+          updateApi(dataUser, pathUsers, localStorage.getItem('user_id')).then((res) => {
+            inputPassword && updateApi({ password: inputPassword }, pathUsers, localStorage.getItem('user_id'))
+            updateApi(dataLinks, pathUserLinks, res.data.ref_links)
+
+            //Restauramos scroll, nos aparecera un mensaje de guardado y se borrara el error si teniamos uno en pantalla
+            window.scrollTo(0, 0);
+            setConfirmation(true);
+            setValidate('');
+            setInputPassword('')
+            setInputRepeatPassword('')
+            setInputCurrentPassword('')
+          })
+
         }
+
       })
 
     } else {
@@ -300,6 +306,7 @@ export const Profile = () => {
         </ModalWarning>}
 
       <div className='page-profile'>
+        <PrimaryButton name={"Guardar"} handleClick={handleSave} />
         {validate && <div className='validate'>{validate}</div>}
         {confirmation && <div className='save-success'><img src={success} /> Guardado</div>}
         <h2>Usuario/{inputUser}</h2>
@@ -308,26 +315,42 @@ export const Profile = () => {
             {selectedImage && (<img src={selectedImage} alt="Selected" />)}
             <PrimaryButton name={"Subir"} handleClick={handleUp} />
             <input ref={inputRef} accept=".jpg,.jpeg,.png" type="file" onChange={(event) => {
-              setSelectedFile(event.target.files[0])
               setSelectedImage(URL.createObjectURL(event.target.files[0]));
+              setSelectedFile(event.target.files[0])
             }} />
             {/*  <p>Tamaño de la imagen 100x100. jpg,png</p> */}
           </div>
           <div className='profile-01'>
-            <label>Nombre</label>
-            <Input value={inputName} onChange={(e) => setInputName(e.target.value)} />
-            <label>Apellidos</label>
-            <Input value={inputSurname} onChange={(e) => setInputSurname(e.target.value)} />
-            <label>Email</label>
-            <Input type={"email"} value={inputEmail} onChange={(e) => setInputEmail(e.target.value)} />
+            <div>
+              <label>Nombre</label>
+              <Input value={inputName} onChange={(e) => setInputName(e.target.value)} />
+            </div>
+            <div>
+              <label>Apellidos</label>
+              <Input value={inputSurname} onChange={(e) => setInputSurname(e.target.value)} />
+            </div>
+            <div>
+              <label>Email</label>
+              <Input type={"email"} value={inputEmail} onChange={(e) => setInputEmail(e.target.value)} />
+            </div>
           </div>
           <div className='profile-02'>
-            <label>Contraseña Actual</label>
-            <Input type={"password"} value={inputCurrentPassword} onChange={(e) => setInputCurrentPassword(e.target.value)} />
-            <label>Nueva Contraseña</label>
-            <Input type={"password"} value={inputPassword} onChange={(e) => setInputPassword(e.target.value)} />
-            <label>Repetir Nueva Contraseña</label>
-            <Input type={"password"} value={inputRepeatPassword} onChange={(e) => setInputRepeatPassword(e.target.value)} />
+            <div className='password-current'>
+              <label>Contraseña Actual</label>
+              <Input type={showPasswordCurrent} value={inputCurrentPassword} onChange={(e) => setInputCurrentPassword(e.target.value)} />
+              <div className={showPasswordCurrent === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPasswordCurrent}><img src={eye} alt="Ver contraseña" /></div>
+            </div>
+            <div className='password-new'>
+              <label>Nueva Contraseña</label>
+              <Input type={showPassword} value={inputPassword} onChange={(e) => setInputPassword(e.target.value)} />
+              <div className={showPassword === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPassword}><img src={eye} alt="Ver contraseña" /></div>
+              <p className='rules-password'>La contraseña debe tener al menos 8 caracteres, una letra mayúscula y al menos un número.</p>
+            </div>
+            <div className='password-repeat'>
+              <label>Repetir Nueva Contraseña</label>
+              <Input type={showPasswordR} value={inputRepeatPassword} onChange={(e) => setInputRepeatPassword(e.target.value)} />
+              <div className={showPasswordR === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPasswordR}><img src={eye} alt="Ver contraseña" /></div>
+            </div>
           </div>
         </div>
 
@@ -378,7 +401,7 @@ export const Profile = () => {
           <button onClick={(e) => setShowModalDeleteUser(true)}>Eliminar cuenta</button>
         </div>
 
-        <PrimaryButton name={"Guardar configuración"} handleClick={handleSave} />
+        <PrimaryButton name={"Guardar"} handleClick={handleSave} />
       </div>
     </main>
   )

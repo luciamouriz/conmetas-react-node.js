@@ -7,6 +7,7 @@ import { Combobox } from "../components/combobox/Combobox";
 import { Input } from "../components/inputs/Input";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { TertiaryButton } from "../components/buttons/TertiaryButton";
 
 export const Activities = () => {
 
@@ -16,31 +17,20 @@ export const Activities = () => {
     const userID = localStorage.getItem('user_id')
 
     //UI
-    const [comboboxLongGoals, setComboboxLongGoals] = useState(0);
-    const [comboboxShortGoals, setComboboxShortGoals] = useState(0);
     const [inputDate, setInputDate] = useState('');
     const [inputSearch, setInputSearch] = useState('');
 
     const [dataFilterActivities, setDataFilterActivities] = useState([]);
 
 
-    const handleComboLongGoals = (e) => {
-        setComboboxLongGoals(e.target.value);
-        setComboboxShortGoals(0);
-    };
-
-    const handleComboShortGoals = (e) => {
-        setComboboxShortGoals(e.target.value);
-        setComboboxLongGoals(0);
-    };
 
     //Sacamos las metas que tienen actividades
     const filteredShortGoalsActivities = dataShortGoals.filter((goal) => {
-        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
+        return dataActivities.some((activity) => activity.ref_goal === goal._id);
     });
 
     const filteredLongGoalsActivities = dataLongGoals.filter((goal) => {
-        return dataActivities.some((activity) => activity.ref_goal === goal._id && goal.ref_user === userID);
+        return dataActivities.some((activity) => activity.ref_goal === goal._id);
     });
 
     //Las unimos 
@@ -54,42 +44,33 @@ export const Activities = () => {
 
     const filterGoals = () => {
 
-        if (comboboxShortGoals == 0 && comboboxLongGoals == 0 && inputDate === '' && inputDate === '') {
+        if (inputDate === '' && inputDate === '') {
             setDataFilterActivities(filteredActivitiesActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 
-        if (Number(comboboxShortGoals) !== 0) {
-            const filterComboShort = filteredActivitiesActivities.filter((activity) => activity.ref_goal == comboboxShortGoals)
-            setDataFilterActivities(filterComboShort.sort((a, b) => new Date(b.date) - new Date(a.date)))
-        }
-
-        if (Number(comboboxLongGoals) !== 0) {
-            const filterComboLong = filteredActivitiesActivities.filter((activity) => activity.ref_goal == comboboxLongGoals)
-            setDataFilterActivities(filterComboLong.sort((a, b) => new Date(b.date) - new Date(a.date)))
-        }
-
-
         if (inputDate !== '') {
-            const filterDateActivities = filteredActivitiesActivities.filter((activity) => activity.date === inputDate)
+            const filterDateActivities = filteredActivitiesActivities.filter((activity) => activity.date === inputDate && (inputSearch !== '' ? activity.description.toLowerCase().includes(inputSearch.toLowerCase()) : activity.date === inputDate))
             setDataFilterActivities(filterDateActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
-        }
 
+        }
 
         if (inputSearch !== '') {
-            const filterSearchActivities = filteredActivitiesActivities.filter((goal) => goal.title.toLowerCase().includes(inputSearch.toLowerCase()))
+            const filterSearchActivities = filteredActivitiesActivities.filter((activity) => activity.title.toLowerCase().includes(inputSearch.toLowerCase()) && (inputDate !== '' ? activity.date === inputDate : activity.description.toLowerCase().includes(inputSearch.toLowerCase())))
             setDataFilterActivities(filterSearchActivities.sort((a, b) => new Date(b.date) - new Date(a.date)))
         }
 
     }
 
 
-
     useEffect(() => {
         filterGoals()
 
-    }, [comboboxShortGoals, comboboxLongGoals, inputDate, inputSearch, dataLongGoals, dataShortGoals])
+    }, [inputDate, inputSearch, dataLongGoals, dataShortGoals])
 
-
+    const handleClear = () => {
+        setInputDate('')
+        setInputSearch('')
+    }
 
 
     return (
@@ -99,24 +80,14 @@ export const Activities = () => {
                 <div className="filter-flex">
                     <div className="filter-search">
                         <div>
-                            <label>Buscar por titulo</label>
-                            <Input placeholder={"Palabra clave de titulo"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
-                            {/* <img src={imgSearch} /> */}
+                            <label>Buscar por titulo de la actividad</label>
+                            <Input value={inputSearch} placeholder={"Palabra clave de titulo"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
                         </div>
                         <div>
-                            <label>Fecha</label>
-                            <Input type={"date"} onChange={(e) => setInputDate(e.target.value)} />
+                            <label>Fecha de la actividad</label>
+                            <Input value={inputDate} type={"date"} onChange={(e) => setInputDate(e.target.value)} />
                         </div>
-                    </div>
-                    <div className="filter-goals">
-                        <div>
-                            <label>Metas a largo plazo que tienen actividad/s</label>
-                            <Combobox value={comboboxLongGoals} name={"Seleccionar meta a largo plazo"} data={filteredLongGoalsActivities} onChange={handleComboLongGoals} />
-                        </div>
-                        <div>
-                            <label>Metas a corto plazo que tienen actividad/s</label>
-                            <Combobox value={comboboxShortGoals} name={"Seleccionar meta a corto plazo"} data={filteredShortGoalsActivities} onChange={handleComboShortGoals} />
-                        </div>
+                        <TertiaryButton name={"Limpiar Campos"} handleClick={handleClear} />
                     </div>
                 </div>
                 {dataFilterActivities.length > 0 ?

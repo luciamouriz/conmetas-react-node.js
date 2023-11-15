@@ -91,7 +91,7 @@
     }
 
     .inputs-long-goals {
-        width: 70%;
+        width: 75%;
         display: flex;
         flex-direction: column;
         gap: 15px;
@@ -99,7 +99,7 @@
     }
 
     .inputs-short-goals {
-        width: 70%;
+        width: 75%;
         display: flex;
         flex-direction: column;
         gap: 13px;
@@ -136,13 +136,13 @@
         }
 
 
-        @include conf.btn-secondary-hover;
+
     }
 
 
 
     .line {
-        width: 70%;
+        width: 80%;
         margin: 0 auto;
         height: 2px;
         margin-top: 60px;
@@ -168,12 +168,11 @@
         .form-activities {
             display: flex;
             flex-direction: column;
-            align-items: center;
             gap: 10px;
             margin-top: 20px;
-            width: 70%;
-
-            .input,
+            width: 75%;
+ 
+            input,
             textarea {
                 align-self: start;
             }
