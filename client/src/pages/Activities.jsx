@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { TertiaryButton } from "../components/buttons/TertiaryButton";
 import { SecondaryButton } from "../components/buttons/SecondaryButton";
+import './activities.scss';
 
 export const Activities = () => {
 
@@ -80,15 +81,15 @@ export const Activities = () => {
     return (
         <main>
             <div className="page-activities">
-                <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas las actividades</h3>
+                <h3 className='title'><img className="icon-triangle" src={triangle} alt="triangle"/> Todas las actividades</h3>
                 <div className="filter-search">
                     <div>
-                        <label>Buscar por titulo de la actividad</label>
-                        <Input value={inputSearch} placeholder={"Palabra clave de titulo"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
+                        <label htmlFor="search">Buscar por titulo de la actividad</label>
+                        <Input id="search" value={inputSearch} placeholder={"Palabra clave de titulo"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
                     </div>
                     <div>
-                        <label>Fecha de la actividad</label>
-                        <Input value={inputDate} type={"date"} onChange={(e) => setInputDate(e.target.value)} />
+                        <label htmlFor="date">Fecha de la actividad</label>
+                        <Input id="date" value={inputDate} type={"date"} onChange={(e) => setInputDate(e.target.value)} />
                     </div>
                     <TertiaryButton name={"Limpiar Campos"} handleClick={handleClear} />
                 </div>

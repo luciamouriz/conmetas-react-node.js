@@ -1,6 +1,7 @@
 import { downloadDocument, months, validateNewDate, yearToday } from "../../../generic"
 import download from "../../../assets/download.svg"
 import link from "../../../assets/link.svg"
+import './card-activity.scss';
 
 export const CardActivity = ({ goal, activity }) => {
 
@@ -21,7 +22,7 @@ export const CardActivity = ({ goal, activity }) => {
                         <p className="activity-title">{activity.title}</p>
                         <p>{activity.description}</p>
                         <div className="download">
-                            {activity.link && <a href={activity.link}><img src={link} /></a>}
+                            {activity.link && <a href={activity.link}><img src={link} alt="Enlace"/></a>}
                             {activity.ref_file && <button className="filename" onClick={(e) => downloadDocument(activity.ref_file)}>
                                 <img src={download} alt={"Descarga"} />
                             </button>}

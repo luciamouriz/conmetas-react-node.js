@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Input } from "../../inputs/Input";
 import { getApi } from "../../../data/getApi";
 import { TextArea } from "../../textarea/TextArea";
+import './modal-goals-activities.scss';
 
 export const ActivityContext = React.createContext();
 

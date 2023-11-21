@@ -1,5 +1,5 @@
 import { useRef } from "react"
-
+import './inputs.scss';
 export const InputTime = ({ id, onChange, hour, value }) => {
 
 

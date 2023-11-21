@@ -2,6 +2,7 @@ import { ButtonAdd } from '../../buttons/add/ButtonAdd'
 import { ButtonAddDisabled } from '../../buttons/add/ButtonAddDisabled'
 import { Card } from './Card';
 import { CardList } from './CardList';
+import './card-day.scss';
 
 export const CardDay = ({ day, month, year, classname, data, calendarMobile }) => {
     

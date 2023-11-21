@@ -1,4 +1,4 @@
-
+import './circle.scss';
 export const Circle = ({ strokeDashoffset, percentage, text }) => {
   return (
     <div className="circle">

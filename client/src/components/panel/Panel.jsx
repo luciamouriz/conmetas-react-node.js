@@ -7,6 +7,7 @@ import { getApi } from "../../data/getApi";
 import { addApi } from "../../data/addApi";
 import { deleteApi } from "../../data/deleteApi";
 import { pathPanel, pathUsers, urlView } from "../../generic";
+import './panel.scss';
 
 export const Panel = () => {
     const [images, setImages] = useState(Array(8).fill(''));
@@ -132,7 +133,7 @@ export const Panel = () => {
                             onChange={(e) => handleDescriptionChange(e, index)}
                             classname={"input-description input"}
                             value={descriptions[index]} />
-                        <img src={pin} className="pin" />
+                        <img src={pin} className="pin" alt="pin"/>
                     </div>
                     <button className="plus" onClick={() => handleClick(index)}>{!images[index] && "+"}</button>
                     {showButton === index && <button className="delete-pic" onClick={() => handleDeletePic(index)}>✕</button>}

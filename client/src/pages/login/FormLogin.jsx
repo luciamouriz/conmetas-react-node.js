@@ -1,5 +1,6 @@
 import imgLogin from "../../assets/logo-login.svg"
 import { Footer } from "../../components/footer/Footer"
+import './login.scss';
 
 export const FormLogin = ({ children }) => {
 
@@ -7,7 +8,7 @@ export const FormLogin = ({ children }) => {
     return (
         <div className="form-login">
             <div className="logo-login">
-                <img src={imgLogin} />
+                <img src={imgLogin} alt="logo"/>
                 <p className='slogan'>¡Construye tu futuro, cumpliendo tus Metas! <br/> Porque <span>con metas</span> e ilusion todo se puede.</p>
             </div>
             <div className='header-login'></div>

@@ -1,5 +1,7 @@
 
 import arrow from "../../assets/arrow-combo.svg"
+import './combos.scss';
+
 
 export const Combobox = ({ id, onChange, value, name, data }) => {
 

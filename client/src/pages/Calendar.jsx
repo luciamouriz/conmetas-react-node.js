@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { CalendarList } from "../components/calendar/CalendarList"
 import { months, monthToday, yearsDate, yearToday } from "../generic";
 import Slider from "react-slick";
+import './calendar.scss';
 
 export const Calendar = ({ isDesktop }) => {
 

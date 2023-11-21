@@ -1,5 +1,6 @@
 
 import PropTypes from 'prop-types';
+import './inputs.scss';
 export const Input = ({ id, onBlur,onChange, value, classname, type, placeholder, maxlength, style }) => {
 
 

@@ -2,6 +2,7 @@ import React from 'react'
 import { Card } from './Card'
 import { CardList } from './CardList'
 import { week } from "../../../generic";
+import './card-day.scss';
 
 export const CardGoals = ({ day, month, year, classname, data }) => {
 

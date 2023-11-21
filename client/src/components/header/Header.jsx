@@ -9,6 +9,7 @@ import { getApi } from "../../data/getApi"
 import { Aside } from "../aside/Aside"
 import { Link } from "react-router-dom"
 import { useUser } from "../UserProvider"
+import './header.scss';
 
 export const Header = ({ isDesktop }) => {
 
@@ -60,10 +61,10 @@ export const Header = ({ isDesktop }) => {
                     <span></span>
                     <span></span>
                 </button>
-                <Link to={'/myday'}><img className="header-logo" src={logo} /></Link>
+                <Link to={'/myday'}><img className="header-logo" src={logo} alt="logo"/></Link>
                 <div className="header-buttons">
                     <button onClick={handleClick} className="header-img-user">
-                        <img src={userProfile.length > 0 ? userProfile : image} />
+                        <img src={userProfile.length > 0 ? userProfile : image} alt="Foto Perfil"/>
                         <p>@{localStorage.getItem('user_name')}</p>
                     </button>
                     {showButtons && <div className="header-buttons-profile" onMouseLeave={() => setShowButtons(false)} >

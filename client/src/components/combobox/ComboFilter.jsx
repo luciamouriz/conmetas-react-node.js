@@ -1,6 +1,6 @@
 import React from 'react'
 import arrow from "../../assets/arrow-combo.svg"
-
+import './combos.scss';
 
 
 export const ComboFilter = ({ handleChange, value }) => {

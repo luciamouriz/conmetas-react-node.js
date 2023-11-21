@@ -3,6 +3,8 @@ import link from "../../../assets/link.svg";
 import { dayToday, downloadDocument, monthToday, yearToday } from "../../../generic";
 import { ButtonEditGoal } from '../../buttons/edit-delete/ButtonEditGoal';
 import { ButtonDeleteGoal } from '../../buttons/edit-delete/ButtonDeleteGoal';
+import './card-day.scss';
+
 
 export const CardList = (day, month, year, data, miniCalendar, calendarMobile) => {
 

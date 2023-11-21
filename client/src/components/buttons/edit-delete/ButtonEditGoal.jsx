@@ -3,7 +3,7 @@ import imgedit from "../../../assets/edit.svg";
 import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 import { FormGoals } from "../../modals/modal-goals-activities/FormGoals";
-
+import './button-edit-delete-goal.scss';
 
 export const ButtonEditGoal = ({ day, month, year, idGoal}) => {
 
@@ -23,7 +23,7 @@ export const ButtonEditGoal = ({ day, month, year, idGoal}) => {
     return (
         <React.Fragment>
             <button onClick={handleClickAdd} className='btn-edit-goal'>
-                <img src={imgedit} />
+                <img src={imgedit} alt="Editar"/>
             </button>
             <MyProvider day={day} month={month} year={year}>
                 <Modal show={showComponent} close={handleClickClose} editOrCreate={"EDIT"}> {/* close: Cerramos ventana modal */}

@@ -7,6 +7,7 @@ import { getApi } from '../../../data/getApi';
 import axios from '../../../axios';
 import React, { useEffect, useState } from 'react'
 import { deleteOneGoal } from '../../../data/deleteOneGoal';
+import './button-edit-delete-goal.scss';
 
 export const ButtonDeleteGoal = ({ idGoal }) => {
 
@@ -49,7 +50,7 @@ export const ButtonDeleteGoal = ({ idGoal }) => {
                 </ModalWarning>
                 , document.getElementById('wrapper'))}
             <button onClick={(e) => setShowModal(true)} className='btn-delete-goal'>
-                <img src={imgdelete} />
+                <img src={imgdelete} alt="Borrar"/>
             </button>
         </>
 

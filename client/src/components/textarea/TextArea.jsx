@@ -1,5 +1,5 @@
 import React from 'react'
-
+import './textarea.scss';
 export const TextArea = ({ onChange, value, maxlength }) => {
 
     return (

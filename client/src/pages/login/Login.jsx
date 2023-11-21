@@ -9,6 +9,7 @@ import { addApi } from '../../data/addApi'
 import eye from "../../assets/eye.svg"
 import emailError from "../../assets/email-error.svg"
 import emailResend from "../../assets/email-resend.svg"
+import './login.scss';
 
 export const Login = () => {
 
@@ -87,12 +88,12 @@ export const Login = () => {
                     <p>{confirmation}</p>
                 </div>}
                 <div className='email-login'>
-                    <label>Email / Usuario</label>
-                    <Input type={"text"} onChange={(e) => setInputUser(e.target.value)} />
+                    <label htmlFor='email'>Email / Usuario</label>
+                    <Input id="email" type={"text"} onChange={(e) => setInputUser(e.target.value)} />
                 </div>
                 <div className='password-login'>
-                    <label>Contraseña</label>
-                    <Input type={showPassword} onChange={(e) => setInputPassword(e.target.value)} />
+                    <label htmlFor='password'>Contraseña</label>
+                    <Input id="password" type={showPassword} onChange={(e) => setInputPassword(e.target.value)} />
                     <div className={showPassword === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPassword}><img src={eye} alt="Ver contraseña" /></div>
                 </div>
                 {validate && <div className={'error-login'}>{validate}</div>}
@@ -102,7 +103,7 @@ export const Login = () => {
                         <SecondaryButton name={"Registrate"} />
                     </Link>
                 </div>
-                <p className='recover-password'>¿Has olvidado la contraseña? <Link to="/password">Pincha aquí</Link></p>
+                <p className='recover-password'>¿Has olvidado la contraseña? <Link to="/recover-password">Pincha aquí</Link></p>
             </div>
         </FormLogin>
     )

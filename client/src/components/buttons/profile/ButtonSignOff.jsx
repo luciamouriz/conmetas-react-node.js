@@ -1,4 +1,5 @@
 import axios from "../../../axios";
+import './buttons-profile.scss';
 
 export const ButtonSignOff = ({close}) => {
 

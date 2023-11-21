@@ -2,7 +2,7 @@ import React, { useState } from "react"
 import { Modal } from "../../modals/modal-main/Modal";
 import { MyProvider } from "../../MyProvider";
 import { FormGoals } from "../../modals/modal-goals-activities/FormGoals";
-
+import './button-add.scss';
 
 export const ButtonAdd = ({ day, month, year, calendarMobile }) => {
 

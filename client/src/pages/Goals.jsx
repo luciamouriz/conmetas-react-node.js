@@ -9,6 +9,7 @@ import { getShortGoals } from "../data/getShortGoals";
 import { Link } from "react-router-dom";
 import { SecondaryButton } from "../components/buttons/SecondaryButton";
 import { TertiaryButton } from "../components/buttons/TertiaryButton";
+import './goals.scss';
 
 export const Goals = () => {
 
@@ -153,22 +154,22 @@ export const Goals = () => {
 
     return (
         <main>
-            <h3 className='title title-02'><img className="icon-triangle" src={triangle} /> Metas completadas actualmente</h3>
+            <h3 className='title title-02'><img className="icon-triangle" src={triangle} alt="triangle"/> Metas completadas actualmente</h3>
             <div className="percentages-goals">
                 <Circle strokeDashoffset={strokeDashoffsetYear} percentage={percentageYear} text={"AÑO"} />
                 <Circle strokeDashoffset={strokeDashoffsetMonth} percentage={percentageMonth} text={"MES"} />
                 <Circle strokeDashoffset={strokeDashoffsetWeek} percentage={percentageWeek} text={"SEMANA"} />
             </div>
             <div className='goals-bg-blue'>
-                <h3 className='title'><img className="icon-triangle" src={triangle} /> Todas tus Metas <br /> <p className="info-goals">Las metas a corto plazo apareceran con sus respectivas metas a largo plazo ya que depende de estas.</p></h3>
+                <h3 className='title'><img className="icon-triangle" src={triangle} alt="triangle"/> Todas tus Metas <br /> <p className="info-goals">Las metas a corto plazo apareceran con sus respectivas metas a largo plazo ya que depende de estas.</p></h3>
                 <div className="filter-search">
                     <div>
-                        <label>Buscar por meta a largo plazo</label>
-                        <Input value={inputSearch} placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
+                        <label htmlFor="search">Buscar por meta a largo plazo</label>
+                        <Input id="search" value={inputSearch} placeholder={"Palabra clave de descripción"} onChange={(e) => setInputSearch(e.target.value)} classname={"input-search"} />
                     </div>
                     <div>
-                        <label>Fecha de meta a largo plazo</label>
-                        <Input type={"date"} value={inputDate} onChange={(e) => setInputDate(e.target.value)} />
+                        <label htmlFor="date">Fecha de meta a largo plazo</label>
+                        <Input id="date" type={"date"} value={inputDate} onChange={(e) => setInputDate(e.target.value)} />
                     </div>
                     <TertiaryButton name={"Limpiar Campos"} handleClick={handleClear} />
                 </div>

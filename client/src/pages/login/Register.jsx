@@ -11,7 +11,7 @@ import success from "../../assets/success.svg"
 import eye from "../../assets/eye.svg"
 import { PrivacyPolicy } from './PrivacyPolicy'
 import { Legal } from './Legal'
-
+import './login.scss';
 
 export const Register = () => {
 
@@ -106,34 +106,34 @@ export const Register = () => {
             <div className='register-wrapper'>
                 {successRegister &&
                     <div className='success-register'>
-                        <img src={success} />
+                        <img src={success} alt="Confirmado"/>
                         <p>Confirme el email que le hemos enviado a su correo para completar el registro.</p>
                     </div>}
                 <div className='user-register'>
-                    <label>Usuario <span>*</span></label>
-                    <Input value={inputUser} onChange={(e) => setInputUser(e.target.value)} />
+                    <label htmlFor='user'>Usuario <span>*</span></label>
+                    <Input id="user" value={inputUser} onChange={(e) => setInputUser(e.target.value)} />
                 </div>
                 <div className='email-register'>
-                    <label>Email <span>*</span></label>
-                    <Input value={inputEmail} onChange={(e) => setInputEmail(e.target.value)} />
+                    <label htmlFor='email'>Email <span>*</span></label>
+                    <Input id="email" value={inputEmail} onChange={(e) => setInputEmail(e.target.value)} />
                 </div>
                 <div className='name-register'>
-                    <label>Nombre <span>*</span></label>
-                    <Input value={inputName} onChange={(e) => setInputName(e.target.value)} />
+                    <label htmlFor='name'>Nombre <span>*</span></label>
+                    <Input id="name" value={inputName} onChange={(e) => setInputName(e.target.value)} />
                 </div>
                 <div className='surnames-register'>
-                    <label>Apellidos</label>
-                    <Input value={inputSurname} onChange={(e) => setInputSurname(e.target.value)} />
+                    <label htmlFor='surname'>Apellidos</label>
+                    <Input id="surname" value={inputSurname} onChange={(e) => setInputSurname(e.target.value)} />
                 </div>
                 <div className='password-register'>
-                    <label>Contraseña <span>*</span></label>
-                    <Input value={inputPassword} type={showPassword} onChange={(e) => setInputPassword(e.target.value)} />
+                    <label htmlFor='password'>Contraseña <span>*</span></label>
+                    <Input id="password" value={inputPassword} type={showPassword} onChange={(e) => setInputPassword(e.target.value)} />
                     <div className={showPassword === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPassword}><img src={eye} alt="Ver contraseña" /></div>
                     <p className='rules-password'>La contraseña debe tener al menos 8 caracteres, una letra mayúscula y al menos un número.</p>
                 </div>
                 <div className='rpassword-register'>
-                    <label>Repite Contraseña <span>*</span></label>
-                    <Input value={inputRPassword} type={showPasswordR} onChange={(e) => setInputRPassword(e.target.value)} />
+                    <label htmlFor='passwordR'>Repite Contraseña <span>*</span></label>
+                    <Input id="passwordR" value={inputRPassword} type={showPasswordR} onChange={(e) => setInputRPassword(e.target.value)} />
                     <div className={showPasswordR === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPasswordR}><img src={eye} alt="Ver contraseña" /></div>
                 </div>
                 <div className='privacy-register'>

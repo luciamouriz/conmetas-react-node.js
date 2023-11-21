@@ -17,7 +17,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Link } from 'react-router-dom';
-
+import './myday.scss';
 
 export const MyDay = ({ isDesktop }) => {
 
@@ -130,7 +130,7 @@ export const MyDay = ({ isDesktop }) => {
         <p className='phrase'>{phraseMotivational}</p>
       </div>
       <div className='myday-grid-blue'>
-        <h3 className='title'><img src={triangle} className='icon-triangle' />  Proximos Objetivos </h3>
+        <h3 className='title'><img src={triangle} className='icon-triangle' alt="triangle"/>  Proximos Objetivos </h3>
         <Slider {...settingsGoals}>
           {listGoals.map((day) => (
             <>{day}</>
@@ -138,7 +138,7 @@ export const MyDay = ({ isDesktop }) => {
         </Slider>
       </div>
       <div className='myday-activity'>
-        <h3 className='title'><img src={triangle} className='icon-triangle' /> Ultimas actividades añadidas </h3>
+        <h3 className='title'><img src={triangle} className='icon-triangle' alt="triangle"/> Ultimas actividades añadidas </h3>
         {filteredActivitiesActivities.length > 0 ?
           <Slider {...settingsActivities}>
             {/** Primera coincidencia de 1 actividad por meta para que salgan todas las actividades de esa meta
@@ -150,13 +150,13 @@ export const MyDay = ({ isDesktop }) => {
           </Slider> : <p className='no-activity'>TODAVIA NO TIENES ACTIVIDADES ASOCIADAS A NINGUNA META FINAL O META CORTA</p>}
       </div>
       <div className='myday-panel'>
-        <h3 className='title'><img src={triangle} className='icon-triangle' /> Panel Motivacional
+        <h3 className='title'><img src={triangle} className='icon-triangle' alt="triangle"/> Panel Motivacional
           <p>Añade fotografías que te motiven para llegar a tu meta final</p>
         </h3>
         <Panel />
       </div>
       <div className='myday-links'>
-        <h3 className='title'><img src={triangle} className='icon-triangle' /> Enlaces de interes </h3>
+        <h3 className='title'><img src={triangle} className='icon-triangle' alt="triangle"/> Enlaces de interes </h3>
         <div className='img-links'>
 
           {/* Recorremos el objeto de imagenes [clave, valor] que esta en el archivo platformIcons.js, 

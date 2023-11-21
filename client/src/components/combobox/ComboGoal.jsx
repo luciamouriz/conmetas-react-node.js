@@ -1,7 +1,7 @@
 import arrow from "../../assets/arrow-combo.svg"
 import { getLongGoals } from '../../data/getLongGoals'
 import { getShortGoals } from "../../data/getShortGoals";
-import { validateNewDate, yearToday } from "../../generic";
+import './combos.scss';
 
 
 export const ComboGoal = ({ id, day, month, year, onChange, value, name, longGoal }) => {

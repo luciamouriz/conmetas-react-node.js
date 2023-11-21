@@ -27,7 +27,7 @@ import { PrivacyPolicy } from './login/PrivacyPolicy'
 import { ModalWarning } from '../components/modals/modal-warning/ModalWarning'
 import { getActivities } from '../data/getActivities'
 import { useUser } from '../components/UserProvider'
-
+import './profile.scss';
 
 export const Profile = () => {
 
@@ -325,33 +325,33 @@ export const Profile = () => {
           </div>
           <div className='profile-01'>
             <div>
-              <label>Nombre</label>
-              <Input value={inputName} onChange={(e) => setInputName(e.target.value)} />
+              <label htmlFor='name'>Nombre</label>
+              <Input id={"name"} value={inputName} onChange={(e) => setInputName(e.target.value)} />
             </div>
             <div>
-              <label>Apellidos</label>
-              <Input value={inputSurname} onChange={(e) => setInputSurname(e.target.value)} />
+              <label htmlFor='surname'>Apellidos</label>
+              <Input id={"surname"} value={inputSurname} onChange={(e) => setInputSurname(e.target.value)} />
             </div>
             <div>
-              <label>Email</label>
-              <Input type={"email"} value={inputEmail} onChange={(e) => setInputEmail(e.target.value)} />
+              <label htmlFor='email'>Email</label>
+              <Input id={"email"} type={"email"} value={inputEmail} onChange={(e) => setInputEmail(e.target.value)} />
             </div>
           </div>
           <div className='profile-02'>
             <div className='password-current'>
-              <label>Contraseña Actual</label>
-              <Input type={showPasswordCurrent} value={inputCurrentPassword} onChange={(e) => setInputCurrentPassword(e.target.value)} />
+              <label htmlFor='password'>Contraseña Actual</label>
+              <Input id={"password"} type={showPasswordCurrent} value={inputCurrentPassword} onChange={(e) => setInputCurrentPassword(e.target.value)} />
               <div className={showPasswordCurrent === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPasswordCurrent}><img src={eye} alt="Ver contraseña" /></div>
             </div>
             <div className='password-new'>
-              <label>Nueva Contraseña</label>
-              <Input type={showPassword} value={inputPassword} onChange={(e) => setInputPassword(e.target.value)} />
+              <label htmlFor='password-new'>Nueva Contraseña</label>
+              <Input id={"password-new"} type={showPassword} value={inputPassword} onChange={(e) => setInputPassword(e.target.value)} />
               <div className={showPassword === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPassword}><img src={eye} alt="Ver contraseña" /></div>
               <p className='rules-password'>La contraseña debe tener al menos 8 caracteres, una letra mayúscula y al menos un número.</p>
             </div>
             <div className='password-repeat'>
-              <label>Repetir Nueva Contraseña</label>
-              <Input type={showPasswordR} value={inputRepeatPassword} onChange={(e) => setInputRepeatPassword(e.target.value)} />
+              <label htmlFor='passwordR'>Repetir Nueva Contraseña</label>
+              <Input id={"passwordR"} type={showPasswordR} value={inputRepeatPassword} onChange={(e) => setInputRepeatPassword(e.target.value)} />
               <div className={showPasswordR === 'password' ? 'eye-password' : 'closed-eye-password'} onClick={handleShowPasswordR}><img src={eye} alt="Ver contraseña" /></div>
             </div>
           </div>
@@ -360,28 +360,28 @@ export const Profile = () => {
         <h2>Enlaces</h2>
         <div className='links'>
           <div className='links-01'>
-            <label><img src={facebook} /> Facebook</label>
-            <Input value={inputFacebook} onChange={(e) => setInputFacebook(e.target.value)} />
-            <label><img src={instagram} /> Instagram</label>
-            <Input value={inputInstagram} onChange={(e) => setInputInstagram(e.target.value)} />
-            <label><img src={linkedin} /> Linkedin</label>
-            <Input value={inputLinkedin} onChange={(e) => setInputLinkedin(e.target.value)} />
+            <label htmlFor='facebook'><img src={facebook} alt="facebook"/> Facebook</label>
+            <Input id={"facebook"} value={inputFacebook} onChange={(e) => setInputFacebook(e.target.value)} />
+            <label htmlFor='instagram'><img src={instagram} alt="instagram"/> Instagram</label>
+            <Input id={"instagram"} value={inputInstagram} onChange={(e) => setInputInstagram(e.target.value)} />
+            <label htmlFor='linkedin'><img src={linkedin} alt="linkedin"/> Linkedin</label>
+            <Input id={"linkedin"} value={inputLinkedin} onChange={(e) => setInputLinkedin(e.target.value)} />
           </div>
           <div className='links-02'>
-            <label><img src={twitter} /> Twitter</label>
-            <Input value={inputTwitter} onChange={(e) => setInputTwitter(e.target.value)} />
-            <label><img src={pinterest} /> Pinterest</label>
-            <Input value={inputPinterest} onChange={(e) => setInputPinterest(e.target.value)} />
-            <label><img src={youtube} /> Youtube</label>
-            <Input value={inputYoutube} onChange={(e) => setInputYoutube(e.target.value)} />
+            <label htmlFor='twitter'><img src={twitter} alt="twitter"/> Twitter</label>
+            <Input id={"twitter"} value={inputTwitter} onChange={(e) => setInputTwitter(e.target.value)} />
+            <label htmlFor='pinterest'><img src={pinterest} alt="pinterest"/> Pinterest</label>
+            <Input id={"pinterest"} value={inputPinterest} onChange={(e) => setInputPinterest(e.target.value)} />
+            <label htmlFor='youtube'><img src={youtube} alt="youtube"/> Youtube</label>
+            <Input id={"youtube"} value={inputYoutube} onChange={(e) => setInputYoutube(e.target.value)} />
           </div>
           <div className='links-03'>
-            <label><img src={github} /> Github</label>
-            <Input value={inputGithub} onChange={(e) => setInputGithub(e.target.value)} />
-            <label><img src={codepen} /> CodePen</label>
-            <Input value={inputCodePen} onChange={(e) => setInputCodePen(e.target.value)} />
-            <label><img src={notion} /> Notion</label>
-            <Input value={inputNotion} onChange={(e) => setInputNotion(e.target.value)} />
+            <label htmlFor='github'><img src={github} alt="github"/> Github</label>
+            <Input id={"github"} value={inputGithub} onChange={(e) => setInputGithub(e.target.value)} />
+            <label htmlFor='codepen'><img src={codepen} alt="codepen"/> CodePen</label>
+            <Input id={"codepen"} value={inputCodePen} onChange={(e) => setInputCodePen(e.target.value)} />
+            <label htmlFor='notion'><img src={notion} alt="notion"/> Notion</label>
+            <Input id={"notion"} value={inputNotion} onChange={(e) => setInputNotion(e.target.value)} />
           </div>
         </div>
 

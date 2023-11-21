@@ -1,4 +1,4 @@
-
+import './inputs.scss';
 export const InputOnlyNumbers = ({ onChange }) => {
 
 

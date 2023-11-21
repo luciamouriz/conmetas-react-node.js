@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-
+import './inputs.scss';
 export const InputOnlyLetters = () => {
 
 

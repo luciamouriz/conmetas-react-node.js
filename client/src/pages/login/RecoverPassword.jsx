@@ -6,6 +6,7 @@ import { SecondaryButton } from '../../components/buttons/SecondaryButton'
 import { Link } from 'react-router-dom'
 import { pathRecoverPassword } from '../../generic'
 import { addApi } from '../../data/addApi'
+import './login.scss';
 
 export const RecoverPassword = () => {
 
@@ -31,8 +32,8 @@ export const RecoverPassword = () => {
             <div className='recover-password-wrapper'>
                 {confirmation && <div className={'confirmation-login'}>{confirmation}</div>}
                 <div className='email-recover'>
-                    <label>Email o nombre de usuario</label>
-                    <Input type={"text"} onChange={(e) => setInputEmailOrUser(e.target.value)} />
+                    <label htmlFor='email'>Email o nombre de usuario</label>
+                    <Input id="email" type={"text"} onChange={(e) => setInputEmailOrUser(e.target.value)} />
                 </div>
                 <div className='btn-login'>
                     <PrimaryButton name={"Restablecer contraseña"} handleClick={handleRecoverPassword} />

@@ -1,5 +1,5 @@
 import React from 'react'
-
+import './login.scss';
 
 export const PrivacyPolicy = ({ close, classname }) => {
   return (

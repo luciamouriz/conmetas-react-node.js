@@ -6,6 +6,7 @@ import { dayToday, monthToday, yearToday, week, weekMobile } from "../../generic
 import { getLongGoals } from "../../data/getLongGoals";
 import { getShortGoals } from "../../data/getShortGoals";
 import { getActivities } from "../../data/getActivities";
+import './calendar-list.scss';
 
 export const CalendarList = ({ selectMonth, selectYear, calendarMobile }) => {
 

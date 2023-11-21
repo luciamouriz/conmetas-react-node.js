@@ -26,7 +26,7 @@ export default function App() {
             <Routes>
                 <Route index path="/" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-                <Route path="/password" element={<RecoverPassword />} />
+                <Route path="/recover-password" element={<RecoverPassword />} />
                 <Route element={<ProtectedRoute isAllowed={user} />}>
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/calendar" element={<Calendar isDesktop={isDesktop} />} />

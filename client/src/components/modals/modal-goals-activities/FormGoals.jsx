@@ -14,7 +14,7 @@ import { pathActivities, pathLongGoal, pathShortGoal } from '../../../generic';
 import { ButtonClose } from '../../buttons/ButtonClose';
 import { ModalWarning } from '../modal-warning/ModalWarning';
 import { getLongGoals } from '../../../data/getLongGoals';
-
+import './modal-goals-activities.scss';
 
 export const FormGoals = ({ idGoal, edit, closeAccept }) => {
 

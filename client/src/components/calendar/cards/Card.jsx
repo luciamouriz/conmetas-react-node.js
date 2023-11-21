@@ -1,4 +1,4 @@
-
+import './card-day.scss';
 export const Card = ({ day, classname, children }) => {
     
     return (
