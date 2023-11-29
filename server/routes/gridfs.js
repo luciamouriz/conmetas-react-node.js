@@ -116,11 +116,12 @@ function setupRoutes(io, gfs) {
       // Apply compression to the image data
       const compressedImageData = await sharp(imageData)
         .resize({ width: 600 })
-        .jpeg({ quality: 10 })
+        .jpeg({ quality: 60 })
         .toBuffer();
 
       res.setHeader('Content-Type', 'image/jpeg');
       res.send(compressedImageData);
+
     } catch (error) {
       console.error('Error fetching and compressing image:', error);
       res.status(500).json({ message: 'Internal server error' });
@@ -143,9 +144,10 @@ function setupRoutes(io, gfs) {
 
       // Establecer el tipo de contenido de la respuesta
       res.contentType(archivo.contentType);
-
-      // Establecer el encabezado Content-Disposition para indicar la descarga del archivo
-      res.setHeader('Content-Disposition', `attachment; filename="${archivo.filename}"`);
+      
+      // Suponiendo que archivo.filename contiene el nombre del archivo
+      const nombreArchivoLimpio = archivo.filename.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+      res.setHeader('Content-Disposition', `attachment; filename="${nombreArchivoLimpio}"`);
 
       // Obtener el flujo del archivo desde GridFS y enviarlo como respuesta
       const readstream = gfs.openDownloadStream(new mongoose.Types.ObjectId(archivo._id));
@@ -158,7 +160,7 @@ function setupRoutes(io, gfs) {
   });
 
   router.get('/upload', async (req, res) => {
-   
+
     try {
       const files = await file.find();
 

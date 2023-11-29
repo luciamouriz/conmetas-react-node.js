@@ -66,7 +66,7 @@ export const CardList = (day, month, year, data, miniCalendar, calendarMobile) =
 
                                 <a href={`#${day}`} className='long-goals link' style={{ backgroundColor: styleGoals(goal2) }}>
                                     <div className='goal-description'>
-                                        <p><span>Meta Final - </span>{goal2.description.substring(0, 20) + "..."}</p>
+                                        <p><span>Meta Final - </span>{goal2.description.substring(0, 15) + "..."}</p>
                                     </div>
                                 </a>}
                         </>

@@ -9,7 +9,7 @@ export const Legal = ({ close, classname }) => {
                 <h2>Aviso Legal</h2>
                 <p>En cumplimiento con el deber de información dispuesto en la Ley 34/2002 de Servicios de la Sociedad de la Información y el Comercio Electrónico (LSSI-CE) de 11 de julio, se facilitan a continuación los siguientes datos de información general de este sitio web:</p>
                 <p>La titularidad de este sitio web, <span>conmetas</span>, (en adelante, Sitio Web) la ostenta: Lucía Sánchez Mouriz y cuyo dato de contacto es:</p>
-                <p>Email de contacto: administracion@conmetas.es</p>
+                <p>Email de contacto: <span>administracion@conmetas.es</span></p>
 
                 <h3>Términos y condiciones generales de uso</h3>
                 <p>El objeto de las condiciones: El Sitio Web</p>
@@ -29,7 +29,7 @@ export const Legal = ({ close, classname }) => {
                 <p>En cualquier caso, no será responsable de las opiniones vertidas por los Usuarios a través de comentarios u otras herramientas de blogging o de participación que pueda haber.</p>
                 <p>El mero acceso a este Sitio Web no supone entablar ningún tipo de relación de carácter comercial entre y el Usuario.</p>
                 <p>El Usuario declara ser mayor de edad y disponer de la capacidad jurídica suficiente para vincularse por las presentes Condiciones. Por lo tanto, este Sitio Web de no se dirige a menores de edad. declina cualquier responsabilidad por el incumplimiento de este requisito.</p>
-                <p>El Sitio Web está dirigido principalmente a Usuarios residentes en . no asegura que el Sitio Web cumpla con legislaciones de otros países, ya sea total o parcialmente. Si el Usuario reside o tiene su domiciliado en otro lugar y decide acceder y/o navegar en el Sitio Web lo hará bajo su propia responsabilidad, deberá asegurarse de que tal acceso y navegación cumple con la legislación local que le es aplicable, no asumiendo responsabilidad alguna que se pueda derivar de dicho acceso.</p>
+                <p>El Sitio Web está dirigido principalmente a Usuarios residentes en España no asegura que el Sitio Web cumpla con legislaciones de otros países, ya sea total o parcialmente. Si el Usuario reside o tiene su domiciliado en otro lugar y decide acceder y/o navegar en el Sitio Web lo hará bajo su propia responsabilidad, deberá asegurarse de que tal acceso y navegación cumple con la legislación local que le es aplicable, no asumiendo responsabilidad alguna que se pueda derivar de dicho acceso.</p>
 
                 <h3>Acceso y Navegación en el sitio Web: Exclusión de Garantías y Responsabilidad</h3>
                 <p>No garantiza la continuidad, disponibilidad y utilidad del Sitio Web, ni de los Contenidos o Servicios. hará todo lo posible por el buen funcionamiento del Sitio Web, sin embargo, no se responsabiliza ni garantiza que el acceso a este Sitio Web no vaya a ser ininterrumpido o que esté libre de error.</p>
@@ -59,7 +59,7 @@ export const Legal = ({ close, classname }) => {
                 <h3>Acciones Legales, Legislación aplicable y Jurisdicción</h3>
                 <p>se reserva la facultad de presentar las acciones civiles o penales que considere necesarias por la utilización indebida del Sitio Web y Contenidos, o por el incumplimiento de las presentes Condiciones.</p>
                 <p>La relación entre el Usuario y se regirá por la normativa vigente y de aplicación en el territorio español. De surgir cualquier controversia en relación con la interpretación y/o a la aplicación de estas Condiciones las partes someterán sus conflictos a la jurisdicción ordinaria sometiéndose a los jueces y tribunales que correspondan conforme a derecho.</p>
-                <p>Este documento de Aviso Legal y Condiciones Generales de uso del sitio web ha sido creado mediante el generador de plantilla de aviso legal y condiciones de uso online el día 14/12/2022.</p>
+               
 
             </div>
         </>

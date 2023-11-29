@@ -374,6 +374,10 @@
     overflow-y: auto;
     box-shadow: var(--shadow);
 
+    p{
+        line-height: 23px;
+    }
+    
     .btn-close-privacy {
         position: absolute;
         font-size: 2rem;

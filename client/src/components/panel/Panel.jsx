@@ -34,7 +34,7 @@ export const Panel = () => {
 
 
     /*Cargamos la imagen, cogemos el file para luego añadirlo mas adelante*/
-    const handleImageUpload = (event, index) => {
+    const handleImageUpload = async (event, index) => {
         const file = event.target.files[0];
         const reader = new FileReader();
         reader.onloadend = () => {
@@ -52,7 +52,7 @@ export const Panel = () => {
         * y la posicion donde debe de estar en el array en la base de datos que eso lo sacamos del id del elemento HTML
         * y en la coleccion users lo actualizaremos con el id del panel que nos a dado desde el POST, para que esten asociados        
         */
-        getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
+        await getApi(localStorage.getItem('user_id'), pathUsers).then((res) => {
             axios.post('file/upload-panel', formData).then((response) => {
                 if (res.data.ref_panel === "") {
                     addApi({ ref_pics: response.data.id, descriptions: descriptions[event.target.id], position: index }, pathPanel).then((resPanel) => {
@@ -60,8 +60,15 @@ export const Panel = () => {
                     })
 
                 } else {
-                    deleteApi(pathPanel, `${res.data.ref_panel}/${index}`)
-                    updateApi({ ref_pics: response.data.id, descriptions: descriptions[event.target.id], position: index }, pathPanel, res.data.ref_panel)
+                    getApi(`${res.data.ref_panel}/${index}`, pathPanel).then((resPanel) => {
+                        if (resPanel.data === '') {
+                            updateApi({ ref_pics: response.data.id, descriptions: descriptions[event.target.id], position: index }, pathPanel, res.data.ref_panel)
+                        } else {
+                            deleteApi(pathPanel, `${res.data.ref_panel}/${index}`)
+                            updateApi({ ref_pics: response.data.id, descriptions: descriptions[event.target.id], position: index }, pathPanel, res.data.ref_panel)
+                        }
+
+                    });
                 }
             });
 
@@ -133,7 +140,7 @@ export const Panel = () => {
                             onChange={(e) => handleDescriptionChange(e, index)}
                             classname={"input-description input"}
                             value={descriptions[index]} />
-                        <img src={pin} className="pin" alt="pin"/>
+                        <img src={pin} className="pin" alt="pin" />
                     </div>
                     <button className="plus" onClick={() => handleClick(index)}>{!images[index] && "+"}</button>
                     {showButton === index && <button className="delete-pic" onClick={() => handleDeletePic(index)}>✕</button>}

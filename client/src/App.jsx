@@ -27,13 +27,13 @@ export default function App() {
                 <Route index path="/" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/recover-password" element={<RecoverPassword />} />
-                <Route element={<ProtectedRoute isAllowed={user} />}>
+               {/*  <Route element={<ProtectedRoute isAllowed={user} />}> */}
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/calendar" element={<Calendar isDesktop={isDesktop} />} />
                     <Route path="/goals" element={<Goals />} />
                     <Route path="/myday" element={<MyDay isDesktop={isDesktop} />} />
                     <Route path="/activities" element={<Activities />} />
-                </Route>
+                {/* </Route> */}
             </Routes>
         </UserProvider>
 

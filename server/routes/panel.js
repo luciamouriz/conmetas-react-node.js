@@ -56,10 +56,8 @@ module.exports = function (io) {
 
                 if (ref_pics) {
                     panel.ref_pics[position] = ref_pics;
-                    console.log(ref_pics)
                 } else {
                     panel.descriptions[position] = descriptions;
-                    console.log("Descripcion: " + descriptions)
                 }
 
                 // Guardar los cambios en el panel
@@ -93,6 +91,18 @@ module.exports = function (io) {
             .then((data) => {
                 console.log(`Elemento en posición ${position} de PANEL con ID ${id} ha sido eliminado.`);
                 res.json(data);
+            })
+            .catch((error) => res.json({ message: error }));
+    });
+
+    router.get('/panel-pics/:id/:position', authMiddleware, (req, res) => {
+        const { id, position } = req.params;
+
+        panelSchema
+            .findById(id)
+            .then((data) => {
+                console.log(`Elemento en posición ${position} de PANEL con ID ${id}.`);
+                res.json(data.ref_pics[position]);
             })
             .catch((error) => res.json({ message: error }));
     });

@@ -19,6 +19,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { Link } from 'react-router-dom';
 import './myday.scss';
 
+
 export const MyDay = ({ isDesktop }) => {
 
   const dataShortGoals = getShortGoals();

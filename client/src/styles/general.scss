@@ -541,7 +541,7 @@ main {
 
             //Ventana añadir y editar
             .modal-wrapper {
-                width: 605px;
+                width: 793px;
                 height: 700px;
 
                 .icon-add,
@@ -560,7 +560,8 @@ main {
         .btn-add,
         .btn-add-disabled {
             font-size: 1.5rem;
-            height: 40px;
+            width: 36px;
+            height: 35px;
         }
     }
 
@@ -596,6 +597,7 @@ main {
 
             .btn-add,
             .btn-add-disabled {
+                width: 43px;
                 height: 45px;
             }
         }

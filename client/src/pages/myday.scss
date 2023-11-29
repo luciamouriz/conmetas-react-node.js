@@ -107,6 +107,10 @@
     padding: 20px;
     margin-top: 22px;
 
+    .card-activity {
+        width: 280px;
+    }
+
     .no-activity {
         border: 1px solid var(--gray-dark);
         padding: 4rem;
